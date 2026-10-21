@@ -1,5 +1,9 @@
 # global-blocks — inline portals in the markdown preview
 
+This is a read-only development preview for the existing local plugin. The current
+[filesystem design](../../../docs/design.md) is a separate investigation; this
+extension does not mount a filesystem or commit block edits.
+
 A file on disk holds `blk_19A35042A9D3E1C56B1047423C`. The agent already sees that filled
 in place (`PostToolUse:Read` → `expand-read.py`). A human opening the same file sees an
 address. This closes that gap for the human, and **nothing here touches disk** — the file
@@ -32,7 +36,7 @@ means no commitment exists to check against — an absence of a check, not a fai
 ## What it will not do
 
 - **Never writes.** Not the store, not your files, not the read log. It does not enrol you;
-  only `block_read` does that. A portal you merely *looked at* in preview is not a portal
+  agent read tools and hooks maintain that ledger. A portal you merely *looked at* in preview is not a portal
   you hold.
 - **Never scans.** Resolution is the locations index, then the canonical path, then it
   gives up. `_resolve.py` falls back to an `rglob`, which is right for a hook that runs once

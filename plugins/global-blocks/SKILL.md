@@ -8,7 +8,14 @@ description: Use when a claim has to cross a boundary and still be trustworthy o
   I received", "this turned out to be wrong", "I need to correct", "who did I tell".
 ---
 
-# global-blocks
+# global-blocks: existing Claude Code plugin
+
+This guide describes the existing local agent integration. The project's current
+direction is reusable canonical text through ordinary filesystem reads and saves;
+see the [working design](https://github.com/Playful-Sincerity/global-blocks/blob/main/docs/design.md) and
+[filesystem experiment](filesystem/README.md). Installing this plugin does not mount
+a filesystem or provide an internet protocol. Its display/contract pipeline is not
+a lossless mechanism for editing shared block bodies.
 
 Claims rot quietly. Not dramatically — by one character, three months before anyone
 builds on it. `10n²+2` arrives as `10n2+2`, the sentence still parses, and the
@@ -28,14 +35,14 @@ This gives you six tools that make that failure loud instead of silent.
   like — the id still finds it.
 - A **portal** is a reference to one version — id, hash, origin, stated confidence.
   Small enough to survive a sanitizing channel, which a body is not.
-- Asking for a portal **enrols** you. That is why a correction can be *pushed* to you,
-  where W3C revocation can only be pulled and a retraction propagates not at all.
+- Asking for a portal records its declared holder for correction notices. The current
+  implementation returns those notices to the caller; cross-boundary delivery is unbuilt.
 
 ## Two ways the audience gets known — pick by whether you share a substrate
 
 |  | who the audience is | how it's known |
 |---|---|---|
-| **Inside one substrate** (shared filesystem, shared read-log) | whoever currently holds the link | **computed** — from what was actually read. Nothing is subscribed, so nothing can go stale. |
+| **Inside one substrate** (shared filesystem, shared read-log) | sessions recorded by the local read/event ledger | **computed** from local records and transcript references; this is not an exact active-context manifest. |
 | **Across a boundary** (no shared substrate) | whoever you handed it to | **declared** — `block_portal(holder)`. The only option when you cannot see their read-log. |
 
 Across an org boundary you *cannot* inspect the other side's reads, so naming the holder
@@ -76,13 +83,15 @@ suggestion:
   stays visible, and you are enrolled without calling anything.
 - **Writing it back contracts it again.** Disk always holds the bare `blk_<ID>`; the fill
   is a view. Any `Write`, `Edit`, `MultiEdit` or `NotebookEdit` is rewritten before it
-  lands, so an ordinary edit cannot freeze a live claim into a dead copy — the failure
-  that makes read-time expansion dangerous without an inverse. This half fails **closed**:
+  lands. This preserves references, but edits to an expanded body are discarded rather
+  than committed as a new block version. Use the block tools for current source edits;
+  the separate filesystem experiment is developing a lossless save path. This half fails **closed**:
   a write that cannot be safely contracted is blocked, not waved through.
 - **Using the block tools records the read** under the session id the harness reports.
 - **The staleness check runs on every prompt, every tool call, at the end of each turn,
   and on a resumed session.** Anything you hold that has since been superseded is
-  injected with its diff, unasked. The per-tool-call and end-of-turn legs matter because
+  reported with its diff through local hook context. This records notification behavior,
+  not proof that a model applied a correction. The per-tool-call and end-of-turn legs matter because
   a session working autonomously — no human typing for an hour — would otherwise never
   hear a correction at all.
 
@@ -125,17 +134,16 @@ Jøsang, Hayward & Pope, ACSC 2006**, and the published worked result `(0.74, 0,
 0.5)` is Eq. 19 of that same paper. (Earlier versions of this file cited the 2001
 IJUFKS paper, which does not contain that example — a misattribution inside the tool
 built to catch misattribution.) Reproducing the full result needs the consensus
-operator, which lives in `agent-verify/portal/portal.py`, not in this server; the
-server implements the discount half. Naive scalar multiplication gives `0.73` and
+operator; this server implements only the discount half. Naive scalar multiplication gives `0.73` and
 manufactures 17% disbelief nobody asserted, so the check has teeth.
 
-## The write-side nudge (why you might be reading this unprompted)
+## The write-side gate
 
-If a claim-shaped line (PROVEN / VERIFIED / a percentage / a stated confidence) leaves as
-plain text into a chronicle, board or memory file with no `blk_` reference, the plugin says
-so — once per file, three per session, never in source code. A copy cannot be corrected
-once it leaves; the nudge exists because an entire evening of building this system produced
-dozens of load-bearing claims and zero blocks. Adoption is a write-side problem.
+The existing plugin includes `pre-block-gate.py`: one claim-heavy write per session
+to a chronicle, memory or board surface can be denied with a block-creation reminder.
+Reissuing the identical write passes; source code is excluded. This replaced the
+earlier advisory nudge. It is an adoption experiment in the agent integration, not
+an automatic block-selection mechanism or a requirement of the proposed protocol.
 
 ## Honest limits
 

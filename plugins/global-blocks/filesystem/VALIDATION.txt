@@ -1,0 +1,27 @@
+2026-09-05 — pure save-contract prototype; no filesystem or live-store execution
+
+test_ambiguous_reference_adjacency (test_snapshot.SnapshotTests.test_ambiguous_reference_adjacency) ... ok
+test_bad_base_hash (test_snapshot.SnapshotTests.test_bad_base_hash) ... ok
+test_broken_markers (test_snapshot.SnapshotTests.test_broken_markers) ... ok
+test_complete_deletion (test_snapshot.SnapshotTests.test_complete_deletion) ... ok
+test_duplicate_disagreement (test_snapshot.SnapshotTests.test_duplicate_disagreement) ... ok
+test_identity_validation (test_snapshot.SnapshotTests.test_identity_validation) ... ok
+test_lossless_bodies (test_snapshot.SnapshotTests.test_lossless_bodies) ... ok
+test_metadata_modified (test_snapshot.SnapshotTests.test_metadata_modified) ... ok
+test_nested_export_refused (test_snapshot.SnapshotTests.test_nested_export_refused) ... ok
+test_pinned (test_snapshot.SnapshotTests.test_pinned) ... ok
+test_stripped_metadata_rejected (test_snapshot.SnapshotTests.test_stripped_metadata_rejected) ... ok
+test_surrounding_edit (test_snapshot.SnapshotTests.test_surrounding_edit) ... ok
+test_update_and_prose (test_snapshot.SnapshotTests.test_update_and_prose) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK
+
+Independent adversarial suite
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

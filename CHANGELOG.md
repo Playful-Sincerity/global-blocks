@@ -2,8 +2,8 @@
 
 Notable changes to **global-blocks**. Newest first.
 
-This project is about claims that stay honest after they travel, so the changelog tries to
-hold the same standard: each entry says what changed *and what failure it came from*. Where
+Global Blocks explores reusable canonical text. The changelog records the existing
+plugin and experimental filesystem work separately: each entry says what changed *and what failure it came from*. Where
 a fix exists because we shipped the bug first, it says so.
 
 Versions follow [semver](https://semver.org) loosely, as a `0.x` project: minor bumps carry
@@ -13,6 +13,40 @@ always.
 
 Versions `0.1.0`–`0.7.0` were same-day local iteration and never published; the public
 history starts at `0.7.1`.
+
+---
+
+## [0.11.1] — 2026-10-20
+
+### Canonical text and the filesystem direction
+
+The README now leads with reusable components for text and agent memory as the first
+motivation. Added working design, staged roadmap, contributor instructions and a
+shareable concept overview. The older plugin remains an implementation layer, while
+ordinary filesystem reads/saves and an internet protocol remain the proposed direction.
+Transport is undecided; HTTP is one candidate.
+
+### Added
+
+- `filesystem/` experiment: lossless readable snapshots and save planning, plus an
+  isolated single-block storage adapter that compares expected version and hash.
+  This code was developed locally in September/October and is first included in
+  this public checkpoint. It is not wired into the plugin runtime.
+- Reproducible 24-test suite and four separate snapshot adversarial checks. All passed
+  on 20 October in isolated temporary stores.
+
+### Clarified
+
+- The plugin's display/contract path can truncate content and does not commit edits
+  to displayed bodies. The new save experiment is a separate path.
+- Read/event logs do not prove exact active model context; delivery does not prove use.
+- Source origin labels are unauthenticated; hashes check integrity, not authorship.
+- The native mount, document transaction/recovery, offline reconciliation and remote
+  protocol are not implemented. The older deck is marked historical in the README.
+- Plugin metadata and skill guide now reflect those boundaries and the actual write-side gate.
+
+No existing hook/server behavior or dependencies changed, and no installed plugin
+was updated as part of this repository checkpoint.
 
 ---
 
@@ -241,3 +275,6 @@ worked example in the 2006 paper).
 [0.8.1]: https://github.com/Playful-Sincerity/global-blocks/commit/d012f19
 [0.8.0]: https://github.com/Playful-Sincerity/global-blocks/commit/c34e955
 [0.7.1]: https://github.com/Playful-Sincerity/global-blocks/commit/9c33b01
+
+[0.11.1]: https://github.com/Playful-Sincerity/global-blocks/commits/main
+[0.11.0]: https://github.com/Playful-Sincerity/global-blocks/commit/f6af055
