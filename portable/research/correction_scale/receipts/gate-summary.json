@@ -1,0 +1,638 @@
+{
+  "baseline": {
+    "counts": {
+      "cold_calls": 126,
+      "cold_errors_or_mismatches": 0,
+      "concurrent/adverse_rounds": 0,
+      "concurrent/load_poll_cap_reached": 14,
+      "concurrent/observed_and_acked": 1616,
+      "concurrent/polls/offer": 1616,
+      "concurrent/polls/quiet": 6652,
+      "concurrent/recipient_rounds": 1616,
+      "concurrent/writer_errors": 0,
+      "isolated/adverse_rounds": 0,
+      "isolated/writer_errors": 0
+    },
+    "distributions": {
+      "cold/1000/changed/ack_ns": {
+        "max": 4233500,
+        "n": 21,
+        "p50": 769292,
+        "p95": 2517833,
+        "p99": 4233500
+      },
+      "cold/1000/changed/delivery_schema_ns": {
+        "max": 628959,
+        "n": 21,
+        "p50": 527084,
+        "p95": 587792,
+        "p99": 628959
+      },
+      "cold/1000/changed/pending_ns": {
+        "max": 1255000,
+        "n": 21,
+        "p50": 1081583,
+        "p95": 1155792,
+        "p99": 1255000
+      },
+      "cold/1000/changed/store_schema_ns": {
+        "max": 925959,
+        "n": 21,
+        "p50": 699000,
+        "p95": 864166,
+        "p99": 925959
+      },
+      "cold/1000/changed/subprocess_wall_ns": {
+        "max": 137435084,
+        "n": 21,
+        "p50": 66707083,
+        "p95": 73775708,
+        "p99": 137435084
+      },
+      "cold/1000/quiet/delivery_schema_ns": {
+        "max": 716250,
+        "n": 21,
+        "p50": 498583,
+        "p95": 667917,
+        "p99": 716250
+      },
+      "cold/1000/quiet/pending_ns": {
+        "max": 851000,
+        "n": 21,
+        "p50": 733542,
+        "p95": 836000,
+        "p99": 851000
+      },
+      "cold/1000/quiet/store_schema_ns": {
+        "max": 1963917,
+        "n": 21,
+        "p50": 710042,
+        "p95": 810125,
+        "p99": 1963917
+      },
+      "cold/1000/quiet/subprocess_wall_ns": {
+        "max": 79313750,
+        "n": 21,
+        "p50": 65413708,
+        "p95": 70851875,
+        "p99": 79313750
+      },
+      "cold/10000/changed/ack_ns": {
+        "max": 1041500,
+        "n": 21,
+        "p50": 832292,
+        "p95": 993083,
+        "p99": 1041500
+      },
+      "cold/10000/changed/delivery_schema_ns": {
+        "max": 801958,
+        "n": 21,
+        "p50": 524500,
+        "p95": 665375,
+        "p99": 801958
+      },
+      "cold/10000/changed/pending_ns": {
+        "max": 4230708,
+        "n": 21,
+        "p50": 3288167,
+        "p95": 3558083,
+        "p99": 4230708
+      },
+      "cold/10000/changed/store_schema_ns": {
+        "max": 1015459,
+        "n": 21,
+        "p50": 702833,
+        "p95": 769167,
+        "p99": 1015459
+      },
+      "cold/10000/changed/subprocess_wall_ns": {
+        "max": 72332792,
+        "n": 21,
+        "p50": 69409875,
+        "p95": 71504417,
+        "p99": 72332792
+      },
+      "cold/10000/quiet/delivery_schema_ns": {
+        "max": 705375,
+        "n": 21,
+        "p50": 533334,
+        "p95": 651334,
+        "p99": 705375
+      },
+      "cold/10000/quiet/pending_ns": {
+        "max": 3242416,
+        "n": 21,
+        "p50": 2885625,
+        "p95": 3043125,
+        "p99": 3242416
+      },
+      "cold/10000/quiet/store_schema_ns": {
+        "max": 792833,
+        "n": 21,
+        "p50": 692458,
+        "p95": 778625,
+        "p99": 792833
+      },
+      "cold/10000/quiet/subprocess_wall_ns": {
+        "max": 73482417,
+        "n": 21,
+        "p50": 67988375,
+        "p95": 71644250,
+        "p99": 73482417
+      },
+      "cold/100000/changed/ack_ns": {
+        "max": 1205583,
+        "n": 21,
+        "p50": 941834,
+        "p95": 1126375,
+        "p99": 1205583
+      },
+      "cold/100000/changed/delivery_schema_ns": {
+        "max": 807583,
+        "n": 21,
+        "p50": 535500,
+        "p95": 770250,
+        "p99": 807583
+      },
+      "cold/100000/changed/pending_ns": {
+        "max": 24684166,
+        "n": 21,
+        "p50": 23873584,
+        "p95": 24512334,
+        "p99": 24684166
+      },
+      "cold/100000/changed/store_schema_ns": {
+        "max": 835875,
+        "n": 21,
+        "p50": 686875,
+        "p95": 787750,
+        "p99": 835875
+      },
+      "cold/100000/changed/subprocess_wall_ns": {
+        "max": 93230666,
+        "n": 21,
+        "p50": 89961584,
+        "p95": 92041666,
+        "p99": 93230666
+      },
+      "cold/100000/quiet/delivery_schema_ns": {
+        "max": 742625,
+        "n": 21,
+        "p50": 510500,
+        "p95": 713250,
+        "p99": 742625
+      },
+      "cold/100000/quiet/pending_ns": {
+        "max": 24877208,
+        "n": 21,
+        "p50": 23677500,
+        "p95": 24293250,
+        "p99": 24877208
+      },
+      "cold/100000/quiet/store_schema_ns": {
+        "max": 877541,
+        "n": 21,
+        "p50": 701833,
+        "p95": 835083,
+        "p99": 877541
+      },
+      "cold/100000/quiet/subprocess_wall_ns": {
+        "max": 96685959,
+        "n": 21,
+        "p50": 88676458,
+        "p95": 92911833,
+        "p99": 96685959
+      },
+      "concurrent/ack_ns": {
+        "max": 43907083,
+        "n": 1616,
+        "p50": 405833,
+        "p95": 1630208,
+        "p99": 4380500
+      },
+      "concurrent/offer_pending_ns": {
+        "max": 446874500,
+        "n": 1616,
+        "p50": 23399625,
+        "p95": 97022292,
+        "p99": 129050083
+      },
+      "concurrent/quiet_pending_ns": {
+        "max": 351549125,
+        "n": 6652,
+        "p50": 554291,
+        "p95": 10959541,
+        "p99": 60423667
+      },
+      "concurrent/writer_lock_ns": {
+        "max": 554211250,
+        "n": 202,
+        "p50": 3497958,
+        "p95": 91589875,
+        "p99": 462464916
+      },
+      "concurrent/writer_total_ns": {
+        "max": 554637541,
+        "n": 202,
+        "p50": 3931875,
+        "p95": 91911083,
+        "p99": 462847583
+      },
+      "isolated/writer_lock_ns": {
+        "max": 420209,
+        "n": 202,
+        "p50": 204208,
+        "p95": 355375,
+        "p99": 396750
+      },
+      "isolated/writer_total_ns": {
+        "max": 2453625,
+        "n": 202,
+        "p50": 529167,
+        "p95": 1004000,
+        "p99": 1259292
+      },
+      "single/1000/ack_ns": {
+        "max": 3261833,
+        "n": 202,
+        "p50": 600708,
+        "p95": 729583,
+        "p99": 2267250
+      },
+      "single/1000/idle_pending_ns": {
+        "max": 1625750,
+        "n": 202,
+        "p50": 578125,
+        "p95": 703166,
+        "p99": 808000
+      },
+      "single/1000/offer_pending_ns": {
+        "max": 2095125,
+        "n": 202,
+        "p50": 795542,
+        "p95": 946333,
+        "p99": 1128875
+      },
+      "single/10000/ack_ns": {
+        "max": 2369958,
+        "n": 202,
+        "p50": 655375,
+        "p95": 857292,
+        "p99": 2245375
+      },
+      "single/10000/idle_pending_ns": {
+        "max": 3765250,
+        "n": 202,
+        "p50": 2466042,
+        "p95": 2884875,
+        "p99": 3127167
+      },
+      "single/10000/offer_pending_ns": {
+        "max": 4487375,
+        "n": 202,
+        "p50": 2732375,
+        "p95": 3167042,
+        "p99": 3685833
+      },
+      "single/100000/ack_ns": {
+        "max": 3377500,
+        "n": 202,
+        "p50": 756125,
+        "p95": 1082791,
+        "p99": 2289750
+      },
+      "single/100000/idle_pending_ns": {
+        "max": 56261375,
+        "n": 202,
+        "p50": 22013959,
+        "p95": 28433292,
+        "p99": 38978792
+      },
+      "single/100000/offer_pending_ns": {
+        "max": 56521542,
+        "n": 202,
+        "p50": 22393084,
+        "p95": 27104250,
+        "p99": 49338375
+      }
+    }
+  },
+  "read_gate": {
+    "counts": {
+      "cold_calls": 126,
+      "cold_errors_or_mismatches": 0,
+      "concurrent/adverse_rounds": 0,
+      "concurrent/load_poll_cap_reached": 0,
+      "concurrent/observed_and_acked": 1616,
+      "concurrent/polls/offer": 1616,
+      "concurrent/polls/quiet": 1707,
+      "concurrent/recipient_rounds": 1616,
+      "concurrent/writer_errors": 0,
+      "isolated/adverse_rounds": 0,
+      "isolated/writer_errors": 0
+    },
+    "distributions": {
+      "cold/1000/changed/ack_ns": {
+        "max": 838375,
+        "n": 21,
+        "p50": 704250,
+        "p95": 822459,
+        "p99": 838375
+      },
+      "cold/1000/changed/delivery_schema_ns": {
+        "max": 674875,
+        "n": 21,
+        "p50": 491166,
+        "p95": 628708,
+        "p99": 674875
+      },
+      "cold/1000/changed/pending_ns": {
+        "max": 1911583,
+        "n": 21,
+        "p50": 1565042,
+        "p95": 1839458,
+        "p99": 1911583
+      },
+      "cold/1000/changed/store_schema_ns": {
+        "max": 8216500,
+        "n": 21,
+        "p50": 704458,
+        "p95": 788041,
+        "p99": 8216500
+      },
+      "cold/1000/changed/subprocess_wall_ns": {
+        "max": 81199583,
+        "n": 21,
+        "p50": 66369042,
+        "p95": 69434750,
+        "p99": 81199583
+      },
+      "cold/1000/quiet/delivery_schema_ns": {
+        "max": 750375,
+        "n": 21,
+        "p50": 502375,
+        "p95": 611042,
+        "p99": 750375
+      },
+      "cold/1000/quiet/pending_ns": {
+        "max": 1041375,
+        "n": 21,
+        "p50": 671875,
+        "p95": 836250,
+        "p99": 1041375
+      },
+      "cold/1000/quiet/store_schema_ns": {
+        "max": 2403583,
+        "n": 21,
+        "p50": 696709,
+        "p95": 1955458,
+        "p99": 2403583
+      },
+      "cold/1000/quiet/subprocess_wall_ns": {
+        "max": 69478083,
+        "n": 21,
+        "p50": 64874083,
+        "p95": 66894666,
+        "p99": 69478083
+      },
+      "cold/10000/changed/ack_ns": {
+        "max": 1124959,
+        "n": 21,
+        "p50": 842916,
+        "p95": 1061458,
+        "p99": 1124959
+      },
+      "cold/10000/changed/delivery_schema_ns": {
+        "max": 653625,
+        "n": 21,
+        "p50": 517250,
+        "p95": 594125,
+        "p99": 653625
+      },
+      "cold/10000/changed/pending_ns": {
+        "max": 4949750,
+        "n": 21,
+        "p50": 3728208,
+        "p95": 4027166,
+        "p99": 4949750
+      },
+      "cold/10000/changed/store_schema_ns": {
+        "max": 873125,
+        "n": 21,
+        "p50": 690541,
+        "p95": 841875,
+        "p99": 873125
+      },
+      "cold/10000/changed/subprocess_wall_ns": {
+        "max": 74760833,
+        "n": 21,
+        "p50": 69702417,
+        "p95": 74423625,
+        "p99": 74760833
+      },
+      "cold/10000/quiet/delivery_schema_ns": {
+        "max": 698083,
+        "n": 21,
+        "p50": 549833,
+        "p95": 636792,
+        "p99": 698083
+      },
+      "cold/10000/quiet/pending_ns": {
+        "max": 2751792,
+        "n": 21,
+        "p50": 2634667,
+        "p95": 2744125,
+        "p99": 2751792
+      },
+      "cold/10000/quiet/store_schema_ns": {
+        "max": 2176000,
+        "n": 21,
+        "p50": 708666,
+        "p95": 844750,
+        "p99": 2176000
+      },
+      "cold/10000/quiet/subprocess_wall_ns": {
+        "max": 75210000,
+        "n": 21,
+        "p50": 67794333,
+        "p95": 69354917,
+        "p99": 75210000
+      },
+      "cold/100000/changed/ack_ns": {
+        "max": 3132292,
+        "n": 21,
+        "p50": 911041,
+        "p95": 3078291,
+        "p99": 3132292
+      },
+      "cold/100000/changed/delivery_schema_ns": {
+        "max": 915542,
+        "n": 21,
+        "p50": 544583,
+        "p95": 660375,
+        "p99": 915542
+      },
+      "cold/100000/changed/pending_ns": {
+        "max": 25410583,
+        "n": 21,
+        "p50": 24521500,
+        "p95": 25135709,
+        "p99": 25410583
+      },
+      "cold/100000/changed/store_schema_ns": {
+        "max": 837250,
+        "n": 21,
+        "p50": 699625,
+        "p95": 812541,
+        "p99": 837250
+      },
+      "cold/100000/changed/subprocess_wall_ns": {
+        "max": 94571042,
+        "n": 21,
+        "p50": 90851125,
+        "p95": 92693000,
+        "p99": 94571042
+      },
+      "cold/100000/quiet/delivery_schema_ns": {
+        "max": 680125,
+        "n": 21,
+        "p50": 487375,
+        "p95": 678959,
+        "p99": 680125
+      },
+      "cold/100000/quiet/pending_ns": {
+        "max": 23329958,
+        "n": 21,
+        "p50": 21805541,
+        "p95": 22756625,
+        "p99": 23329958
+      },
+      "cold/100000/quiet/store_schema_ns": {
+        "max": 990333,
+        "n": 21,
+        "p50": 684709,
+        "p95": 848208,
+        "p99": 990333
+      },
+      "cold/100000/quiet/subprocess_wall_ns": {
+        "max": 91489834,
+        "n": 21,
+        "p50": 86894000,
+        "p95": 89706375,
+        "p99": 91489834
+      },
+      "concurrent/ack_ns": {
+        "max": 62828833,
+        "n": 1616,
+        "p50": 268167,
+        "p95": 1566292,
+        "p99": 10324042
+      },
+      "concurrent/offer_pending_ns": {
+        "max": 127338125,
+        "n": 1616,
+        "p50": 11802458,
+        "p95": 67813833,
+        "p99": 97387917
+      },
+      "concurrent/quiet_pending_ns": {
+        "max": 8657792,
+        "n": 1707,
+        "p50": 6060625,
+        "p95": 6872708,
+        "p99": 7561584
+      },
+      "concurrent/writer_lock_ns": {
+        "max": 189875,
+        "n": 202,
+        "p50": 70625,
+        "p95": 127750,
+        "p99": 157542
+      },
+      "concurrent/writer_total_ns": {
+        "max": 1957042,
+        "n": 202,
+        "p50": 715750,
+        "p95": 1017000,
+        "p99": 1479958
+      },
+      "isolated/writer_lock_ns": {
+        "max": 427709,
+        "n": 202,
+        "p50": 185583,
+        "p95": 279083,
+        "p99": 318084
+      },
+      "isolated/writer_total_ns": {
+        "max": 804667,
+        "n": 202,
+        "p50": 429417,
+        "p95": 620292,
+        "p99": 759459
+      },
+      "single/1000/ack_ns": {
+        "max": 931833,
+        "n": 202,
+        "p50": 598750,
+        "p95": 757250,
+        "p99": 905375
+      },
+      "single/1000/idle_pending_ns": {
+        "max": 1406833,
+        "n": 202,
+        "p50": 532250,
+        "p95": 716791,
+        "p99": 1109250
+      },
+      "single/1000/offer_pending_ns": {
+        "max": 3730542,
+        "n": 202,
+        "p50": 1208500,
+        "p95": 1593542,
+        "p99": 1963750
+      },
+      "single/10000/ack_ns": {
+        "max": 5555625,
+        "n": 202,
+        "p50": 653625,
+        "p95": 1520500,
+        "p99": 3141500
+      },
+      "single/10000/idle_pending_ns": {
+        "max": 24211083,
+        "n": 202,
+        "p50": 2239541,
+        "p95": 3218083,
+        "p99": 6100792
+      },
+      "single/10000/offer_pending_ns": {
+        "max": 7897792,
+        "n": 202,
+        "p50": 3136625,
+        "p95": 5232792,
+        "p99": 6475875
+      },
+      "single/100000/ack_ns": {
+        "max": 1511084,
+        "n": 202,
+        "p50": 771792,
+        "p95": 962250,
+        "p99": 1452459
+      },
+      "single/100000/idle_pending_ns": {
+        "max": 30459292,
+        "n": 202,
+        "p50": 21721333,
+        "p95": 23153041,
+        "p99": 27826500
+      },
+      "single/100000/offer_pending_ns": {
+        "max": 37203625,
+        "n": 202,
+        "p50": 23847875,
+        "p95": 25636042,
+        "p99": 36243375
+      }
+    }
+  }
+}
