@@ -29,9 +29,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Install the Linux user-space filesystem tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y fuse python3-fusepy ed
-      - run: /usr/bin/python3 -m portable.linux.smoke
-      - run: /usr/bin/python3 -m portable.linux.edit_smoke
+          sudo apt-get install -y fuse ed
+          python -m pip install fusepy==3.0.1
+      - run: python -m portable.linux.smoke
+      - run: python -m portable.linux.edit_smoke

@@ -62,7 +62,7 @@ class BackupTests(unittest.TestCase):
         self.assertEqual(self.store.read_block(BLOCK), (3, AFTER_BACKUP))
         if os.name == "nt":
             # Query Windows ACLs directly. st_mode carries no DACL information.
-            check = ("$a=Get-Acl -LiteralPath $env:GB_TEST_ARCHIVE; "
+            check = ("$ErrorActionPreference='Stop'; $a=[System.IO.File]::GetAccessControl($env:GB_TEST_ARCHIVE); "
                      "$u=[System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value; "
                      "$r=@($a.GetAccessRules($true,$true,[System.Security.Principal.SecurityIdentifier])); "
                      "if (!$a.AreAccessRulesProtected -or $r.Count -ne 1 -or "
