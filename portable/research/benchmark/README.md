@@ -16,6 +16,8 @@ Two persistent GPT-6 Luna sessions worked the same seeded dispatch queue with im
 
 The writer with corrections received 15 changed sources, used the right value on all 15, and did so five times without rereading that source. The ordinary reader also used the correct policy on all 15 first tickets after a change. The correction arm used 12.7% more gross tokens on the same queue. One pair cannot establish a general quality or cost improvement. The two-million uncached-input limit explains the similar final uncached totals. Cached input is part of gross input, and billed dollars were unavailable. [Delivery and timing](../continuous/receipts/primary/timing-delivery.json) · [Independent artifact audit](../continuous/receipts/primary/independent-audit.json)
 
+The two original ephemeral sessions could not resume after the cap. Two fresh Luna sessions handled the next tickets under a separately frozen protocol. The ordinary reader worked another 240.327 seconds and the correction reader another 285.718 seconds. Each produced five exact tickets in the 15-ticket common prefix. This brought active time per condition to just over one hour across two participants. The primary table and figure use only the original pair. [Continuation design](../continuous/CONTINUATION.md) · [Continuation replay](../continuous/receipts/continuation/score.json)
+
 ![Cumulative exact tickets and uncached input across 176 matched work items](continuous-tickets.png)
 
 ## Source suggestions during authoring
