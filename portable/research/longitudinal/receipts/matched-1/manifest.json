@@ -1,0 +1,13 @@
+{
+  "pilot": false,
+  "compressed": true,
+  "model_requested": "gpt-6-luna",
+  "started": "2026-12-09T08:27:39.146552+00:00",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "commit": "7d2496a32130836540e3c4ff09c736713865b00a",
+  "sha256": {
+    "matched.py": "536e99f4b05cf90cade1b90aa793f08277764e6baeda92f6fa2eee41414d84d1",
+    "run.py": "9a2c5daef1a76074799ad13092f4e9efe039833e9b66c178ee0ccf86be482398",
+    "plan.py": "58458b35cb289133d38823d0599317d8950aeaee01d26a987bccf4de8b736886"
+  }
+}
