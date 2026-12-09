@@ -48,6 +48,10 @@ An ordinary native Codex `cat` of an explicitly registered connected Markdown ex
 
 Synthetic API tests covered 250,000 subscriptions across 5,000 sessions, and a separate case put 100,000 observations in one session. In a paired contention experiment eight pollers competed with a publisher. Publisher lock wait at p95 was 91.6 ms using the original writer-admitting poll and 0.128 ms with a read-only precheck. Quiet-call median increased in the precheck arm and its acknowledgement tail was higher. A later production implementation also covers reads that reintroduced stale text and avoids schema writes in an initialized hook subprocess. Its separate eight-poller rerun recorded 0.138 ms publisher p95, 808/808 recipient acknowledgments, zero writer errors, and 25.65 ms p95 for a quiet check of one 100,000-observation session. The scale clients simulate subscriptions; the native runs establish delivery to actual models. [Routing, polls and distributions](../correction_scale/README.md) · [Paired lock experiment](../correction_scale/read-gate.md) · [Integrated adapter receipt](production-polls/stress-summary.json)
 
+## Timing actual human review
+
+For a local reviewer, run `python -m portable.research.benchmark.human_review 0 review-0.jsonl` from a terminal. Use a new output path and the next assignment number for each consenting new reviewer. In each block of three assignments the ordering is identical. Conditions give no suggestions, optional inline suggestions, or suggestions during the second review. All three receive the same evidence, options and second pass. Breaks between cards are untimed. The local receipt records time from presentation to choice, decisions and projected outcomes. A controller smoke test used a disposable terminal transcript; no human review-time observations have been collected. This instrument measures editorial decision time, not all manual maintenance work.
+
 ## Reproduction
 
 Run from the repository root. All stores and Git repositories used by these commands are disposable. Save new output to a fresh path to preserve the provided receipts.
