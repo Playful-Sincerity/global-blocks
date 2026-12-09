@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import shlex
 import subprocess
+import sys
 import unittest
 
 from portable.active_codex import _ack_line, ack_command, handle, hook_settings, read_command
@@ -42,6 +43,16 @@ class ActiveDeliveryTest(unittest.TestCase):
         return {"hook_event_name": "PostToolUse", "session_id": session, "tool_name": "Bash",
                 "tool_input": {"command": command or read_command(self.path, "live.md")},
                 "tool_response": response}
+
+    def test_quiet_hook_subprocess_can_run_while_a_publisher_holds_the_writer_lock(self):
+        self.delivery.observe("reader", self.v1)
+        event = {"hook_event_name": "UserPromptSubmit", "session_id": "reader"}
+        with self.store._transaction():
+            result = subprocess.run(
+                [sys.executable, "-B", "-m", "portable.active_codex", "hook", str(self.path)],
+                input=json.dumps(event), capture_output=True, text=True, timeout=4, check=True,
+            )
+        self.assertEqual((result.stdout.strip(), result.stderr.strip()), ("", ""))
 
     def test_partial_pinned_and_replayed_reads(self):
         for partial in [self.v1[:200], self.v1[80:], self.v1[:200] + self.v1[300:],

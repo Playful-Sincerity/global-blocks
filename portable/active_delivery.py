@@ -93,6 +93,14 @@ class ActiveDelivery:
 
     def __init__(self, store: Store):
         self.store = store
+        # A fresh hook process usually opens an already initialized database.
+        with store._transaction(write=False) as db:
+            ready, = db.execute("""
+                SELECT count(*) FROM sqlite_schema WHERE type='table' AND name IN
+                  ('active_observations', 'active_read_events', 'active_stale_reads')
+                """).fetchone()
+        if ready == 3:
+            return
         with store._transaction() as db:
             db.execute(SCHEMA)
             db.execute(READ_EVENTS_SCHEMA)
@@ -202,6 +210,18 @@ class ActiveDelivery:
     def pending(self, session: str) -> list[Correction]:
         """Offer bounded current-head corrections until confirmed or read anew."""
         _identity(session)
+        # Either a new head or a freshly reintroduced old live read needs an offer.
+        # No watermark moves here: an update racing a quiet check remains eligible.
+        with self.store._transaction(write=False) as db:
+            ready = db.execute("""
+                SELECT 1 FROM active_stale_reads WHERE session=?
+                UNION ALL
+                SELECT 1 FROM active_observations o JOIN blocks b ON b.id=o.block_id
+                WHERE o.session=? AND b.head > o.revision LIMIT 1
+                """, (session, session)).fetchone()
+        if ready is None:
+            return []
+        # Recheck inside the write transaction before issuing or reusing a token.
         with self.store._transaction() as db:
             rows = db.execute("""
                 SELECT o.block_id, o.revision, b.head, COALESCE(s.document, o.document),

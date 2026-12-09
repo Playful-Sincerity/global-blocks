@@ -144,7 +144,7 @@ def main() -> None:
     elif args.verb == "read":
         if not args.database.is_file():
             parser.error("Store database does not exist")
-        sys.stdout.write(read_frame(Store(args.database), args.document))
+        sys.stdout.write(read_frame(Store(args.database, initialize=False), args.document))
     else:
         try:
             event = json.load(sys.stdin)
@@ -153,7 +153,7 @@ def main() -> None:
             paths = json.loads(args.paths.read_text(encoding="utf-8")) if args.paths else None
             if paths is not None and not isinstance(paths, dict):
                 raise ValueError("Expected path-to-document mapping")
-            result = handle(ActiveDelivery(Store(args.database)), event, paths=paths)
+            result = handle(ActiveDelivery(Store(args.database, initialize=False)), event, paths=paths)
             if result:
                 print(json.dumps(result))
         except (OSError, ValueError, TypeError, AttributeError, sqlite3.Error) as exc:

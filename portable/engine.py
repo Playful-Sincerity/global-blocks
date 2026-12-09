@@ -132,10 +132,14 @@ def _encode_occurrence(
 class Store:
     """Open a file-backed trial database. Each call owns a SQLite transaction."""
 
-    def __init__(self, path: str | Path):
+    def __init__(self, path: str | Path, *, initialize: bool = True):
         if str(path) == ":memory:":
             raise ValueError("Use a file so transactions share the same database")
         self.path = Path(path).resolve()
+        if not initialize:
+            if not self.path.is_file():
+                raise FileNotFoundError(self.path)
+            return
         with self._transaction() as db:
             for statement in SCHEMA.strip().split(";"):
                 if statement.strip():
