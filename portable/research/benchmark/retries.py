@@ -1,0 +1,110 @@
+"""Measure emitted correction context under slow or absent synthetic acknowledgement."""
+from collections import Counter
+from contextlib import closing
+import json
+from pathlib import Path
+import shutil
+import sqlite3
+from tempfile import TemporaryDirectory
+
+from portable.active_codex import handle
+from portable.active_delivery import ActiveDelivery, read_frame
+from portable.engine import Ref, Store
+
+BOUNDARIES = 96
+
+
+def fixture(path,size):
+    store=Store(path)
+    delivery=ActiveDelivery(store)
+    for i in range(size):
+        key=f"blk_{i:026X}"
+        name=f"depot-{i}.md"
+        original=f"Depot {i} accepts dispatch code A{i:04d}."
+        store.create_block(key,original)
+        store.create_document(name,[Ref(key)])
+        assert delivery.observe("author",read_frame(store,name))==1
+        view=store.open(name)
+        store.save(view.token,view.text.replace(f"A{i:04d}",f"B{i:04d}"),f"advance-{i}")
+
+
+def trial(path,size,policy,ack,encoding):
+    delivery=ActiveDelivery(Store(path))
+    first, exposures = {}, Counter()
+    signature=None
+    next_send=delay=0
+    sent=set()
+    acknowledged=set()
+    total_tokens=messages=offered=0
+    exhausted_at=None
+    events=[]
+    for i in range(BOUNDARIES):
+        prompt=(i%16==0)
+        event={"hook_event_name":"UserPromptSubmit" if prompt else "PostToolUse",
+               "session_id":"author","tool_name":"apply_patch"}
+        result=handle(delivery,event)
+        text=result["hookSpecificOutput"]["additionalContext"] if result else ""
+        records=[json.loads(line) for line in text.splitlines() if line.startswith("{")]
+        tokens=[entry["token"] for entry in records]
+        assert all(tokens) and len(tokens)==len(set(tokens))
+        ids=tuple(tokens)
+        if ids!=signature:
+            signature=ids
+            next_send=i
+            delay=1
+        emit=bool(records) and (policy=="always" or prompt or i>=next_send)
+        pcs=0
+        if emit:
+            messages+=1
+            pcs=len(encoding.encode_ordinary(text))
+            total_tokens+=pcs
+            offered+=len(tokens)
+            for token in tokens:
+                first.setdefault(token,i)
+                exposures[token]+=1
+                sent.add(token)
+            next_send=i+delay
+            delay=min(8,delay*2)
+        due=[]
+        for t in tokens:
+            if t not in first:
+                continue
+            if (ack=="immediate" or (ack=="fourth_exposure" and exposures[t]>=4)
+                    or (ack=="three_boundaries_later" and i-first[t]>=3)):
+                due.append(t)
+        if due:
+            assert delivery.acknowledge("author",due)==len(due)
+            acknowledged.update(due)
+        events.append(dict(index=i,eligible=len(tokens),sent=len(tokens) if emit else 0,
+                           encoded_tokens=pcs,acknowledged=len(due)))
+        if len(acknowledged)==size and exhausted_at is None:
+            exhausted_at=i+1
+    with closing(sqlite3.connect(path)) as db:
+        pending,=db.execute("""SELECT count(*) FROM active_observations o JOIN blocks b ON b.id=o.block_id
+                             WHERE o.session='author' AND b.head>o.revision""").fetchone()
+    assert pending==size-len(acknowledged)
+    return dict(sources=size,policy=policy,ack_rule=ack,eligible_events=BOUNDARIES,
+                emitted_messages=messages,unique_offers=len(sent),duplicate_bodies=offered-len(sent),
+                pending=pending,acknowledged=len(acknowledged),drained_at_boundary=exhausted_at,
+                emitted_tokens=total_tokens,events=events)
+
+
+def main():
+    import tiktoken
+    enc=tiktoken.get_encoding("o200k_base")
+    rows=[]
+    with TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        for size in (1,128):
+            base=root/f"base-{size}.sqlite"
+            fixture(base,size)
+            for ack in ("immediate","three_boundaries_later","fourth_exposure","never"):
+                for policy in ("always","coalesce"):
+                    path=root/f"case-{size}-{ack}-{policy}.sqlite"
+                    shutil.copyfile(base,path)
+                    rows.append(trial(path,size,policy,ack,enc))
+    print(json.dumps(dict(tokenizer="o200k_base", boundaries=BOUNDARIES, results=rows)))
+
+
+if __name__=="__main__":
+    main()
