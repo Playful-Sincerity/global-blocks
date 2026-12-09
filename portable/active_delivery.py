@@ -27,6 +27,26 @@ CREATE TABLE IF NOT EXISTS active_observations (
 """
 
 
+READ_EVENTS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS active_read_events (
+    session TEXT NOT NULL,
+    event_id TEXT NOT NULL,
+    PRIMARY KEY (session, event_id)
+)
+"""
+
+STALE_READS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS active_stale_reads (
+    session TEXT NOT NULL,
+    block_id TEXT NOT NULL,
+    revision INTEGER NOT NULL,
+    document TEXT NOT NULL,
+    PRIMARY KEY (session, block_id),
+    FOREIGN KEY (session, block_id) REFERENCES active_observations(session, block_id)
+)
+"""
+
+
 @dataclass(frozen=True)
 class Correction:
     block_id: str
@@ -35,6 +55,7 @@ class Correction:
     document: str
     body: str | None
     token: str | None
+    stale_read_revision: int | None = None
 
 
 def read_frame(store: Store, document: str) -> str:
@@ -74,16 +95,23 @@ class ActiveDelivery:
         self.store = store
         with store._transaction() as db:
             db.execute(SCHEMA)
+            db.execute(READ_EVENTS_SCHEMA)
+            db.execute(STALE_READS_SCHEMA)
 
-    def observe(self, session: str, delivered_frame: str, *, document: str | None = None) -> int:
+    def observe(
+        self, session: str, delivered_frame: str, *, document: str | None = None,
+        event_id: str | None = None,
+    ) -> int:
         """Record only complete, authenticated-by-caller tool output. Return advances."""
         _identity(session)
         source, text = _decode_frame(delivered_frame)
         if document is not None and source != document:
             raise ValueError("Read frame is for a different document")
-        return self._observe(session, source, text, verify_document=False)
+        return self._observe(session, source, text, event_id=event_id, verify_document=False)
 
-    def observe_document(self, session: str, document: str, delivered_text: str) -> int:
+    def observe_document(
+        self, session: str, document: str, delivered_text: str, *, event_id: str | None = None,
+    ) -> int:
         """Accept raw connected text only if the entire mapped document matches."""
         _identity(session)
         _identity(document)
@@ -91,9 +119,13 @@ class ActiveDelivery:
             raise ValueError("Expected a bounded complete document")
         if len(delivered_text.encode("utf-8")) > MAX_READ_BYTES:
             raise ValueError("Document exceeds active delivery's read limit")
-        return self._observe(session, document, delivered_text, verify_document=True)
+        return self._observe(session, document, delivered_text, event_id=event_id, verify_document=True)
 
-    def _observe(self, session: str, document: str, text: str, *, verify_document: bool) -> int:
+    def _observe(
+        self, session: str, document: str, text: str, *, event_id: str | None, verify_document: bool,
+    ) -> int:
+        if event_id is not None:
+            _identity(event_id)
         live = {}
         for occurrence in snapshot.decode(text):
             meta = occurrence.metadata
@@ -116,11 +148,18 @@ class ActiveDelivery:
                 expected = self.store._render(db, document, parts, live_revisions=revisions)
                 if expected != text:
                     raise ValueError("Partial read or mismatch against the mapped connected document")
+            if event_id is not None:
+                inserted = db.execute("""
+                    INSERT INTO active_read_events VALUES (?, ?)
+                    ON CONFLICT(session, event_id) DO NOTHING
+                    """, (session, event_id)).rowcount
+                if not inserted:
+                    return 0
             changed = 0
             for block_id, (revision, body) in live.items():
                 if not verify_document and self.store._block(db, block_id, revision)[1] != body:
                     raise ValueError("Connected read differs from stored revision")
-                changed += db.execute("""
+                advanced = db.execute("""
                     INSERT INTO active_observations (session, block_id, revision, document)
                     VALUES (?, ?, ?, ?)
                     ON CONFLICT(session, block_id) DO UPDATE SET
@@ -128,24 +167,56 @@ class ActiveDelivery:
                         offered_revision=NULL, offer_token=NULL
                     WHERE excluded.revision > active_observations.revision
                     """, (session, block_id, revision, document)).rowcount
+                changed += advanced
+                if advanced or event_id is not None:
+                    self._record_stale_read(db, session, block_id, revision, document, advanced)
             return changed
+
+    @staticmethod
+    def _record_stale_read(db, session, block_id, revision, document, advanced):
+        key = (session, block_id)
+        if advanced:
+            db.execute("DELETE FROM active_stale_reads WHERE session=? AND block_id=?", key)
+            return  # The monotone upsert already invalidated any offer.
+        receipt, = db.execute("""
+            SELECT revision FROM active_observations WHERE session=? AND block_id=?
+            """, key).fetchone()
+        if revision < receipt:
+            db.execute("""
+                INSERT INTO active_stale_reads VALUES (?, ?, ?, ?)
+                ON CONFLICT(session, block_id) DO UPDATE SET
+                    revision=excluded.revision, document=excluded.document
+                """, (*key, revision, document))
+        else:
+            cleared = db.execute(
+                "DELETE FROM active_stale_reads WHERE session=? AND block_id=?", key
+            ).rowcount
+            if not cleared:
+                return
+        # A prior token cannot acknowledge bytes that entered context after its offer.
+        db.execute("""
+            UPDATE active_observations SET offered_revision=NULL, offer_token=NULL
+            WHERE session=? AND block_id=?
+            """, key)
 
     def pending(self, session: str) -> list[Correction]:
         """Offer bounded current-head corrections until confirmed or read anew."""
         _identity(session)
         with self.store._transaction() as db:
             rows = db.execute("""
-                SELECT o.block_id, o.revision, b.head, o.document, o.offered_revision,
-                       o.offer_token, CASE WHEN length(CAST(r.body AS BLOB)) <= ? THEN r.body END
+                SELECT o.block_id, o.revision, b.head, COALESCE(s.document, o.document),
+                       o.offered_revision, o.offer_token, s.revision,
+                       CASE WHEN length(CAST(r.body AS BLOB)) <= ? THEN r.body END
                 FROM active_observations o
-                JOIN blocks b ON b.id=o.block_id AND b.head > o.revision
+                LEFT JOIN active_stale_reads s ON s.session=o.session AND s.block_id=o.block_id
+                JOIN blocks b ON b.id=o.block_id
                 JOIN block_revisions r ON r.block_id=b.id AND r.revision=b.head
-                WHERE o.session=?
+                WHERE o.session=? AND (b.head > o.revision OR s.revision IS NOT NULL)
                 ORDER BY CASE WHEN length(CAST(r.body AS BLOB)) > ? THEN 1 ELSE 0 END, o.block_id
                 LIMIT ?
                 """, (MAX_BODY_BYTES, session, MAX_BODY_BYTES, BATCH_SIZE)).fetchall()
             corrections = []
-            for block_id, seen, head, document, offered, token, body in rows:
+            for block_id, seen, head, document, offered, token, stale, body in rows:
                 if body is None:
                     token = None
                 elif offered != head:
@@ -154,7 +225,7 @@ class ActiveDelivery:
                         UPDATE active_observations SET offered_revision=?, offer_token=?
                         WHERE session=? AND block_id=?
                         """, (head, token, session, block_id))
-                corrections.append(Correction(block_id, seen, head, document, body, token))
+                corrections.append(Correction(block_id, seen, head, document, body, token, stale))
             return corrections
 
     def acknowledge(self, session: str, corrections: list[str]) -> int:
@@ -163,8 +234,18 @@ class ActiveDelivery:
         if len(corrections) > BATCH_SIZE or any(not TOKEN.fullmatch(token) for token in corrections):
             raise ValueError("Expected the opaque tokens from one correction batch")
         with self.store._transaction() as db:
-            return sum(db.execute("""
-                UPDATE active_observations
-                SET revision=offered_revision, offered_revision=NULL, offer_token=NULL
-                WHERE session=? AND offer_token=?
-                """, (session, token)).rowcount for token in corrections)
+            applied = 0
+            for token in corrections:
+                offer = db.execute("SELECT block_id FROM active_observations WHERE session=? AND offer_token=?",
+                                   (session, token)).fetchone()
+                if offer is None:
+                    continue
+                key = (session, offer[0])
+                db.execute("""
+                    UPDATE active_observations
+                    SET revision=MAX(revision, offered_revision), offered_revision=NULL, offer_token=NULL
+                    WHERE session=? AND block_id=?
+                    """, key)
+                db.execute("DELETE FROM active_stale_reads WHERE session=? AND block_id=?", key)
+                applied += 1
+            return applied

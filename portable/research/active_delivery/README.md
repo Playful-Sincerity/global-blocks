@@ -85,3 +85,40 @@ installed globally.
 The scale receipt describes warm single-process API calls on the real SQLite
 mechanism. It excludes hook startup, publisher work, model inference and provider
 billing. Treat the 12 request samples per workload as local timings.
+
+## Follow-up on stale rereads and compaction
+
+The original adapter treated both an exact replay and a separate stale v1 read
+as quiet after an acknowledgment of v2. The follow-up uses Codex's native
+`tool_use_id` to distinguish them. It stores the IDs of accepted live reads
+per session and keeps a reintroduction warning alongside the monotone revision
+receipt. A new stale read invalidates the earlier offer token. Until an
+acknowledgment or a newer accepted read closes the warning, later supported
+boundaries retry it. A repeated delivery of an already processed tool-use ID
+does not create another warning. A harness event with no tool-use ID still
+supports the monotone read observation, and cannot safely raise a fresh
+reintroduction warning. IDs from before this change were never recorded.
+
+```sh
+python3 -B portable/research/active_delivery/adversarial.py run portable/research/active_delivery/native-adversarial.json
+python3 -B portable/research/active_delivery/compact_probe.py portable/research/active_delivery/native-compaction.json
+```
+
+The mixed pin/live trial used an ordinary connected export with a live v1
+occurrence and a v1 pin of the same block. A separate publisher advanced the
+Store while leaving the export at v1. Codex wrote v1|v1 before the update,
+v2|v1 after correction, and v2|v1 after a second ordinary `cat` with identical
+stdout and a different native tool-use ID. Replaying each exact event after
+acknowledgment stayed quiet. Both acknowledgments left the canonical receipt
+at v2.
+
+The compaction trial forced native `thread/compact/start` on an existing CLI
+session through the local app server. The completed turn recorded replacement
+history, and the original full tool output and both occurrence tokens were
+absent from it. The replacement included an opaque compaction item, so this
+evidence does not establish which facts were retained inside it. The adapter
+kept the session's durable subscription. After a later publisher save, the
+next native prompt received a correction and the model wrote the updated live
+value and original pin without a reread. This was one manual compaction case.
+There is no automatic observation eviction or model-context membership test.
+The scale receipt covers the earlier implementation.
