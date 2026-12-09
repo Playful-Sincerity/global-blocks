@@ -207,9 +207,11 @@ class ActiveDelivery:
             WHERE session=? AND block_id=?
             """, key)
 
-    def pending(self, session: str) -> list[Correction]:
+    def pending(self, session: str, *, after_block: str | None = None) -> list[Correction]:
         """Offer bounded current-head corrections until confirmed or read anew."""
         _identity(session)
+        if after_block is not None and not snapshot.ID.fullmatch(after_block):
+            raise ValueError("Expected a block ID for the page cursor")
         # Either a new head or a freshly reintroduced old live read needs an offer.
         # No watermark moves here: an update racing a quiet check remains eligible.
         with self.store._transaction(write=False) as db:
@@ -232,9 +234,12 @@ class ActiveDelivery:
                 JOIN blocks b ON b.id=o.block_id
                 JOIN block_revisions r ON r.block_id=b.id AND r.revision=b.head
                 WHERE o.session=? AND (b.head > o.revision OR s.revision IS NOT NULL)
-                ORDER BY CASE WHEN length(CAST(r.body AS BLOB)) > ? THEN 1 ELSE 0 END, o.block_id
+                ORDER BY CASE
+                    WHEN ? IS NULL THEN (length(CAST(r.body AS BLOB)) > ?)
+                    ELSE (o.block_id <= ?)
+                END, o.block_id
                 LIMIT ?
-                """, (MAX_BODY_BYTES, session, MAX_BODY_BYTES, BATCH_SIZE)).fetchall()
+                """, (MAX_BODY_BYTES, session, after_block, MAX_BODY_BYTES, after_block, BATCH_SIZE)).fetchall()
             corrections = []
             for block_id, seen, head, document, offered, token, stale, body in rows:
                 if body is None:

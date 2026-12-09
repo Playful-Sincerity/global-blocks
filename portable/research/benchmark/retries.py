@@ -1,4 +1,5 @@
 """Measure emitted correction context under slow or absent synthetic acknowledgement."""
+import argparse
 from collections import Counter
 from contextlib import closing
 import json
@@ -28,8 +29,16 @@ def fixture(path,size):
         store.save(view.token,view.text.replace(f"A{i:04d}",f"B{i:04d}"),f"advance-{i}")
 
 
+class PagingDelivery(ActiveDelivery):
+    """The trial advances the cursor only for a batch actually passed to the client."""
+    cursor = None
+
+    def pending(self, session):
+        return super().pending(session, after_block=self.cursor)
+
+
 def trial(path,size,policy,ack,encoding):
-    delivery=ActiveDelivery(Store(path))
+    delivery=(PagingDelivery if policy=="page" else ActiveDelivery)(Store(path))
     first, exposures = {}, Counter()
     signature=None
     next_send=delay=0
@@ -52,9 +61,11 @@ def trial(path,size,policy,ack,encoding):
             signature=ids
             next_send=i
             delay=1
-        emit=bool(records) and (policy=="always" or prompt or i>=next_send)
+        emit=bool(records) and (policy in ("always","page") or prompt or i>=next_send)
         pcs=0
         if emit:
+            if policy=="page":
+                delivery.cursor=records[-1]["block_id"]
             messages+=1
             pcs=len(encoding.encode_ordinary(text))
             total_tokens+=pcs
@@ -66,8 +77,9 @@ def trial(path,size,policy,ack,encoding):
             next_send=i+delay
             delay=min(8,delay*2)
         due=[]
-        for t in tokens:
-            if t not in first:
+        eligible = first.keys() if ack=="three_boundaries_later" else tokens
+        for t in eligible:
+            if t not in first or t in acknowledged:
                 continue
             if (ack=="immediate" or (ack=="fourth_exposure" and exposures[t]>=4)
                     or (ack=="three_boundaries_later" and i-first[t]>=3)):
@@ -91,6 +103,9 @@ def trial(path,size,policy,ack,encoding):
 
 def main():
     import tiktoken
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--paging",action="store_true",help="compare default retry with explicit rotation")
+    args=parser.parse_args()
     enc=tiktoken.get_encoding("o200k_base")
     rows=[]
     with TemporaryDirectory() as tmp:
@@ -99,7 +114,7 @@ def main():
             base=root/f"base-{size}.sqlite"
             fixture(base,size)
             for ack in ("immediate","three_boundaries_later","fourth_exposure","never"):
-                for policy in ("always","coalesce"):
+                for policy in ("always","page" if args.paging else "coalesce"):
                     path=root/f"case-{size}-{ack}-{policy}.sqlite"
                     shutil.copyfile(base,path)
                     rows.append(trial(path,size,policy,ack,enc))

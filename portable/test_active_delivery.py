@@ -44,6 +44,21 @@ class ActiveDeliveryTest(unittest.TestCase):
                 "tool_input": {"command": command or read_command(self.path, "live.md")},
                 "tool_response": response}
 
+    def test_optional_cursor_reaches_other_pending_sources_without_acknowledging(self):
+        ids = [f"blk_{i:026X}" for i in range(6)]
+        for ident in ids:
+            self.store.create_block(ident, "original")
+            self.store.create_document(ident, [Ref(ident)])
+            self.delivery.observe("paging", read_frame(self.store, ident))
+            view = self.store.open(ident)
+            self.store.save(view.token, view.text.replace("original", "new"), "advance-"+ident)
+        first = self.delivery.pending("paging")
+        self.assertEqual([c.block_id for c in first], ids[:4])
+        second = self.delivery.pending("paging", after_block=first[-1].block_id)
+        self.assertEqual([c.block_id for c in second], ids[4:] + ids[:2])
+        self.assertEqual(self.delivery.pending("paging"), first)
+        self.assertEqual([c.token for c in second[2:]], [c.token for c in first[:2]])
+
     def test_quiet_hook_subprocess_can_run_while_a_publisher_holds_the_writer_lock(self):
         self.delivery.observe("reader", self.v1)
         event = {"hook_event_name": "UserPromptSubmit", "session_id": "reader"}
