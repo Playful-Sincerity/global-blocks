@@ -26,7 +26,9 @@ jobs:
       - run: python -m unittest discover -v
       - run: python -m portable.demo
   linux-mount:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    env:
+      FUSE_LIBRARY_PATH: /lib/x86_64-linux-gnu/libfuse.so.2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,7 +37,7 @@ jobs:
       - name: Install the Linux user-space filesystem tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y fuse ed
+          sudo apt-get install -y fuse libfuse2t64 ed
           python -m pip install fusepy==3.0.1
       - run: python -m portable.linux.smoke
       - run: python -m portable.linux.edit_smoke

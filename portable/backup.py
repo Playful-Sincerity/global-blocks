@@ -17,7 +17,6 @@ import argparse
 from contextlib import closing
 import json
 import os
-import re
 import subprocess
 from pathlib import Path
 import sqlite3
@@ -50,13 +49,13 @@ def _private_archive(path: Path) -> None:
     if os.name != "nt":
         return  # NamedTemporaryFile created the archive with mode 0600.
     # Protect the empty file before writing any content; hard links keep its DACL.
-    output = subprocess.check_output(["whoami", "/user", "/fo", "csv", "/nh"])
-    match = re.search(rb"\bS-1-[0-9-]+", output)
-    if match is None:
-        raise OSError("Cannot determine current Windows user SID")
-    sid = match[0].decode("ascii")
-    subprocess.run(["icacls", str(path), "/inheritance:r", "/grant:r", f"*{sid}:(F)"],
-                   check=True, stdout=subprocess.DEVNULL)
+    script = ("$ErrorActionPreference='Stop'; "
+              "$sid=[System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value; "
+              "$acl=New-Object System.Security.AccessControl.FileSecurity; "
+              "$acl.SetSecurityDescriptorSddlForm('D:P(A;;FA;;;' + $sid + ')'); "
+              "[System.IO.File]::SetAccessControl($env:GB_BACKUP_TEMP, $acl)")
+    subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
+                   env={**os.environ, "GB_BACKUP_TEMP": str(path.resolve())}, check=True)
 
 
 def create_backup(source: str | Path, destination: str | Path) -> None:

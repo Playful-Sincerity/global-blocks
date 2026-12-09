@@ -66,7 +66,7 @@ class BackupTests(unittest.TestCase):
                      "$u=[System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value; "
                      "$r=@($a.GetAccessRules($true,$true,[System.Security.Principal.SecurityIdentifier])); "
                      "if (!$a.AreAccessRulesProtected -or $r.Count -ne 1 -or "
-                     "$r[0].IdentityReference.Value -ne $u -or $r[0].AccessControlType -ne 'Allow') {exit 1}")
+                     "$r[0].IdentityReference.Value -ne $u -or $r[0].AccessControlType -ne 'Allow') {throw ('Unexpected backup DACL: ' + $a.GetSecurityDescriptorSddlForm('Access'))}")
             subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", check],
                            env={**os.environ, "GB_TEST_ARCHIVE": str(self.zip_path)}, check=True)
         else:
