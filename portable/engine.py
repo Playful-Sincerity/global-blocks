@@ -72,7 +72,9 @@ CREATE TABLE IF NOT EXISTS saves (
 """
 
 
-def _encode_parts(parts: Iterable[Text | Ref]) -> str:
+def _encode_parts(
+    parts: Iterable[Text | Ref], occurrence_ids: Iterator[str] | None = None
+) -> str:
     rows = []
     for part in parts:
         if isinstance(part, Text):
@@ -89,7 +91,8 @@ def _encode_parts(parts: Iterable[Text | Ref]) -> str:
                 raise ValueError("Invalid block identity")
             if part.revision is not None and (type(part.revision) is not int or part.revision < 1):
                 raise ValueError("Invalid pinned revision")
-            rows.append(["ref", part.block_id, part.revision])
+            occurrence_id = uuid4().hex if occurrence_ids is None else next(occurrence_ids)
+            rows.append(["ref", part.block_id, part.revision, occurrence_id])
         else:
             raise TypeError("Document parts must be Text or Ref")
     return json.dumps(rows, ensure_ascii=False)
@@ -104,6 +107,24 @@ def _parts_from_snapshot(edited: str, occurrences: list) -> Iterator[Text | Ref]
         yield Ref(meta["id"], revision)
         offset = occurrence.end
     yield Text(edited[offset:])
+
+
+def _encode_occurrence(
+    body: str, block_id: str, revision: int, document_id: str, mode: str, occurrence_id: str
+) -> str:
+    # The legacy encoder owns the wire format but chooses a fresh token each call.
+    # Replace its header and closer tokens, leaving the body bytes alone.
+    encoded = snapshot.encode(body, block_id, revision, document_id, mode)
+    header, separator, body_and_closer = encoded.partition(" -->\n")
+    body_text, closer, old_token = body_and_closer.rpartition("\n" + snapshot.END)
+    old_token = old_token.removesuffix(" -->")
+    token = occurrence_id
+    nonce = 0
+    while "\n" + snapshot.END + token + " -->" in body:
+        nonce += 1
+        token = snapshot.digest(f"{occurrence_id}:{nonce}")[:32]
+    header = header.replace(f'"token": "{old_token}"', f'"token": "{token}"')
+    return header + separator + body_text + closer + token + " -->"
 
 
 class Store:
@@ -198,14 +219,16 @@ class Store:
             if kind == "text":
                 pieces.append(value)
                 continue
-            pinned = options[0]
+            pinned, occurrence_id = options
             revision, body = self._block(db, value, pinned)
             mode = "live" if pinned is None else "pinned"
-            pieces.append(body if plain else snapshot.encode(body, value, revision, document_id, mode))
+            pieces.append(body if plain else _encode_occurrence(
+                body, value, revision, document_id, mode, occurrence_id
+            ))
         return "".join(pieces)
 
     def render(self, document_id: str, *, plain: bool = False) -> str:
-        """Read a consistent view without minting a save token."""
+        """Read a consistent view without persisting a save token."""
         with self._transaction(write=False) as db:
             _, parts = self._document(db, document_id)
             return self._render(db, document_id, parts, plain=plain)
@@ -269,7 +292,15 @@ class Store:
                 db.execute("UPDATE blocks SET head = ? WHERE id = ?", (block_revision, block_id))
                 updated = (block_id, block_revision)
 
-            new_parts = _encode_parts(_parts_from_snapshot(edited_text, occurrences))
+            # The document revision matched, so the trusted base's occurrence
+            # order still corresponds to the stored reference order.
+            stored_ids = (row[3] for row in json.loads(current_parts) if row[0] == "ref")
+            base_ids = {
+                block.metadata["token"]: occurrence_id
+                for block, occurrence_id in zip(snapshot.decode(rendered), stored_ids, strict=True)
+            }
+            edited_ids = (base_ids[block.metadata["token"]] for block in occurrences)
+            new_parts = _encode_parts(_parts_from_snapshot(edited_text, occurrences), edited_ids)
             revision = current_revision
             if new_parts != current_parts:
                 revision += 1

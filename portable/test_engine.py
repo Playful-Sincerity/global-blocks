@@ -44,6 +44,36 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(other.read_block(FIRST, 1), (1, "Shared body 🧭\n"))
         self.assertEqual(other.list_documents(), ["a.md", "b.md", "pinned.md"])
 
+    def test_connected_render_is_repeatable_and_keeps_occurrences_across_prose_edits(self):
+        self.store.create_document("repeat.md", (Ref(FIRST), Text("\nBetween\n"), Ref(FIRST)))
+        initial = self.store.render("repeat.md")
+        first = self.store.open("repeat.md")
+        second = self.store.open("repeat.md")
+        self.assertEqual(first.text, initial)
+        self.assertEqual(second.text, initial)
+        self.assertNotEqual(first.token, second.token)
+        tokens = [block.metadata["token"] for block in snapshot.decode(initial)]
+        self.assertEqual(len(set(tokens)), 2)
+        edit = first.text.replace("Between", "Separating prose")
+        self.store.save(first.token, edit, "repeat-edit")
+        self.assertEqual(Store(self.path).render("repeat.md"), edit)
+
+    def test_literal_occurrence_closer_in_later_body_keeps_render_readable_and_stable(self):
+        target = self.store.open("b.md")
+        token = snapshot.decode(target.text)[0].metadata["token"]
+        closer = "\n" + snapshot.END + token + " -->"
+        source = self.store.open("a.md")
+        edit = source.text.replace("Shared body", "Shared body" + closer)
+        self.store.save(source.token, edit, "introduce-literal-closer")
+        rendered = self.store.render("b.md")
+        self.assertEqual(rendered, self.store.open("b.md").text)
+        block, = snapshot.decode(rendered)
+        self.assertIn(closer, block.body)
+        self.assertNotEqual(block.metadata["token"], token)
+        fresh = self.store.open("b.md")
+        self.store.save(fresh.token, "Prose\n" + fresh.text, "collision-prose-edit")
+        self.assertEqual(self.store.render("b.md"), "Prose\n" + rendered)
+
     def test_render_does_not_persist_a_base(self):
         self.store.render("a.md")
         self.store.render("a.md", plain=True)
