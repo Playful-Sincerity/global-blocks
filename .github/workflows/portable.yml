@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest portable.test_engine portable.test_archive portable.test_copy portable.test_backup
+      - run: python -m unittest discover -v
       - run: python -m portable.demo
   linux-mount:
     runs-on: ubuntu-latest
@@ -31,3 +31,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -f portable/linux/Dockerfile -t global-blocks-test .
       - run: docker run --rm --network none --cap-drop ALL --cap-add SYS_ADMIN --device /dev/fuse global-blocks-test
+      - run: docker run --rm --network none --cap-drop ALL --cap-add SYS_ADMIN --device /dev/fuse global-blocks-test python3 -m portable.linux.edit_smoke
