@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "all_policies_correct": 15,
+    "checked_attempts": 15,
+    "checked_hashes": 15,
+    "exact": 5,
+    "exact_ticket_ids": [
+      179,
+      181,
+      185,
+      189,
+      190
+    ]
+  },
+  "corrections": {
+    "all_policies_correct": 16,
+    "checked_attempts": 16,
+    "checked_hashes": 16,
+    "exact": 5,
+    "exact_ticket_ids": [
+      179,
+      181,
+      185,
+      187,
+      190
+    ]
+  }
+}
