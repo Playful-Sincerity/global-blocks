@@ -17,7 +17,7 @@ LIST = re.compile(r"^\s*(?:[-+*]|\d+[.)])\s+")
 MARKUP = re.compile(r"^\s*[#>|<]|[\[\]`]|^ {4}|^\t")
 STATEMENT = re.compile(r"[.!?]$")
 CHANGEABLE = re.compile(
-    r"\b(?:hours?|schedule|closes?|opens?|expires?|must|should|may|never|required|deadline|policy|"
+    r"\b(?:hours?|schedule|closes?|opens?|expires?|must|should|never|required|deadline|policy|"
     r"(?:each|every) (?:day|week|month|year))\b",
     re.I,
 )
