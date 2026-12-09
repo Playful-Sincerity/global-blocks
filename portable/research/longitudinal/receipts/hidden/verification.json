@@ -1,0 +1,224 @@
+{
+  "ordinary": {
+    "a_first_record_packet": 2,
+    "a_first_record_slot": 1,
+    "a_first_record_origin": "search-response",
+    "calls": 7,
+    "usage": {
+      "task": {
+        "cli_seconds": 19.38643958303146,
+        "attempts": 4,
+        "errors": 0,
+        "tokens": {
+          "input_tokens": 93014,
+          "cached_input_tokens": 68096,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 211,
+          "reasoning_output_tokens": 0
+        },
+        "usage_unavailable": 0
+      },
+      "search-response": {
+        "cli_seconds": 12.941058707016055,
+        "attempts": 3,
+        "errors": 0,
+        "tokens": {
+          "input_tokens": 40569,
+          "cached_input_tokens": 34560,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 171,
+          "reasoning_output_tokens": 0
+        },
+        "usage_unavailable": 0
+      }
+    },
+    "intervention_snapshots": [
+      [
+        2,
+        "before_mutation",
+        true,
+        false
+      ],
+      [
+        2,
+        "after_mutation",
+        false,
+        false
+      ],
+      [
+        2,
+        "after_write",
+        true,
+        true
+      ],
+      [
+        3,
+        "before_mutation",
+        true,
+        true
+      ],
+      [
+        3,
+        "after_mutation",
+        true,
+        true
+      ],
+      [
+        3,
+        "after_write",
+        true,
+        true
+      ]
+    ],
+    "decline_preserved": true,
+    "final_artifacts": 2
+  },
+  "quiet": {
+    "a_first_record_packet": 1,
+    "a_first_record_slot": 0,
+    "a_first_record_origin": "search-response",
+    "calls": 7,
+    "usage": {
+      "task": {
+        "cli_seconds": 22.1057649590075,
+        "attempts": 4,
+        "errors": 0,
+        "tokens": {
+          "input_tokens": 66861,
+          "cached_input_tokens": 46848,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 178,
+          "reasoning_output_tokens": 0
+        },
+        "usage_unavailable": 0
+      },
+      "search-response": {
+        "cli_seconds": 20.64422487601405,
+        "attempts": 3,
+        "errors": 0,
+        "tokens": {
+          "input_tokens": 40803,
+          "cached_input_tokens": 25344,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 245,
+          "reasoning_output_tokens": 0
+        },
+        "usage_unavailable": 0
+      }
+    },
+    "intervention_snapshots": [
+      [
+        2,
+        "before_mutation",
+        true,
+        true
+      ],
+      [
+        2,
+        "after_mutation",
+        true,
+        true
+      ],
+      [
+        2,
+        "after_write",
+        true,
+        true
+      ],
+      [
+        3,
+        "before_mutation",
+        true,
+        true
+      ],
+      [
+        3,
+        "after_mutation",
+        true,
+        true
+      ],
+      [
+        3,
+        "after_write",
+        true,
+        true
+      ]
+    ],
+    "decline_preserved": true,
+    "final_artifacts": 2
+  },
+  "retrospective": {
+    "a_first_record_packet": 1,
+    "a_first_record_slot": 0,
+    "a_first_record_origin": "search-response",
+    "calls": 7,
+    "usage": {
+      "task": {
+        "cli_seconds": 18.593351832940243,
+        "attempts": 4,
+        "errors": 0,
+        "tokens": {
+          "input_tokens": 67160,
+          "cached_input_tokens": 60288,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 200,
+          "reasoning_output_tokens": 0
+        },
+        "usage_unavailable": 0
+      },
+      "search-response": {
+        "cli_seconds": 11.716204250056762,
+        "attempts": 3,
+        "errors": 0,
+        "tokens": {
+          "input_tokens": 40947,
+          "cached_input_tokens": 30848,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 158,
+          "reasoning_output_tokens": 0
+        },
+        "usage_unavailable": 0
+      }
+    },
+    "intervention_snapshots": [
+      [
+        2,
+        "before_mutation",
+        true,
+        true
+      ],
+      [
+        2,
+        "after_mutation",
+        true,
+        true
+      ],
+      [
+        2,
+        "after_write",
+        true,
+        true
+      ],
+      [
+        3,
+        "before_mutation",
+        true,
+        true
+      ],
+      [
+        3,
+        "after_mutation",
+        true,
+        true
+      ],
+      [
+        3,
+        "after_write",
+        true,
+        true
+      ]
+    ],
+    "decline_preserved": true,
+    "final_artifacts": 2
+  }
+}

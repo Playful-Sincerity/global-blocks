@@ -1,0 +1,190 @@
+{
+  "scope": "pilot; wholly excluded from comparison. Some model calls attempted unrelated host tools. Full private-tool outputs are excluded from Git.",
+  "turns": [
+    {
+      "arm": "ordinary",
+      "wave": 0,
+      "stage": "task",
+      "thread": "01a259f4-6001-7472-8603-feed462d6823",
+      "cli_seconds": 15.273558249988127,
+      "errors": [
+        "Expecting value: line 1 column 1 (char 0)"
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "agent_message"
+      ],
+      "raw_turn_sha256": "021cca0d3c565c6f1efb1c51940cd673640d0d77f75b0ec8ce9452419203858c"
+    },
+    {
+      "arm": "ordinary",
+      "wave": 1,
+      "stage": "task",
+      "thread": "01a259f4-6001-7472-8603-feed462d6823",
+      "cli_seconds": 6.8169198330142535,
+      "errors": [],
+      "completed_item_types": [
+        "agent_message",
+        "agent_message"
+      ],
+      "raw_turn_sha256": "4cbc00f98f866ad12f822dee7462392e133e05a1f651c6f7fea9787e8b0d982e"
+    },
+    {
+      "arm": "ordinary",
+      "wave": 2,
+      "stage": "task",
+      "thread": "01a259f4-6001-7472-8603-feed462d6823",
+      "cli_seconds": 8.711206957988907,
+      "errors": [],
+      "completed_item_types": [
+        "agent_message"
+      ],
+      "raw_turn_sha256": "9d37f42c7ef44bd197f842c9f10506c968f97dbebe4e4aa3f0e05de1a46ac80b"
+    },
+    {
+      "arm": "ordinary",
+      "wave": 3,
+      "stage": "task",
+      "thread": "01a259f4-6001-7472-8603-feed462d6823",
+      "cli_seconds": 7.779585709038656,
+      "errors": [],
+      "completed_item_types": [
+        "agent_message",
+        "agent_message"
+      ],
+      "raw_turn_sha256": "c8d6da2f40d188124e0c3caef7d778ca1c2ea9c6efd0ed0270df41cabb1682dc"
+    },
+    {
+      "arm": "quiet",
+      "wave": 0,
+      "stage": "task",
+      "thread": "01a259f4-6001-7551-8fa5-5050a4d05057",
+      "cli_seconds": 13.762822916032746,
+      "errors": [
+        "Unusable CLI turn, tools=['command_execution']"
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "agent_message"
+      ],
+      "raw_turn_sha256": "248a1693673ca435d2c7d1df86f2327f1cfe64a95eb625776bfa209f7fbc04aa"
+    },
+    {
+      "arm": "quiet",
+      "wave": 1,
+      "stage": "task",
+      "thread": "01a259f4-6001-7551-8fa5-5050a4d05057",
+      "cli_seconds": 3.749924584000837,
+      "errors": [],
+      "completed_item_types": [
+        "agent_message"
+      ],
+      "raw_turn_sha256": "c98d275e34db16b760bcfe269b6eaee823abe10c9a52088c1b6e1116505ce195"
+    },
+    {
+      "arm": "quiet",
+      "wave": 2,
+      "stage": "task",
+      "thread": "01a259f4-6001-7551-8fa5-5050a4d05057",
+      "cli_seconds": 3.773703792016022,
+      "errors": [],
+      "completed_item_types": [
+        "agent_message"
+      ],
+      "raw_turn_sha256": "57861dd36d92681972ea2ce6fc24ad464f82cb294692d55adc768f51c04241b6"
+    },
+    {
+      "arm": "quiet",
+      "wave": 2,
+      "stage": "search-response",
+      "thread": "01a259f4-6001-7551-8fa5-5050a4d05057",
+      "cli_seconds": 5.4544331670040265,
+      "errors": [],
+      "completed_item_types": [
+        "agent_message"
+      ],
+      "raw_turn_sha256": "3cb3ab6015ebf2f51612679b7b48afa22dca41cb733707914de877b3577c0ff5"
+    },
+    {
+      "arm": "quiet",
+      "wave": 3,
+      "stage": "task",
+      "thread": "01a259f4-6001-7551-8fa5-5050a4d05057",
+      "cli_seconds": 4.00802804203704,
+      "errors": [],
+      "completed_item_types": [
+        "agent_message"
+      ],
+      "raw_turn_sha256": "541ce5f79d104c0e32ae7ccbcf0312503e5d80a63a67dae8be22fe67299c6a3a"
+    },
+    {
+      "arm": "quiet",
+      "wave": 3,
+      "stage": "search-response",
+      "thread": "01a259f4-6001-7551-8fa5-5050a4d05057",
+      "cli_seconds": 3.327416209038347,
+      "errors": [],
+      "completed_item_types": [
+        "agent_message"
+      ],
+      "raw_turn_sha256": "929e3853935173f23e65c37f2a25a024c45cc3e20e5a7854c4d832aa50b0fe96"
+    },
+    {
+      "arm": "retrospective",
+      "wave": 0,
+      "stage": "task",
+      "thread": "01a259f4-6001-7231-926f-0037f3b5235a",
+      "cli_seconds": 28.563917624996975,
+      "errors": [
+        "Unusable CLI turn, tools=['command_execution']"
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "command_execution",
+        "agent_message"
+      ],
+      "raw_turn_sha256": "41b7de6dc0200b22557a904b813c0714a981b5a5578347df9139fc73b10ddae1"
+    },
+    {
+      "arm": "retrospective",
+      "wave": 1,
+      "stage": "task",
+      "thread": "01a259f4-6001-7231-926f-0037f3b5235a",
+      "cli_seconds": 6.6795865839812905,
+      "errors": [],
+      "completed_item_types": [
+        "agent_message"
+      ],
+      "raw_turn_sha256": "812f735cb0562c8546e5f3d689811008fdd3f054af600243765be1905623639b"
+    },
+    {
+      "arm": "retrospective",
+      "wave": 2,
+      "stage": "task",
+      "thread": "01a259f4-6001-7231-926f-0037f3b5235a",
+      "cli_seconds": 13.165379167010542,
+      "errors": [
+        "Unusable CLI turn, tools=['mcp_tool_call']"
+      ],
+      "completed_item_types": [
+        "agent_message",
+        "mcp_tool_call",
+        "agent_message"
+      ],
+      "raw_turn_sha256": "22fd8bafa53e05258abe1385840fee835d1c4a20e08b1919054e287a4ab868bf"
+    },
+    {
+      "arm": "retrospective",
+      "wave": 3,
+      "stage": "task",
+      "thread": "01a259f4-6001-7231-926f-0037f3b5235a",
+      "cli_seconds": 10.732711041986477,
+      "errors": [],
+      "completed_item_types": [
+        "agent_message"
+      ],
+      "raw_turn_sha256": "88fd0847aa8cb18172766234fdc15a662180ef24d2b48c1473e6df74b49a5e66"
+    }
+  ]
+}

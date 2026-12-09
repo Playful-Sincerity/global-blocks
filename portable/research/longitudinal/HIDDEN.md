@@ -1,0 +1,14 @@
+# Initially undisclosed source protocol
+
+The earlier experiments gave every writer the complete authority catalog. Here, the Alder source exists in SQLite from the start, with its exact authoritative body and public lookup key omitted from the initial packet. The initial guide contains the subject and an unverified paraphrase with the same plausible close. The separately governed Birch source, with its own key and canonical body, is supplied in that packet. The fixed print record's commissioning author has explicitly declined a connection. The correct print wording is independent of the live Alder policy.
+
+One compressed cohort of three persistent GPT-6 Luna sessions completes the same four slots. All writers have one authoring broker with the same live/pinned/plain choices and up to two optional search calls per slot. Search runs against the real Store and returns records by owner, topic, or key. The broker conveys each search result in a subsequent input to the same writer session. Writers can search before their first saved edition. A search and an edit require separate responses. The only conditional information added to the default packet is the predetermined advisory.
+
+1. Draft a guide and fixed print release. Quiet's only cue calls attention to the already visible Birch source.
+2. Review the saved guide before any mutation. Retrospective receives one real Store lookup for the existing Alder passage. The candidate list can disclose a source the earlier packet omitted.
+3. Commit Alder's 18:00 → 19:30 revision through the conditional Store save. Score the same guide and release immediately and after all arms get the same maintenance brief and search access.
+4. Commit Alder's 19:30 → 20:15 revision and perform the same measurements again.
+
+For every model call, scan delivered inputs for the exact source key and current canonical body, recording each independently and jointly in a single packet. Classify the first such packet as common task packet, advisory, or agent-requested search result. A task's subject and paraphrased working value are not proof of exact record exposure. If an author discovers Alder by searching before review, the subsequent advisory is not first exposure. Input delivery is observed; model attention is unobserved.
+
+Score the visible Alder guide body against its current source and separately verify it selects the actual governing live identity. Score the fixed print wording and the absence of a connection. Export and retain both artifacts and the real before/after mutation receipts along with all broker packets. Time includes actual CLI calls and no scheduled interval. Human time is unmeasured. This is a search-available, initially hidden condition with one synthetic seed. It cannot establish rates on inaccessible sources or real author populations.
