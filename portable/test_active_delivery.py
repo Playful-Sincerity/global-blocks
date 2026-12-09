@@ -1,10 +1,12 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import shlex
+import subprocess
 import unittest
 
-from portable.active_codex import _ack_line, ack_command, handle, read_command
-from portable.active_delivery import MAX_BODY_BYTES, ActiveDelivery, read_frame
+from portable.active_codex import _ack_line, ack_command, handle, hook_settings, read_command
+from portable.active_delivery import BATCH_SIZE, MAX_BODY_BYTES, ActiveDelivery, read_frame
 from portable.engine import Ref, Store, Text, snapshot
 
 
@@ -102,6 +104,81 @@ class ActiveDeliveryTest(unittest.TestCase):
         self.assertEqual(self.delivery.acknowledge("reader", [prior.token]), 1)
         self.assertEqual(self.delivery.pending("reader")[0].revision, 3)
         self.delivery.observe("reader", read_frame(self.store, "live.md"))
+        self.assertEqual(self.delivery.pending("reader"), [])
+
+    def test_mapped_cat_preserves_delivered_revision_after_head_changes(self):
+        path = self.path.parent / "approved notes.md"
+        original = self.store.render("live.md")
+        path.write_text(original)
+        command = shlex.join(["cat", str(path)])
+        paths = {str(path): "live.md"}
+        publish(self.store, "publisher.md", NEW, "rev2")
+        path.write_text(self.store.render("live.md"))
+        response = handle(self.delivery, self.tool_event(original, command=command), paths=paths)
+        self.assertIn(NEW, json.dumps(response))
+        correction, = self.delivery.pending("reader")
+        self.assertEqual((correction.previous_revision, correction.revision), (1, 2))
+
+    def test_mapped_cat_rejects_incomplete_ambiguous_and_unmapped_output(self):
+        path = self.path.parent / "approved.md"
+        alias = self.path.parent / "alias.md"
+        original = self.store.render("live.md")
+        path.write_text(original)
+        command = shlex.join(["cat", str(path)])
+        paths = {str(path): "live.md", str(alias): "live.md"}
+        cases = [(command, original.rstrip()), (command, original[8:]),
+                 (command + " | head", original), (command + "; true", original),
+                 (command + " " + str(path), original), ("cat approved.md", original),
+                 (command, self.store.render("publisher.md"))]
+        try:
+            alias.symlink_to(path)
+        except OSError:
+            pass  # Some Windows configurations require link-creation privileges.
+        else:
+            cases.append((shlex.join(["cat", str(alias)]), original))
+        publish(self.store, "publisher.md", NEW, "rev2")
+        for rejected, output in cases:
+            with self.subTest(command=rejected, response=output[:20]):
+                event = self.tool_event(output, command=rejected)
+                self.assertIsNone(handle(self.delivery, event, paths=paths))
+                self.assertEqual(self.delivery.pending("reader"), [])
+
+    def test_bounded_batch_exposes_remaining_updates_after_ack(self):
+        documents = []
+        for index in range(BATCH_SIZE + 1):
+            block, doc = f"blk_{index:026X}", f"batch-{index}.md"
+            self.store.create_block(block, OLD)
+            self.store.create_document(doc, [Ref(block)])
+            documents.append(doc)
+            self.delivery.observe("reader", read_frame(self.store, doc))
+        for each in documents:
+            publish(self.store, each, NEW, each)
+        batch = self.delivery.pending("reader")
+        self.assertEqual(len(batch), BATCH_SIZE)
+        self.assertEqual(batch, self.delivery.pending("reader"))
+        self.assertEqual(self.delivery.acknowledge("reader", [item.token for item in batch]), BATCH_SIZE)
+        last, = self.delivery.pending("reader")
+        self.assertNotIn(last.block_id, {each.block_id for each in batch})
+        self.assertEqual(self.delivery.acknowledge("reader", [last.token]), 1)
+        self.assertEqual(self.delivery.pending("reader"), [])
+
+    def test_generated_hook_and_reader_cli(self):
+        def run(command, input=None):
+            return subprocess.run(shlex.split(command), text=True, input=input, cwd=self.path.parent,
+                                  capture_output=True, check=True).stdout
+
+        read = read_command(self.path, "live.md")
+        settings = hook_settings(self.path)
+        after_tool = settings["hooks"]["PostToolUse"][0]["hooks"][0]["command"]
+        wake = settings["hooks"]["UserPromptSubmit"][0]["hooks"][0]["command"]
+        self.assertEqual(run(read), self.v1)
+        self.assertEqual(run(after_tool, json.dumps(self.tool_event(run(read), command=read))), "")
+        publish(self.store, "publisher.md", NEW, "rev2")
+        payload = run(wake, json.dumps({"hook_event_name": "UserPromptSubmit", "session_id": "reader"}))
+        self.assertIn(NEW, payload)
+        correction, = self.delivery.pending("reader")
+        ack = ack_command([correction.token])
+        self.assertEqual(run(after_tool, json.dumps(self.tool_event(run(ack), command=ack))), "")
         self.assertEqual(self.delivery.pending("reader"), [])
 
     def test_unrelated_commands_cannot_enroll_a_read(self):

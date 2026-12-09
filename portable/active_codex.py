@@ -1,14 +1,18 @@
-"""Opt-in Codex Bash PostToolUse and UserPromptSubmit bridge for active delivery."""
+"""Opt-in Codex PostToolUse and UserPromptSubmit bridge for active delivery."""
+import os
+import sys
+
+if __package__ in {None, ""}:
+    # A direct file invocation adds portable/ to sys.path. Its copy.py would
+    # otherwise shadow the standard library module imported by dataclasses.
+    sys.path[0] = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+
 import argparse
 from dataclasses import asdict
 import json
 from pathlib import Path
 import shlex
 import sqlite3
-import sys
-
-if __package__ in {None, ""}:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from portable.active_delivery import ActiveDelivery, BATCH_SIZE, TOKEN, read_frame
 from portable.engine import Store
@@ -26,11 +30,14 @@ def ack_command(tokens: list[str]) -> str:
     return shlex.join([*_argv(), "ack", *tokens])
 
 
-def hook_settings(database: Path) -> dict:
-    command = shlex.join([*_argv(), "hook", str(database.resolve())])
+def hook_settings(database: Path, *, paths: Path | None = None) -> dict:
+    argv = [*_argv(), "hook", str(database.resolve())]
+    if paths is not None:
+        argv.extend(["--paths", str(paths.resolve())])
+    command = shlex.join(argv)
     handler = {"type": "command", "command": command, "timeout": 8}
     return {"hooks": {
-        "PostToolUse": [{"matcher": "^Bash$", "hooks": [handler]}],
+        "PostToolUse": [{"matcher": "^(Bash|apply_patch)$", "hooks": [handler]}],
         "UserPromptSubmit": [{"hooks": [handler]}],
     }}
 
@@ -41,7 +48,9 @@ def _ack_line(tokens: list[str]) -> str:
     return "GB-ACK/1 " + " ".join(tokens) + "\n"
 
 
-def handle(delivery: ActiveDelivery, event: dict, *, emit: bool = True) -> dict | None:
+def handle(
+    delivery: ActiveDelivery, event: dict, *, paths: dict[str, str] | None = None, emit: bool = True,
+) -> dict | None:
     """Consume a native event. The caller supplies the trusted harness event."""
     phase = event.get("hook_event_name")
     if phase not in {"PostToolUse", "UserPromptSubmit"}:
@@ -50,9 +59,11 @@ def handle(delivery: ActiveDelivery, event: dict, *, emit: bool = True) -> dict 
     if not isinstance(session, str) or not session:
         return None
     if phase == "PostToolUse":
-        if event.get("tool_name") != "Bash":
+        tool = event.get("tool_name")
+        if tool not in {"Bash", "apply_patch"}:
             return None
-        _accept_tool_result(delivery, session, event)
+        if tool == "Bash":
+            _accept_tool_result(delivery, session, event, paths or {})
     if not emit:
         return None
     corrections = delivery.pending(session)
@@ -77,14 +88,23 @@ def handle(delivery: ActiveDelivery, event: dict, *, emit: bool = True) -> dict 
     return {"hookSpecificOutput": {"hookEventName": phase, "additionalContext": "\n".join(context)}}
 
 
-def _accept_tool_result(delivery: ActiveDelivery, session: str, event: dict) -> None:
+def _accept_tool_result(
+    delivery: ActiveDelivery, session: str, event: dict, paths: dict[str, str],
+) -> None:
     command = (event.get("tool_input") or {}).get("command")
     response = event.get("tool_response")
     if not isinstance(command, str) or not isinstance(response, str):
         return
     try:
         argv = shlex.split(command)
-        if argv[:3] != _argv() or shlex.join(argv) != command:
+        if shlex.join(argv) != command:
+            return
+        if len(argv) == 2 and argv[0] == "cat" and argv[1] in paths:
+            path = Path(argv[1])
+            if path.is_absolute() and path == path.resolve():
+                delivery.observe_document(session, paths[argv[1]], response)
+            return
+        if argv[:3] != _argv():
             return
         verb, *args = argv[3:]
         if verb == "read" and len(args) == 3 and args[:2] == [str(delivery.store.path), "--"]:
@@ -104,20 +124,27 @@ def main() -> None:
         action.add_argument("database", type=Path)
         if verb == "read":
             action.add_argument("document")
+        else:
+            action.add_argument("--paths", type=Path, help="trusted JSON object mapping absolute paths to document IDs")
     verbs.add_parser("ack").add_argument("tokens", nargs="+")
     args = parser.parse_args()
     if args.verb == "settings":
-        print(json.dumps(hook_settings(args.database), indent=2))
+        print(json.dumps(hook_settings(args.database, paths=args.paths), indent=2))
     elif args.verb == "ack":
         sys.stdout.write(_ack_line(args.tokens))
     elif args.verb == "read":
+        if not args.database.is_file():
+            parser.error("Store database does not exist")
         sys.stdout.write(read_frame(Store(args.database), args.document))
     else:
         try:
             event = json.load(sys.stdin)
             if not args.database.is_file():
                 return
-            result = handle(ActiveDelivery(Store(args.database)), event)
+            paths = json.loads(args.paths.read_text(encoding="utf-8")) if args.paths else None
+            if paths is not None and not isinstance(paths, dict):
+                raise ValueError("Expected path-to-document mapping")
+            result = handle(ActiveDelivery(Store(args.database)), event, paths=paths)
             if result:
                 print(json.dumps(result))
         except (OSError, ValueError, TypeError, AttributeError, sqlite3.Error) as exc:

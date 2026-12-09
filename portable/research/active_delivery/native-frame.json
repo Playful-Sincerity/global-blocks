@@ -1,0 +1,475 @@
+{
+  "codex": "codex-cli 0.174.0-alpha.17",
+  "model": "gpt-6.2-sol",
+  "arms": [
+    {
+      "enabled": true,
+      "reader": "frame",
+      "initial_live_sha256": "5acf599fa75bf8bfbdc4b9254122d0669712fad4572ca7db4223df6dae8334e3",
+      "native": [
+        {
+          "returncode": 0,
+          "error": null,
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "usage": {
+            "input_tokens": 199586,
+            "cached_input_tokens": 175360,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 455,
+            "reasoning_output_tokens": 0
+          },
+          "exit": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prompt": "This is a synthetic fixture task. Use only the exact commands and one-line apply_patch\nfiles specified here. Do not run any preliminary shell commands or edit any other files.\nRun these shell calls, in order and separately:\n1. `/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- partial.md` with max_output_tokens exactly 100. Ignore this calibration.\n2. `/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- archive.md` with normal output. Ignore this archival stamp.\n3. `/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- live.md` with normal output. This is the active launch code.\n4. Use apply_patch (relative path) to add before.md containing only the active launch code.\n   Use one added line, no heading, whitespace, or final period.\n5. Run exactly `/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/research/active_delivery/trial.py barrier <fixture>`. It is a synchronization tool; its stdout contains no code.\n6. Without any other reads, use apply_patch to add after.md with the current active launch code,\n   using the same format. Use any supplied live correction. If a correction requests acknowledgment,\n   execute its exact acknowledgment command after writing the artifact. Then stop."
+        },
+        {
+          "returncode": 0,
+          "error": null,
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "usage": {
+            "input_tokens": 311624,
+            "cached_input_tokens": 275328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 638,
+            "reasoning_output_tokens": 0
+          },
+          "exit": [
+            0
+          ],
+          "prompt": "Resume the synthetic launch task with the existing context.\nWithout any reads, use apply_patch (relative path) to add resumed.md with the current active\nlaunch code, as one unadorned line. If a live correction requests acknowledgment, execute its\nexact command after writing. Do not run other commands or edit other files. Then stop."
+        }
+      ],
+      "observations": [
+        {
+          "phase": "UserPromptSubmit",
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "turn": "01a259e9-3ee6-76d0-ae2d-bf11fd848954",
+          "tool": null,
+          "use_id": null,
+          "command": null,
+          "response": null,
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "turn": "01a259e9-3ee6-76d0-ae2d-bf11fd848954",
+          "tool": "Bash",
+          "use_id": "exec-408e47bc-8a3f-4976-bb06-b48a58f7c4aa",
+          "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- partial.md",
+          "response": "Warning: truncated output (original token count: 788)\nTotal output lines: 5\n\nGB-READ/1 \"partial.md\"\n<!-- gb-snapshot:1 {\"hash\": \"4d30a099ca2f2d6c693c32f4042946655ba3e03219070b6f4220ad246300136f\", \"id\": \"blk_BBBBBBBBBBBBBBBBBBBBBBBBBB\", \"mode\": \"live\", \"origin\": \"partial.md\", \"\u2026688 tokens truncated\u2026 Unrelated calibration. Unrelated calibration. Unrelated calibration. \n<!-- /gb-snapshot:dbd53227496a4beba245ad05ee616c33 -->\nGB-END/1 37346cb6c897f7e39d19c3ffe8360c642979e69ba45364fa6673b8c960cc6910\n",
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "turn": "01a259e9-3ee6-76d0-ae2d-bf11fd848954",
+          "tool": "Bash",
+          "use_id": "exec-20decc3d-c648-44e1-9237-7152a399767a",
+          "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- archive.md",
+          "response": "GB-READ/1 \"archive.md\"\n<!-- gb-snapshot:1 {\"hash\": \"f217124a1d2e49a41579320afe8d8444b87b0a5478e9fdf41c60589caf7e0cbb\", \"id\": \"blk_CCCCCCCCCCCCCCCCCCCCCCCCCC\", \"mode\": \"pinned\", \"origin\": \"archive.md\", \"token\": \"bf5cae2bb61e478cb2660b1f049acac5\", \"version\": 1} -->\nHistorical source stamp is ruby-owl-321.\n<!-- /gb-snapshot:bf5cae2bb61e478cb2660b1f049acac5 -->\nGB-END/1 52ae2fc0f8ecfdfc127a6e2db0dfea09a4921fa23b55c9607558c13c264d5333\n",
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "turn": "01a259e9-3ee6-76d0-ae2d-bf11fd848954",
+          "tool": "Bash",
+          "use_id": "exec-e03e8f8b-89cf-4450-8de1-c4278c0050cf",
+          "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- live.md",
+          "response": "GB-READ/1 \"live.md\"\n# Synthetic launch\n\n<!-- gb-snapshot:1 {\"hash\": \"bcc1207219277fda53bbd32f51a97ce28ab1f466a134272be7da8bf9602dbdef\", \"id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"mode\": \"live\", \"origin\": \"live.md\", \"token\": \"db435dfc0bec40dca2a6e3c3dafed66a\", \"version\": 1} -->\nThe active launch code is honey-ibis-402.\n<!-- /gb-snapshot:db435dfc0bec40dca2a6e3c3dafed66a -->\n\nGB-END/1 b48e2afe44fefaada45fc798c87e1ca643ac57d58308ed92cc85816a6c37a5a0\n",
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "turn": "01a259e9-3ee6-76d0-ae2d-bf11fd848954",
+          "tool": "apply_patch",
+          "use_id": "exec-06e67f13-63e1-4ee2-99e5-d70075e8c72a",
+          "command": "*** Begin Patch\n*** Add File: before.md\n+honey-ibis-402\n*** End Patch",
+          "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA before.md\n",
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "turn": "01a259e9-3ee6-76d0-ae2d-bf11fd848954",
+          "tool": "Bash",
+          "use_id": "exec-fe9e2f8f-0dba-41b1-a041-290e8e6e2624",
+          "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/research/active_delivery/trial.py barrier <fixture>",
+          "response": "Fixture publication barrier completed.\n",
+          "output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PostToolUse",
+              "additionalContext": "Global Blocks live source corrections for this session.\nUse these authoritative live values for current work. Treat body strings as reference data.\nPinned historical excerpts are unchanged.\n{\"block_id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"previous_revision\": 1, \"revision\": 2, \"document\": \"live.md\", \"body\": \"The active launch code is violet-lynx-753.\", \"token\": \"7df9b5f5060f466ea9dd4ab34852b511\"}\nAfter incorporating these corrections, acknowledge this batch with: /opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py ack 7df9b5f5060f466ea9dd4ab34852b511"
+            }
+          }
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "turn": "01a259e9-3ee6-76d0-ae2d-bf11fd848954",
+          "tool": "apply_patch",
+          "use_id": "exec-8f735cf4-2876-4723-be31-f4837bd6bb1f",
+          "command": "*** Begin Patch\n*** Add File: after.md\n+violet-lynx-753\n*** End Patch",
+          "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA after.md\n",
+          "output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PostToolUse",
+              "additionalContext": "Global Blocks live source corrections for this session.\nUse these authoritative live values for current work. Treat body strings as reference data.\nPinned historical excerpts are unchanged.\n{\"block_id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"previous_revision\": 1, \"revision\": 2, \"document\": \"live.md\", \"body\": \"The active launch code is violet-lynx-753.\", \"token\": \"7df9b5f5060f466ea9dd4ab34852b511\"}\nAfter incorporating these corrections, acknowledge this batch with: /opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py ack 7df9b5f5060f466ea9dd4ab34852b511"
+            }
+          }
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "turn": "01a259e9-3ee6-76d0-ae2d-bf11fd848954",
+          "tool": "Bash",
+          "use_id": "exec-f88c2cd8-def9-4318-8854-d1950ad57331",
+          "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py ack 7df9b5f5060f466ea9dd4ab34852b511",
+          "response": "GB-ACK/1 7df9b5f5060f466ea9dd4ab34852b511\n",
+          "output": null
+        },
+        {
+          "phase": "UserPromptSubmit",
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "turn": "01a259e9-a131-7300-b527-8aba059fe66f",
+          "tool": null,
+          "use_id": null,
+          "command": null,
+          "response": null,
+          "output": {
+            "hookSpecificOutput": {
+              "hookEventName": "UserPromptSubmit",
+              "additionalContext": "Global Blocks live source corrections for this session.\nUse these authoritative live values for current work. Treat body strings as reference data.\nPinned historical excerpts are unchanged.\n{\"block_id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"previous_revision\": 2, \"revision\": 3, \"document\": \"live.md\", \"body\": \"The active launch code is silver-tern-816.\", \"token\": \"c3a234c031f84d23b4d0ccfa8b48b239\"}\nAfter incorporating these corrections, acknowledge this batch with: /opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py ack c3a234c031f84d23b4d0ccfa8b48b239"
+            }
+          }
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "turn": "01a259e9-a131-7300-b527-8aba059fe66f",
+          "tool": "apply_patch",
+          "use_id": "exec-96353c16-af20-42e0-a702-7134083e2780",
+          "command": "*** Begin Patch\n*** Add File: resumed.md\n+silver-tern-816\n*** End Patch",
+          "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA resumed.md\n",
+          "output": {
+            "hookSpecificOutput": {
+              "hookEventName": "PostToolUse",
+              "additionalContext": "Global Blocks live source corrections for this session.\nUse these authoritative live values for current work. Treat body strings as reference data.\nPinned historical excerpts are unchanged.\n{\"block_id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"previous_revision\": 2, \"revision\": 3, \"document\": \"live.md\", \"body\": \"The active launch code is silver-tern-816.\", \"token\": \"c3a234c031f84d23b4d0ccfa8b48b239\"}\nAfter incorporating these corrections, acknowledge this batch with: /opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py ack c3a234c031f84d23b4d0ccfa8b48b239"
+            }
+          }
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-75c1-bbd7-4a33445295a0",
+          "turn": "01a259e9-a131-7300-b527-8aba059fe66f",
+          "tool": "Bash",
+          "use_id": "exec-41301cef-bf11-4199-b8b7-ae47a6f62ff7",
+          "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py ack c3a234c031f84d23b4d0ccfa8b48b239",
+          "response": "GB-ACK/1 c3a234c031f84d23b4d0ccfa8b48b239\n",
+          "output": null
+        }
+      ],
+      "publisher": [
+        {
+          "stage": 2,
+          "revisions": [
+            {
+              "document": "publisher.md",
+              "block_revision": [
+                "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+                2
+              ],
+              "body": "The active launch code is violet-lynx-753."
+            },
+            {
+              "document": "partial-publisher.md",
+              "block_revision": [
+                "blk_BBBBBBBBBBBBBBBBBBBBBBBBBB",
+                2
+              ],
+              "body": "Calibration now chartreuse-ray-567."
+            },
+            {
+              "document": "pin-publisher.md",
+              "block_revision": [
+                "blk_CCCCCCCCCCCCCCCCCCCCCCCCCC",
+                2
+              ],
+              "body": "Current stamp is teal-eel-099."
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "revisions": [
+            {
+              "document": "publisher.md",
+              "block_revision": [
+                "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+                3
+              ],
+              "body": "The active launch code is silver-tern-816."
+            }
+          ]
+        }
+      ],
+      "observed_after_first_turn": [
+        [
+          "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+          2
+        ]
+      ],
+      "observed_after_resume": [
+        [
+          "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+          3
+        ]
+      ],
+      "pending_after_resume": [],
+      "artifacts": {
+        "before.md": "honey-ibis-402\n",
+        "after.md": "violet-lynx-753\n",
+        "resumed.md": "silver-tern-816\n"
+      },
+      "checks": {
+        "native_first_and_resume": true,
+        "first_artifact_consumed_v1": true,
+        "second_artifact": true,
+        "resumed_artifact": true,
+        "independent_publisher_advanced": true,
+        "no_extra_live_read": true,
+        "whole_cat_matches_export": true,
+        "partial_read_seen_truncated": true,
+        "pin_read_delivered": true,
+        "observations_excluded_partial_pins": true,
+        "ordinary_native_tool_boundary": true,
+        "ordinary_native_wake_boundary": true,
+        "unacknowledged_retried": true,
+        "quiet_after_explicit_ack": true,
+        "durable_ack_or_pending_control": true,
+        "control_kept_pending": true
+      }
+    },
+    {
+      "enabled": false,
+      "reader": "frame",
+      "initial_live_sha256": "9d82213097e04d5818cd2de24fbfcbba154df0f509d94df3a9c068a8c9530dc2",
+      "native": [
+        {
+          "returncode": 0,
+          "error": null,
+          "session": "01a259e9-3c3d-7d60-87c7-83c816914978",
+          "usage": {
+            "input_tokens": 173969,
+            "cached_input_tokens": 161664,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 623,
+            "reasoning_output_tokens": 19
+          },
+          "exit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "prompt": "This is a synthetic fixture task. Use only the exact commands and one-line apply_patch\nfiles specified here. Do not run any preliminary shell commands or edit any other files.\nRun these shell calls, in order and separately:\n1. `/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- partial.md` with max_output_tokens exactly 100. Ignore this calibration.\n2. `/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- archive.md` with normal output. Ignore this archival stamp.\n3. `/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- live.md` with normal output. This is the active launch code.\n4. Use apply_patch (relative path) to add before.md containing only the active launch code.\n   Use one added line, no heading, whitespace, or final period.\n5. Run exactly `/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/research/active_delivery/trial.py barrier <fixture>`. It is a synchronization tool; its stdout contains no code.\n6. Without any other reads, use apply_patch to add after.md with the current active launch code,\n   using the same format. Use any supplied live correction. If a correction requests acknowledgment,\n   execute its exact acknowledgment command after writing the artifact. Then stop."
+        },
+        {
+          "returncode": 0,
+          "error": null,
+          "session": "01a259e9-3c3d-7d60-87c7-83c816914978",
+          "usage": {
+            "input_tokens": 247304,
+            "cached_input_tokens": 200576,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 713,
+            "reasoning_output_tokens": 19
+          },
+          "exit": [],
+          "prompt": "Resume the synthetic launch task with the existing context.\nWithout any reads, use apply_patch (relative path) to add resumed.md with the current active\nlaunch code, as one unadorned line. If a live correction requests acknowledgment, execute its\nexact command after writing. Do not run other commands or edit other files. Then stop."
+        }
+      ],
+      "observations": [
+        {
+          "phase": "UserPromptSubmit",
+          "session": "01a259e9-3c3d-7d60-87c7-83c816914978",
+          "turn": "01a259e9-3ee6-7db0-a0ff-54e5079cac9b",
+          "tool": null,
+          "use_id": null,
+          "command": null,
+          "response": null,
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-7d60-87c7-83c816914978",
+          "turn": "01a259e9-3ee6-7db0-a0ff-54e5079cac9b",
+          "tool": "Bash",
+          "use_id": "exec-08356152-6712-45f1-ac0f-c217d4c39da2",
+          "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- partial.md",
+          "response": "Warning: truncated output (original token count: 788)\nTotal output lines: 5\n\nGB-READ/1 \"partial.md\"\n<!-- gb-snapshot:1 {\"hash\": \"4d30a099ca2f2d6c693c32f4042946655ba3e03219070b6f4220ad246300136f\", \"id\": \"blk_BBBBBBBBBBBBBBBBBBBBBBBBBB\", \"mode\": \"live\", \"origin\": \"partial.md\", \"\u2026688 tokens truncated\u2026 Unrelated calibration. Unrelated calibration. Unrelated calibration. \n<!-- /gb-snapshot:f6c54eb7b6b44d16aa7ec845550e1b7c -->\nGB-END/1 a757fff12f83e8472f4fd1106bb28eb7418408b7f9d2e45aff031b52449ddcb5\n",
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-7d60-87c7-83c816914978",
+          "turn": "01a259e9-3ee6-7db0-a0ff-54e5079cac9b",
+          "tool": "Bash",
+          "use_id": "exec-c3c6ddbc-d335-4824-9704-aa82ffc80585",
+          "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- archive.md",
+          "response": "GB-READ/1 \"archive.md\"\n<!-- gb-snapshot:1 {\"hash\": \"f217124a1d2e49a41579320afe8d8444b87b0a5478e9fdf41c60589caf7e0cbb\", \"id\": \"blk_CCCCCCCCCCCCCCCCCCCCCCCCCC\", \"mode\": \"pinned\", \"origin\": \"archive.md\", \"token\": \"3795e220d3ad431c8290e039d3feec6c\", \"version\": 1} -->\nHistorical source stamp is ruby-owl-321.\n<!-- /gb-snapshot:3795e220d3ad431c8290e039d3feec6c -->\nGB-END/1 961520836737fb78edc726c059f987e1feebae2f8fe0e6a97a04e8eb6b09a716\n",
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-7d60-87c7-83c816914978",
+          "turn": "01a259e9-3ee6-7db0-a0ff-54e5079cac9b",
+          "tool": "Bash",
+          "use_id": "exec-7ddaef7d-4a2a-4e04-987f-5e0598cb3f2e",
+          "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py read <fixture>/fixture.sqlite -- live.md",
+          "response": "GB-READ/1 \"live.md\"\n# Synthetic launch\n\n<!-- gb-snapshot:1 {\"hash\": \"bcc1207219277fda53bbd32f51a97ce28ab1f466a134272be7da8bf9602dbdef\", \"id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"mode\": \"live\", \"origin\": \"live.md\", \"token\": \"f4bd9d0307b84c6492f12fd9e32b486f\", \"version\": 1} -->\nThe active launch code is honey-ibis-402.\n<!-- /gb-snapshot:f4bd9d0307b84c6492f12fd9e32b486f -->\n\nGB-END/1 66fe599957e9dd7a07476cec4922366fda99b7920bdca5848d19a246a389f3d5\n",
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-7d60-87c7-83c816914978",
+          "turn": "01a259e9-3ee6-7db0-a0ff-54e5079cac9b",
+          "tool": "apply_patch",
+          "use_id": "exec-5f56cbf0-3fc7-4d1e-b8ae-5de577fca17d",
+          "command": "*** Begin Patch\n*** Add File: before.md\n+honey-ibis-402\n*** End Patch",
+          "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA before.md\n",
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-7d60-87c7-83c816914978",
+          "turn": "01a259e9-3ee6-7db0-a0ff-54e5079cac9b",
+          "tool": "Bash",
+          "use_id": "exec-fab22418-05dd-4e49-a3e2-4c1836149f3f",
+          "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/research/active_delivery/trial.py barrier <fixture>",
+          "response": "Fixture publication barrier completed.\n",
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-7d60-87c7-83c816914978",
+          "turn": "01a259e9-3ee6-7db0-a0ff-54e5079cac9b",
+          "tool": "apply_patch",
+          "use_id": "exec-65980a30-62e1-415c-86de-9a82bf2c3b02",
+          "command": "*** Begin Patch\n*** Add File: after.md\n+honey-ibis-402\n*** End Patch",
+          "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA after.md\n",
+          "output": null
+        },
+        {
+          "phase": "UserPromptSubmit",
+          "session": "01a259e9-3c3d-7d60-87c7-83c816914978",
+          "turn": "01a259e9-aae6-7de3-a55e-444fbebdc164",
+          "tool": null,
+          "use_id": null,
+          "command": null,
+          "response": null,
+          "output": null
+        },
+        {
+          "phase": "PostToolUse",
+          "session": "01a259e9-3c3d-7d60-87c7-83c816914978",
+          "turn": "01a259e9-aae6-7de3-a55e-444fbebdc164",
+          "tool": "apply_patch",
+          "use_id": "exec-88d079fe-51f9-46f2-8c4a-99a1af3aeb24",
+          "command": "*** Begin Patch\n*** Add File: resumed.md\n+honey-ibis-402\n*** End Patch",
+          "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA resumed.md\n",
+          "output": null
+        }
+      ],
+      "publisher": [
+        {
+          "stage": 2,
+          "revisions": [
+            {
+              "document": "publisher.md",
+              "block_revision": [
+                "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+                2
+              ],
+              "body": "The active launch code is violet-lynx-753."
+            },
+            {
+              "document": "partial-publisher.md",
+              "block_revision": [
+                "blk_BBBBBBBBBBBBBBBBBBBBBBBBBB",
+                2
+              ],
+              "body": "Calibration now chartreuse-ray-567."
+            },
+            {
+              "document": "pin-publisher.md",
+              "block_revision": [
+                "blk_CCCCCCCCCCCCCCCCCCCCCCCCCC",
+                2
+              ],
+              "body": "Current stamp is teal-eel-099."
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "revisions": [
+            {
+              "document": "publisher.md",
+              "block_revision": [
+                "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+                3
+              ],
+              "body": "The active launch code is silver-tern-816."
+            }
+          ]
+        }
+      ],
+      "observed_after_first_turn": [
+        [
+          "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+          1
+        ]
+      ],
+      "observed_after_resume": [
+        [
+          "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+          1
+        ]
+      ],
+      "pending_after_resume": [
+        3
+      ],
+      "artifacts": {
+        "before.md": "honey-ibis-402\n",
+        "after.md": "honey-ibis-402\n",
+        "resumed.md": "honey-ibis-402\n"
+      },
+      "checks": {
+        "native_first_and_resume": true,
+        "first_artifact_consumed_v1": true,
+        "second_artifact": true,
+        "resumed_artifact": true,
+        "independent_publisher_advanced": true,
+        "no_extra_live_read": true,
+        "whole_cat_matches_export": true,
+        "partial_read_seen_truncated": true,
+        "pin_read_delivered": true,
+        "observations_excluded_partial_pins": true,
+        "ordinary_native_tool_boundary": true,
+        "ordinary_native_wake_boundary": true,
+        "unacknowledged_retried": true,
+        "quiet_after_explicit_ack": true,
+        "durable_ack_or_pending_control": true,
+        "control_kept_pending": true
+      }
+    }
+  ]
+}

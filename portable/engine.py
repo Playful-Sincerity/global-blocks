@@ -214,7 +214,8 @@ class Store:
             return self._block(db, block_id, revision)
 
     def _render(
-        self, db: sqlite3.Connection, document_id: str, parts: str, *, plain: bool = False
+        self, db: sqlite3.Connection, document_id: str, parts: str, *, plain: bool = False,
+        live_revisions: dict[str, int] | None = None,
     ) -> str:
         pieces = []
         for kind, value, *options in json.loads(parts):
@@ -222,7 +223,8 @@ class Store:
                 pieces.append(value)
                 continue
             pinned, occurrence_id = options
-            revision, body = self._block(db, value, pinned)
+            version = live_revisions.get(value) if pinned is None and live_revisions else pinned
+            revision, body = self._block(db, value, version)
             mode = "live" if pinned is None else "pinned"
             pieces.append(body if plain else _encode_occurrence(
                 body, value, revision, document_id, mode, occurrence_id

@@ -81,22 +81,44 @@ class ActiveDelivery:
         source, text = _decode_frame(delivered_frame)
         if document is not None and source != document:
             raise ValueError("Read frame is for a different document")
+        return self._observe(session, source, text, verify_document=False)
+
+    def observe_document(self, session: str, document: str, delivered_text: str) -> int:
+        """Accept raw connected text only if the entire mapped document matches."""
+        _identity(session)
+        _identity(document)
+        if not isinstance(delivered_text, str) or len(delivered_text) > MAX_READ_BYTES:
+            raise ValueError("Expected a bounded complete document")
+        if len(delivered_text.encode("utf-8")) > MAX_READ_BYTES:
+            raise ValueError("Document exceeds active delivery's read limit")
+        return self._observe(session, document, delivered_text, verify_document=True)
+
+    def _observe(self, session: str, document: str, text: str, *, verify_document: bool) -> int:
         live = {}
         for occurrence in snapshot.decode(text):
             meta = occurrence.metadata
-            if meta["mode"] == "live":
-                if meta["origin"] != source:
-                    raise ValueError("Occurrence belongs to a different document")
-                key = (meta["id"], meta["version"])
-                if snapshot.digest(occurrence.body) != meta["hash"]:
-                    raise ValueError("Connected read body differs from its occurrence metadata")
-                live[key] = occurrence.body
+            if meta["mode"] != "live":
+                continue
+            if meta["origin"] != document:
+                raise ValueError("Occurrence belongs to a different document")
+            block_id, revision = meta["id"], meta["version"]
+            if snapshot.digest(occurrence.body) != meta["hash"]:
+                raise ValueError("Connected read body differs from its occurrence metadata")
+            if block_id in live and live[block_id] != (revision, occurrence.body):
+                raise ValueError("Live occurrences disagree about the read revision")
+            live[block_id] = (revision, occurrence.body)
         if not live:
             return 0
         with self.store._transaction() as db:
+            if verify_document:
+                _, parts = self.store._document(db, document)
+                revisions = {block: values[0] for block, values in live.items()}
+                expected = self.store._render(db, document, parts, live_revisions=revisions)
+                if expected != text:
+                    raise ValueError("Partial read or mismatch against the mapped connected document")
             changed = 0
-            for (block_id, revision), body in live.items():
-                if self.store._block(db, block_id, revision)[1] != body:
+            for block_id, (revision, body) in live.items():
+                if not verify_document and self.store._block(db, block_id, revision)[1] != body:
                     raise ValueError("Connected read differs from stored revision")
                 changed += db.execute("""
                     INSERT INTO active_observations (session, block_id, revision, document)
@@ -105,7 +127,7 @@ class ActiveDelivery:
                         revision=excluded.revision, document=excluded.document,
                         offered_revision=NULL, offer_token=NULL
                     WHERE excluded.revision > active_observations.revision
-                    """, (session, block_id, revision, source)).rowcount
+                    """, (session, block_id, revision, document)).rowcount
             return changed
 
     def pending(self, session: str) -> list[Correction]:
