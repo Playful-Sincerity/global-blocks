@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import sqlite3
 import sys
+import time
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
@@ -126,27 +127,45 @@ def inspect_download(path: Path, gist: str, submitted: str):
             "base": base[0], "current": head[1], "proposal": submitted}
 
 
+def refresh(path: Path, gist: str):
+    try:
+        rev, state = pull(path, gist)
+    except (URLError, TimeoutError, ConnectionError) as exc:
+        rev, _ = cached(path, gist)
+        print(f"Last known revision {rev}; refresh failed ({type(exc).__name__})",
+              file=sys.stderr, flush=True)
+        return 2
+    print(f"{state} v{rev}", flush=True)
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["pull", "read", "download", "inspect-download"])
+    parser.add_argument("command", choices=["pull", "watch", "read", "download", "inspect-download"])
     parser.add_argument("gist")
     parser.add_argument("store", type=Path)
     parser.add_argument("--output", type=Path, help="fresh filename for download")
     parser.add_argument("--input", type=Path, help="downloaded Markdown file for review")
+    parser.add_argument("--interval", type=int, default=60, help="watch interval in seconds (minimum 5)")
     args = parser.parse_args()
+    if args.interval < 5:
+        parser.error("watch interval must be at least five seconds")
     if (args.command == "inspect-download") != bool(args.input):
         parser.error("inspect-download requires --input")
     if (args.command == "download") != bool(args.output):
         parser.error("download requires --output and the other commands omit it")
     try:
         if args.command == "pull":
+            return refresh(args.store, args.gist)
+        if args.command == "watch":
+            delay = args.interval
             try:
-                rev, state = pull(args.store, args.gist)
-            except (URLError, TimeoutError, ConnectionError) as exc:
-                rev, _ = cached(args.store, args.gist)
-                print(f"Last known revision {rev}; refresh failed ({type(exc).__name__})", file=sys.stderr)
-                return 2
-            print(f"{state} v{rev}")
+                while True:
+                    status = refresh(args.store, args.gist)
+                    delay = args.interval if status == 0 else min(max(args.interval, 300), delay * 2)
+                    time.sleep(delay)
+            except KeyboardInterrupt:
+                return 0
         elif args.command == "inspect-download":
             print(json.dumps(inspect_download(args.store, args.gist, args.input.read_bytes().decode("utf-8")), indent=2))
         else:

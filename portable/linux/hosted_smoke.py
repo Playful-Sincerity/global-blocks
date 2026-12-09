@@ -3,10 +3,12 @@ import argparse
 from pathlib import Path
 import shutil
 import subprocess
+import sys
+import time
 from tempfile import TemporaryDirectory
 
 from portable.engine import Ref, Store, Text, snapshot
-from portable.hosted import fetch, ingest, pull
+from portable.hosted import fetch, ingest
 from portable.linux.smoke import mounted
 
 
@@ -28,8 +30,19 @@ def main():
             target = point / "brief.md"
             before = subprocess.check_output(["cat", target])
             with target.open("rb") as earlier:
-                assert pull(store.path, args.gist) == (2, "updated")
-                after = subprocess.check_output(["cat", target])
+                watcher = subprocess.Popen([sys.executable, "-m", "portable.hosted", "watch",
+                                            args.gist, store.path, "--interval", "5"])
+                try:
+                    deadline = time.monotonic() + 20
+                    after = before
+                    while after == before and time.monotonic() < deadline:
+                        if watcher.poll() is not None:
+                            raise RuntimeError("Watcher exited before publishing the revision")
+                        time.sleep(0.1)
+                        after = subprocess.check_output(["cat", target])
+                finally:
+                    watcher.terminate()
+                    watcher.wait(timeout=5)
                 assert before != after and earlier.read() == before
             assert b"Thursday" in before and b"Friday" in after
             print("HTTPS revisions v1 and v2 verified. Mounted cat advanced Thursday -> Friday. Held reader kept Thursday.")
