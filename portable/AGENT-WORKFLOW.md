@@ -33,6 +33,12 @@ python -m portable.research.prewrite_trial --replay portable/research
 
 The Linux writable-mount smoke test also saves those bytes using ordinary file operations and checks fresh reads after the source advances. The trials cover a bounded fixture. General Codex patch translation, native Claude dispatch and author adoption on unprompted tasks remain to be tested.
 
+## Receive a correction after reading a live block
+
+A Codex session can subscribe when it reads the complete connected document through a mapped, verified `cat`. If a separate publisher changes a live source, the next supported tool boundary or prompt can deliver the changed passage with its revision. A pin stays at its earlier revision. Acknowledgment or a newer verified read clears an outstanding offer. Configure this bridge per project with a trusted path map. [Setup and native four-agent demonstration](research/active_delivery/README.md)
+
+Use the authoring hook to choose whether future edits should propagate into a file. Use the correction hook when an agent has already read the earlier revision. A writer can finish both tasks through ordinary document operations. Partial reads, uncovered shell commands and unconfigured sessions have separate coverage limits. [Measurement and known limits](research/benchmark/README.md#active-agent-delivery-and-scale)
+
 ## Repeat the bounded writing-agent trial
 
 ```sh
