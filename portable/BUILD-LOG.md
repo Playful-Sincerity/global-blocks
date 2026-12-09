@@ -1,0 +1,62 @@
+# Global Blocks engineering log
+
+## 8 December 2026 · First standalone filesystem slice
+
+**Question.** Can a shared passage remain canonical while ordinary programs see a normal file and disconnected edits stay recoverable?
+
+~~~mermaid
+flowchart LR
+    S["Canonical block · Thursday → Friday"] --> N["Meeting notes · Friday"]
+    S --> B["Project brief · Friday"]
+    P["Pinned revision · Thursday"] --> M["Approved minutes · Thursday"]
+    B0["Earlier brief · Thursday"] --> O["Offline edit · Monday"]
+    O --> R["Review base, published text and proposal"]
+    S --> R
+~~~
+
+### What we observed
+
+| Work | Evidence |
+| --- | --- |
+| Storage and saves | A single SQLite transaction commits a prose change, one block change and a retry receipt. A forced process exit rolled back both changes. Two competing writers produced one winner. Reopening a pin preserved its old body. |
+| Stable bytes | Earlier draft output minted new occurrence IDs on every render. Persisting occurrence IDs made repeated reads byte-identical. Adding local prose preserves the identity of both occurrences of a repeated block. |
+| Linux mount | A disposable Debian arm64 container mounted two real FUSE filesystems. Independent `cat`, `grep` and `cp` calls saw the expected bytes. Reopening after a shrink returned the new head. A held descriptor could still read its old tail beyond the new EOF. Connected copies retained distinct v1 and v2 metadata after unmount. |
+| Editors | Vim and ed each changed a separate Markdown working copy made from a common base. Explicitly publishing the first advanced the canonical block. Publishing the other returned a conflict and left its bytes intact. Retrying the first replayed the receipt. [Repeat the editor trial](editor_trial.py). |
+| Offline review | Read-back from a ZIP after removing the source directory preserved exact UTF-8, CRLF, original bases, dirty copies and included history. A detached Markdown file opened independently. |
+| Whole-store restore | A private ZIP captured readable documents and the SQLite store, including uncheckpointed WAL contents. Restoring the database image recovered IDs, current and pinned revisions, history and save receipts. Changes arriving after the freeze stayed outside that backup. |
+| Git comparison | Two real Git commits shared one parent. An expected-old-value update published the first. Git rejected the stale second update while an explicit proposal ref kept its content reachable. This establishes a viable history primitive. The storage trial still uses SQLite to bind the document, block and retry receipt in one transaction. [Repeat the Git trial](git_trial.py). |
+
+The three Sol work lanes covered the engine and offline edit path, the OS adapter, and independent validation and archival. Integration combined those paths into the runnable demo. The work started at `fe3bb83` on an isolated branch. The demo generates its visual log from successful assertions against the store and the opened review archive.
+
+### What scales with the number of documents
+
+The fixture used the same 1,230-byte block in 1, 32 and 256 documents. One source edit changed one head, inserted one revision and recorded one receipt at every size. It updated zero document rows. All newly rendered documents resolved the new revision. Every already-exported ordinary copy stayed frozen.
+
+| Documents | Plain bytes across all files | Connected bytes across all files | Median time to reopen all connected files |
+| ---: | ---: | ---: | ---: |
+| 1 | 1,267 | 1,557 | 0.11 ms |
+| 32 | 40,544 | 49,824 | 3.10 ms |
+| 256 | 324,352 | 398,592 | 26.81 ms |
+
+Seven warm samples from one macOS arm64 run, one SQLite transaction per reopen. A separate run took about 375 ms for 256 opens, illustrating the variability of host timings. These measurements exclude filesystem callbacks, network checks and editor caching. The 290-byte metadata cost is per occurrence in this fixture. Re-reading the entire collection repeats the body regardless of how efficiently the canonical write was stored. [Raw timings and row changes](evidence/macos-fanout.json).
+
+The first performance work should measure metadata lookups and repeated reads in a real editor. The mount now resolves ordinary names directly. It still renders the body for a path size check, holds complete bytes per open handle and scans IDs for unusually long hashed filenames. A cache keyed by document layout revision and resolved block revisions can reuse work while preserving each open handle's view.
+
+### What the token experiment actually measures
+
+For a separate 256-document fixture, a full plain reread encoded to 58,368 tokens with `o200k_base`. The connected form encoded to 93,323. For a reader already holding those documents and the occurrence mapping, one 47-token correction reproduced the new plain text byte for byte. Keeping the previous plain payloads plus that correction totaled 58,415 tokens. This establishes the size of an incremental update under explicit assumptions. Real agent comprehension, request construction, eviction, caching and billing need a separate experiment. The tokenizer is an optional experiment dependency. [Exact inputs and counts](evidence/update-tokens.json) · [Experiment](token_trial.py).
+
+### Decisions for product review
+
+1. **What travels when someone drags a file out?** The prototype has a plain mount by default and a connected mount for copies carrying inline provenance. For the first product, test a connected default in Markdown with a clearly labeled **Copy plain text** action. Compare what users see in a source editor, in a rendered preview and on a recipient's unconfigured computer.
+2. **What does a conflict feel like?** Keep the published head and the complete local proposal. The prototype offers manual three-version review. The next editor trial should determine where to show that proposal, how to signal an unsuccessful save and how to keep both copies after the editor closes.
+3. **Which native download ships first?** Use Linux as the reproducible reference. Prioritize macOS for a human desktop demo, then Windows. Native acceptance includes Finder or Explorer, an actual editor save, upgrade and uninstall on a clean machine. Apple documents its FSKit integration and Windows has WinFsp. [Apple FSKit sample](https://developer.apple.com/documentation/fskit/building-a-passthrough-file-system) · [WinFsp tutorial](https://winfsp.dev/doc/WinFsp-Tutorial/).
+4. **When does a repeated sentence become a shared block?** Start with an explicit author decision. Later, Blockify can identify candidates and explain the effect of linking them. Test independent facts that happen to share identical wording alongside examples that should update together.
+
+### Next implementation gate
+
+Capture in-place save and temp-file-plus-rename behavior from two unmodified editors on a writable Linux test mount. Bind the new bytes to the exact editing base. Exercise concurrent buffers, delete, truncate, interrupted close and retry. Require a recoverable proposal whenever attribution is ambiguous. Then carry the same contract into a native desktop adapter.
+
+After that gate, build a two-machine resolver with identity, read/write authority, conditional publication and durable offline proposals. Defer automatic agent corrections until the filesystem path is stable. Measure total request tokens and update delivery for real tasks before claiming reduced spend.
+
+The CI workflow covers the portable suite on macOS, Windows and Ubuntu and the actual mount on Ubuntu. Hosted execution requires running the workflow on GitHub. Local Docker results exercise the Linux guest. [Docker FUSE device and capability guidance](https://docs.docker.com/engine/containers/run/).

@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest portable.test_engine portable.test_archive portable.test_copy
+      - run: python -m unittest portable.test_engine portable.test_archive portable.test_copy portable.test_backup
       - run: python -m portable.demo
   linux-mount:
     runs-on: ubuntu-latest

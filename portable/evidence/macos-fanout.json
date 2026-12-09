@@ -1,0 +1,204 @@
+{
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.14.7",
+    "sqlite": "3.53.4"
+  },
+  "source_body_utf8_bytes": 1230,
+  "source_body_sha256": "5a18c01e222a2eecba95a988b091300e4bf8d12146750dd11cccf85f9de358e7",
+  "read_workloads": {
+    "source": "one Store.read_block call",
+    "all_connected_documents": "one Store.render call per document, each with its own transaction"
+  },
+  "timing_scope": "Local warm end-to-end engine reads. Excludes setup, verification, mount, and archive.",
+  "byte_scope": "Rendered UTF-8 payloads. Excludes SQLite storage and filesystem allocation.",
+  "results": [
+    {
+      "documents": 1,
+      "rows_changed_by_source_save": {
+        "blocks": {
+          "inserted": 0,
+          "updated": 1,
+          "deleted": 0
+        },
+        "block_revisions": {
+          "inserted": 1,
+          "updated": 0,
+          "deleted": 0
+        },
+        "documents": {
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        },
+        "edit_bases": {
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        },
+        "saves": {
+          "inserted": 1,
+          "updated": 0,
+          "deleted": 0
+        }
+      },
+      "stale_ordinary_copies": 1,
+      "stale_connected_reopens": 0,
+      "plain_utf8_bytes": 1267,
+      "connected_utf8_bytes": 1557,
+      "envelope_overhead_utf8_bytes": 290,
+      "repeated_body_utf8_bytes_in_either_rendering": 1230,
+      "warm_reopen_timing": {
+        "source": {
+          "median_ms": 0.0813,
+          "samples_ns": [
+            116958,
+            81333,
+            77458,
+            72250,
+            73458,
+            114875,
+            93583
+          ]
+        },
+        "all_connected_documents": {
+          "median_ms": 0.1074,
+          "samples_ns": [
+            142125,
+            111875,
+            91375,
+            91375,
+            100625,
+            126875,
+            107417
+          ]
+        }
+      }
+    },
+    {
+      "documents": 32,
+      "rows_changed_by_source_save": {
+        "blocks": {
+          "inserted": 0,
+          "updated": 1,
+          "deleted": 0
+        },
+        "block_revisions": {
+          "inserted": 1,
+          "updated": 0,
+          "deleted": 0
+        },
+        "documents": {
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        },
+        "edit_bases": {
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        },
+        "saves": {
+          "inserted": 1,
+          "updated": 0,
+          "deleted": 0
+        }
+      },
+      "stale_ordinary_copies": 32,
+      "stale_connected_reopens": 0,
+      "plain_utf8_bytes": 40544,
+      "connected_utf8_bytes": 49824,
+      "envelope_overhead_utf8_bytes": 9280,
+      "repeated_body_utf8_bytes_in_either_rendering": 39360,
+      "warm_reopen_timing": {
+        "source": {
+          "median_ms": 0.0765,
+          "samples_ns": [
+            91417,
+            76500,
+            72375,
+            72459,
+            72583,
+            109042,
+            124500
+          ]
+        },
+        "all_connected_documents": {
+          "median_ms": 3.0969,
+          "samples_ns": [
+            2762458,
+            3096875,
+            3703833,
+            2873542,
+            4581833,
+            2862250,
+            3249208
+          ]
+        }
+      }
+    },
+    {
+      "documents": 256,
+      "rows_changed_by_source_save": {
+        "blocks": {
+          "inserted": 0,
+          "updated": 1,
+          "deleted": 0
+        },
+        "block_revisions": {
+          "inserted": 1,
+          "updated": 0,
+          "deleted": 0
+        },
+        "documents": {
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        },
+        "edit_bases": {
+          "inserted": 0,
+          "updated": 0,
+          "deleted": 0
+        },
+        "saves": {
+          "inserted": 1,
+          "updated": 0,
+          "deleted": 0
+        }
+      },
+      "stale_ordinary_copies": 256,
+      "stale_connected_reopens": 0,
+      "plain_utf8_bytes": 324352,
+      "connected_utf8_bytes": 398592,
+      "envelope_overhead_utf8_bytes": 74240,
+      "repeated_body_utf8_bytes_in_either_rendering": 314880,
+      "warm_reopen_timing": {
+        "source": {
+          "median_ms": 0.0754,
+          "samples_ns": [
+            80375,
+            75375,
+            71500,
+            76958,
+            72000,
+            80417,
+            72625
+          ]
+        },
+        "all_connected_documents": {
+          "median_ms": 26.8108,
+          "samples_ns": [
+            28486166,
+            26756042,
+            23567333,
+            29299833,
+            26810792,
+            23810833,
+            27343667
+          ]
+        }
+      }
+    }
+  ]
+}
