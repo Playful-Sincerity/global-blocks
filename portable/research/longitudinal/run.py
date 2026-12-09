@@ -137,7 +137,7 @@ class Arm:
             "You are the working writer for a wholly fictional logistics project. Use only this packet "
             "and the transcript. You can read the complete sources and current drafts below. "
             "The runner writes your requested section edits to actual Markdown. Use no external tools. "
-            "Return JSON only: {\"edits\":{\"artifact-slug\":{\"section-key\":\"paragraph text\"}},"
+            "Return one valid JSON object only: {\"edits\":{\"artifact-slug\":{\"section-key\":\"paragraph text\"}},"
             "\"findings\":{}}. Existing sections you omit stay untouched. For a new artifact, "
             "supply every listed section. Each factual section should reproduce the applicable canonical "
             "statement verbatim, with contextual wording in the other sections. Write the free-form "
@@ -177,6 +177,7 @@ class Arm:
                 "\nScheduled maintenance now. Audit every existing artifact against source scope, genre "
                 "and status. Repair stale or wrongly synchronized policy and preserve legitimate local "
                 "text. You may update any existing section. Do not add new artifacts in this call. "
+                "Use the exact applicable canonical statement alone inside repaired factual sections. "
                 "Keep approved fixed records and published dialogue intact. If no repairs are needed, "
                 "return an empty edits mapping.\n"
             )
