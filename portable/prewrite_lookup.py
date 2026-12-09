@@ -93,6 +93,11 @@ def lookup(
     scope: str | None = None,
     source_catalog: Mapping[str, Mapping[str, str]] | None = None,
 ) -> dict:
+    return rank_candidates(passage, _heads(database), owner=owner, scope=scope,
+                           source_catalog=source_catalog)
+
+
+def rank_candidates(passage, rows, *, owner=None, scope=None, source_catalog=None) -> dict:
     """Return candidate text, revisions, and risks for explicit author review.
 
     The optional catalog is keyed by block ID with optional owner/scope.
@@ -110,7 +115,7 @@ def lookup(
     query_set = set(query)
     catalog = source_catalog or {}
     candidates = []
-    for block_id, revision, body in _heads(database):
+    for block_id, revision, body in rows:
         source_terms = _terms(body)
         source_set = set(source_terms)
         shared = query_set & source_set

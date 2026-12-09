@@ -1,0 +1,324 @@
+{
+  "python": "3.14.7",
+  "sqlite": "3.53.4",
+  "trials": [
+    {
+      "heads": 1000,
+      "index_bytes": 856064,
+      "build_ns": 32067458,
+      "comparisons": [
+        {
+          "passage": "Orchid pickup ends at noon.",
+          "times_ns": {
+            "full": 5570833,
+            "index": 237958
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "7f3b07c4b8bef6d6cf5e4d21814081c68a829759c8655840993896c7e2e25312"
+        },
+        {
+          "passage": "Orchid collections stop at midday.",
+          "times_ns": {
+            "index": 155041,
+            "full": 5478375
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "4fe868a7ac741895bb485b18865326a040f29d8242a0de411c673ef5163a6e0b"
+        },
+        {
+          "passage": "Return the logbooks to the harbor office.",
+          "times_ns": {
+            "full": 7910875,
+            "index": 213333
+          },
+          "ids": [
+            "blk_00000000000000000000000002"
+          ],
+          "ranking_digest": "09608c252af29bfb9c11e19873a55725ddbb9ec49e0b78b27862b23ffd101933"
+        },
+        {
+          "passage": "Orchid pickup does not end at noon.",
+          "times_ns": {
+            "index": 148625,
+            "full": 5383709
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "308f3e08aa815d2c9d4b9e6e5d9fa93b7e4080708f47d14ca2a99e84c4a90e40"
+        },
+        {
+          "passage": "> Orchid pickup ends at noon.",
+          "times_ns": {
+            "full": 5637584,
+            "index": 228584
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "7adc65c404eb4f8c22998308222c7204d525c541b3f990a6be9be142719f0503"
+        },
+        {
+          "passage": "The kiln seals are inspected on Mondays.",
+          "times_ns": {
+            "index": 137500,
+            "full": 5448584
+          },
+          "ids": [
+            "blk_00000000000000000000000004"
+          ],
+          "ranking_digest": "75b7ac8499907acca49b089afc816338c1c0dcaac6c8b2ca14ec7a1d8d95909c"
+        },
+        {
+          "passage": "Freight trucks have to halt by sundown.",
+          "times_ns": {
+            "full": 5524125,
+            "index": 173125
+          },
+          "ids": [],
+          "ranking_digest": "d89791103012f6203ea1fe5e21163fe04366e6c695813b599c5e1cbea025a2bf"
+        },
+        {
+          "passage": "The costume maker is Rowan.",
+          "times_ns": {
+            "index": 110042,
+            "full": 5461583
+          },
+          "ids": [],
+          "ranking_digest": "d89791103012f6203ea1fe5e21163fe04366e6c695813b599c5e1cbea025a2bf"
+        }
+      ],
+      "hook_deadline_s": 5,
+      "fresh_hook_subprocess": {
+        "1": {
+          "state": "review_returned",
+          "elapsed_ns": 67240500
+        },
+        "8": {
+          "state": "review_returned",
+          "elapsed_ns": 102400250
+        }
+      }
+    },
+    {
+      "heads": 10000,
+      "index_bytes": 8196096,
+      "build_ns": 141384583,
+      "comparisons": [
+        {
+          "passage": "Orchid pickup ends at noon.",
+          "times_ns": {
+            "full": 52451041,
+            "index": 288959
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "7f3b07c4b8bef6d6cf5e4d21814081c68a829759c8655840993896c7e2e25312"
+        },
+        {
+          "passage": "Orchid collections stop at midday.",
+          "times_ns": {
+            "index": 154916,
+            "full": 54064417
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "4fe868a7ac741895bb485b18865326a040f29d8242a0de411c673ef5163a6e0b"
+        },
+        {
+          "passage": "Return the logbooks to the harbor office.",
+          "times_ns": {
+            "full": 53630416,
+            "index": 252000
+          },
+          "ids": [
+            "blk_00000000000000000000000002"
+          ],
+          "ranking_digest": "09608c252af29bfb9c11e19873a55725ddbb9ec49e0b78b27862b23ffd101933"
+        },
+        {
+          "passage": "Orchid pickup does not end at noon.",
+          "times_ns": {
+            "index": 153416,
+            "full": 54117417
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "308f3e08aa815d2c9d4b9e6e5d9fa93b7e4080708f47d14ca2a99e84c4a90e40"
+        },
+        {
+          "passage": "> Orchid pickup ends at noon.",
+          "times_ns": {
+            "full": 54207416,
+            "index": 289459
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "7adc65c404eb4f8c22998308222c7204d525c541b3f990a6be9be142719f0503"
+        },
+        {
+          "passage": "The kiln seals are inspected on Mondays.",
+          "times_ns": {
+            "index": 152709,
+            "full": 53687708
+          },
+          "ids": [
+            "blk_00000000000000000000000004"
+          ],
+          "ranking_digest": "75b7ac8499907acca49b089afc816338c1c0dcaac6c8b2ca14ec7a1d8d95909c"
+        },
+        {
+          "passage": "Freight trucks have to halt by sundown.",
+          "times_ns": {
+            "full": 54732000,
+            "index": 221208
+          },
+          "ids": [],
+          "ranking_digest": "d89791103012f6203ea1fe5e21163fe04366e6c695813b599c5e1cbea025a2bf"
+        },
+        {
+          "passage": "The costume maker is Rowan.",
+          "times_ns": {
+            "index": 114459,
+            "full": 55643084
+          },
+          "ids": [],
+          "ranking_digest": "d89791103012f6203ea1fe5e21163fe04366e6c695813b599c5e1cbea025a2bf"
+        }
+      ],
+      "hook_deadline_s": 5,
+      "fresh_hook_subprocess": {
+        "1": {
+          "state": "review_returned",
+          "elapsed_ns": 161960084
+        },
+        "8": {
+          "state": "review_returned",
+          "elapsed_ns": 590785542
+        }
+      }
+    },
+    {
+      "heads": 100000,
+      "index_bytes": 81301504,
+      "build_ns": 1584772458,
+      "comparisons": [
+        {
+          "passage": "Orchid pickup ends at noon.",
+          "times_ns": {
+            "full": 544040458,
+            "index": 388792
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "7f3b07c4b8bef6d6cf5e4d21814081c68a829759c8655840993896c7e2e25312"
+        },
+        {
+          "passage": "Orchid collections stop at midday.",
+          "times_ns": {
+            "index": 199125,
+            "full": 560281625
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "4fe868a7ac741895bb485b18865326a040f29d8242a0de411c673ef5163a6e0b"
+        },
+        {
+          "passage": "Return the logbooks to the harbor office.",
+          "times_ns": {
+            "full": 547224959,
+            "index": 380791
+          },
+          "ids": [
+            "blk_00000000000000000000000002"
+          ],
+          "ranking_digest": "09608c252af29bfb9c11e19873a55725ddbb9ec49e0b78b27862b23ffd101933"
+        },
+        {
+          "passage": "Orchid pickup does not end at noon.",
+          "times_ns": {
+            "index": 190625,
+            "full": 540485375
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "308f3e08aa815d2c9d4b9e6e5d9fa93b7e4080708f47d14ca2a99e84c4a90e40"
+        },
+        {
+          "passage": "> Orchid pickup ends at noon.",
+          "times_ns": {
+            "full": 532200458,
+            "index": 325708
+          },
+          "ids": [
+            "blk_00000000000000000000000000",
+            "blk_00000000000000000000000001"
+          ],
+          "ranking_digest": "7adc65c404eb4f8c22998308222c7204d525c541b3f990a6be9be142719f0503"
+        },
+        {
+          "passage": "The kiln seals are inspected on Mondays.",
+          "times_ns": {
+            "index": 149208,
+            "full": 534197083
+          },
+          "ids": [
+            "blk_00000000000000000000000004"
+          ],
+          "ranking_digest": "75b7ac8499907acca49b089afc816338c1c0dcaac6c8b2ca14ec7a1d8d95909c"
+        },
+        {
+          "passage": "Freight trucks have to halt by sundown.",
+          "times_ns": {
+            "full": 540177292,
+            "index": 302667
+          },
+          "ids": [],
+          "ranking_digest": "d89791103012f6203ea1fe5e21163fe04366e6c695813b599c5e1cbea025a2bf"
+        },
+        {
+          "passage": "The costume maker is Rowan.",
+          "times_ns": {
+            "index": 124166,
+            "full": 554824875
+          },
+          "ids": [],
+          "ranking_digest": "d89791103012f6203ea1fe5e21163fe04366e6c695813b599c5e1cbea025a2bf"
+        }
+      ],
+      "hook_deadline_s": 5,
+      "fresh_hook_subprocess": {
+        "1": {
+          "state": "review_returned",
+          "elapsed_ns": 597905500
+        },
+        "8": {
+          "state": "review_returned",
+          "elapsed_ns": 4375964084
+        }
+      }
+    }
+  ]
+}
