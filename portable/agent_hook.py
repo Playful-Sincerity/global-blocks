@@ -1,4 +1,4 @@
-"""Opt-in PostToolUse reminder for agents writing local Markdown."""
+"""Opt-in Markdown source lookup before write and optional post-write advice."""
 import argparse
 from contextlib import closing
 import json
@@ -53,12 +53,14 @@ def reminder(database, event):
             "must remain readable. Confirm the intended relationship before changing any document."}}
 
 
-def settings(database):
+def settings(database, *, catalog=None, phase="PreToolUse"):
     root = str(Path(__file__).resolve().parents[1])
     bootstrap = "import sys; sys.path.insert(0, " + repr(root) + "); from portable.agent_hook import main; main()"
     argv = [sys.executable, "-c", bootstrap, str(Path(database).resolve())]
+    if catalog:
+        argv.extend(["--catalog", str(Path(catalog).resolve())])
     command = subprocess.list2cmdline(argv) if os.name == "nt" else shlex.join(argv)
-    return {"hooks": {"PostToolUse": [{"matcher": "Write|Edit", "hooks": [
+    return {"hooks": {phase: [{"matcher": "Write|Edit", "hooks": [
         {"type": "command", "command": command, "timeout": 5}]}]}}
 
 
@@ -66,12 +68,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("store", type=Path)
     parser.add_argument("--settings", action="store_true", help="print an isolated Claude hook configuration")
+    parser.add_argument("--catalog", type=Path, help="optional local source and document authority metadata")
+    parser.add_argument("--post", action="store_true", help="generate the earlier post-write reminder configuration")
     args = parser.parse_args()
     if args.settings:
-        print(json.dumps(settings(args.store), indent=2))
+        print(json.dumps(settings(args.store, catalog=args.catalog, phase="PostToolUse" if args.post else "PreToolUse"), indent=2))
         return
     try:
-        result = reminder(args.store, json.load(sys.stdin))
+        event = json.load(sys.stdin)
+        if event.get("hook_event_name") == "PreToolUse":
+            from portable.prewrite import prewrite
+            catalog = json.loads(args.catalog.read_text(encoding="utf-8")) if args.catalog else None
+            result = prewrite(args.store, event, catalog=catalog)
+        else:
+            result = reminder(args.store, event)
         if result:
             print(json.dumps(result))
     except (OSError, ValueError, AttributeError, TypeError, sqlite3.Error):

@@ -9,6 +9,8 @@ from pathlib import Path
 import sqlite3
 from uuid import uuid4
 
+from portable.attach import attach_new
+
 
 snapshot = import_module("plugins.global-blocks.filesystem.snapshot")
 Conflict = snapshot.Conflict
@@ -327,6 +329,7 @@ class Store:
             }
             edited_ids = (base_ids[block.metadata["token"]] for block in occurrences)
             new_parts = _encode_parts(_parts_from_snapshot(edited_text, occurrences), edited_ids)
+            new_parts = attach_new(db, current_parts, new_parts)
             revision = current_revision
             if new_parts != current_parts:
                 revision += 1

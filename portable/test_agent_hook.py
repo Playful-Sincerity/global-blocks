@@ -19,7 +19,7 @@ class HookTests(unittest.TestCase):
             store.create_document("brief", [Text("Text\n"), Ref(key)])
             def event(text, doc="brief.md"):
                 return dict(tool_name="Write", tool_input=dict(file_path=doc, content=text))
-            conf = settings(path)
+            conf = settings(path, phase="PostToolUse")
             hook = conf["hooks"]["PostToolUse"][0]["hooks"][0]["command"]
             response = subprocess.run(hook, input=json.dumps(event(body)), text=True, cwd=directory,
                                       capture_output=True, shell=True, check=True)
