@@ -1,0 +1,116 @@
+{
+  "heads": 100000,
+  "pre_index_bytes": 22736896,
+  "built_bytes": 121823232,
+  "install_ns": 17525792,
+  "build_ns": 7116067791,
+  "initial": [
+    {
+      "passage": "Orchid pickup ends at noon.",
+      "full_ns": 561230625,
+      "index_ns": 358125,
+      "candidates": 2,
+      "digest": "2157155b799b62eb6d71947a9e0738ecb7afae8cba4565dec9d3ab5fe0436b39"
+    },
+    {
+      "passage": "Orchid collections stop at midday.",
+      "full_ns": 549638542,
+      "index_ns": 368167,
+      "candidates": 2,
+      "digest": "61b77952e5e6e597a9025a213342ee716f09b5e920089a2c03ba434388aa9c08"
+    },
+    {
+      "passage": "Return the logbooks to the harbor office.",
+      "full_ns": 548503292,
+      "index_ns": 341750,
+      "candidates": 1,
+      "digest": "70abe9e116e157811a43d17529a1ee8e87ba6f0521f6dc5726ac4a5135a1822d"
+    },
+    {
+      "passage": "Orchid pickup does not end at noon.",
+      "full_ns": 556758083,
+      "index_ns": 1010083,
+      "candidates": 2,
+      "digest": "4b4740914f5f2d50288b154e61634a1063b1a3e8917b74e1f5329692e2a8e6b5"
+    },
+    {
+      "passage": "> Orchid pickup ends at noon.",
+      "full_ns": 586101542,
+      "index_ns": 352291,
+      "candidates": 2,
+      "digest": "5195b5346f50ffeffd978237f6a145fe71bc3bae73b33d795dac4fa9046866eb"
+    },
+    {
+      "passage": "The kiln seals are inspected on Mondays.",
+      "full_ns": 568269750,
+      "index_ns": 338583,
+      "candidates": 1,
+      "digest": "71cb3e151d477b2b7ce11975286e83a34a28f6b68068d4b4b7d56725ccd2d4d7"
+    },
+    {
+      "passage": "Freight trucks have to halt by sundown.",
+      "full_ns": 564063917,
+      "index_ns": 304833,
+      "candidates": 0,
+      "digest": "d89791103012f6203ea1fe5e21163fe04366e6c695813b599c5e1cbea025a2bf"
+    },
+    {
+      "passage": "The costume maker is Rowan.",
+      "full_ns": 559424875,
+      "index_ns": 320834,
+      "candidates": 0,
+      "digest": "d89791103012f6203ea1fe5e21163fe04366e6c695813b599c5e1cbea025a2bf"
+    }
+  ],
+  "pending": [
+    {
+      "passage": "Orchid pickup ends at noon.",
+      "full_ns": 559417209,
+      "index_ns": 340125,
+      "candidates": 1,
+      "digest": "6e8d3c9574f762e1664ca80a1edf5ccfbd4b533bae1b77a1e6e98341523919e3"
+    },
+    {
+      "passage": "Alder dispatch will resume at dawn.",
+      "full_ns": 558587250,
+      "index_ns": 368084,
+      "candidates": 2,
+      "digest": "ad51b8120b5a00ed1f9e86952c7e191031a1c6efa78cacf416b362569a027ad4"
+    }
+  ],
+  "refreshed": [
+    {
+      "passage": "Orchid pickup ends at noon.",
+      "full_ns": 565036750,
+      "index_ns": 334750,
+      "candidates": 1,
+      "digest": "6e8d3c9574f762e1664ca80a1edf5ccfbd4b533bae1b77a1e6e98341523919e3"
+    },
+    {
+      "passage": "Alder dispatch will resume at dawn.",
+      "full_ns": 597901000,
+      "index_ns": 475958,
+      "candidates": 2,
+      "digest": "ad51b8120b5a00ed1f9e86952c7e191031a1c6efa78cacf416b362569a027ad4"
+    }
+  ],
+  "two_head_refresh_ns": 1437625,
+  "thousand_dirty": [
+    {
+      "passage": "Alder dispatch will resume at dawn.",
+      "full_ns": 560324333,
+      "index_ns": 4125708,
+      "candidates": 2,
+      "digest": "ad51b8120b5a00ed1f9e86952c7e191031a1c6efa78cacf416b362569a027ad4"
+    },
+    {
+      "passage": "New freight bay 42.",
+      "full_ns": 562233583,
+      "index_ns": 6375208,
+      "candidates": 1000,
+      "digest": "8e10386bf3f83060efa31a8bf18d015a75bab40d80e2c52728664cce81e8a29b"
+    }
+  ],
+  "thousand_head_refresh_ns": 125011334,
+  "rollback_verified": true
+}
