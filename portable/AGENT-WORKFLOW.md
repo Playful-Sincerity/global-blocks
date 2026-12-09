@@ -27,3 +27,11 @@ python -m portable.agent_trial --result portable/evidence/decision-response.json
 The first command runs the hook as a subprocess and builds a synthetic model request. The second applies the recorded live model decisions to a new temporary store and verifies actual document contents after the source changes. The visitor guide, signed minutes and independently owned dialogue contain identical initial text. This trial tests behavior when the right source is already offered. The buried-context and retrospective candidate experiments under `portable/research/` address whether the source is found and used under harder conditions.
 
 The earlier Claude plugin also has a pre-write gate aimed at evidence-heavy project memory. Its records report little uptake from its former post-write advisory. This new reminder is opt-in and has no authority to rewrite a file by itself. Installing it in an active harness and measuring natural conversion over time is a separate rollout.
+
+## Preview existing documents
+
+```sh
+python -m portable.research.blockify_preview example/blocks.sqlite manual.md checklist.md
+```
+
+The preview scans only the named Markdown files. It reports line numbers, exact or lexical matches and repeated changeable passages that lack an obvious source. It skips already connected occurrences and sends nothing to a model. The next step for a candidate is to establish the owner, the scope and whether future edits should flow to this occurrence. [Experiment and examples](research/blockify.md).
