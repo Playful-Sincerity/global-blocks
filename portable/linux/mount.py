@@ -7,7 +7,7 @@ import itertools
 import os
 from pathlib import Path
 import stat
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 # Debian renames the upstream module to avoid a clash with python3-fuse.
 try:
@@ -45,12 +45,20 @@ class Documents(Operations):
         self.owner = dict(st_uid=os.getuid(), st_gid=os.getgid())
 
     def _document_bytes(self, path):
-        for document_id in self.store.list_documents():
-            if path == "/" + filename(document_id):
-                try:
-                    return self.store.render(document_id, plain=not self.connected).encode("utf-8")
-                except KeyError:
-                    break
+        name = path.removeprefix("/")
+        if name.startswith("@sha256-"):
+            # Long IDs cannot be recovered from their digest.
+            document_id = next((key for key in self.store.list_documents()
+                                if filename(key) == name), None)
+        elif name.startswith("@id-"):
+            document_id = unquote(name.removeprefix("@id-"))
+        else:
+            document_id = name
+        if document_id and filename(document_id) == name:
+            try:
+                return self.store.render(document_id, plain=not self.connected).encode("utf-8")
+            except KeyError:
+                pass
         raise FuseOSError(errno.ENOENT)
 
     def _opened_bytes(self, info):
