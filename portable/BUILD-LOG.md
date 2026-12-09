@@ -14,6 +14,8 @@ flowchart LR
     S --> R
 ~~~
 
+![Demo output showing two updated documents, one pinned document and a retained offline proposal](evidence/first-run.png)
+
 ### What we observed
 
 | Work | Evidence |
