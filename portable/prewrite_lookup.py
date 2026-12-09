@@ -5,7 +5,7 @@ only the optional caller-supplied catalog. The normalization vocabulary is
 deliberately small, and lexical proximity is merely a search hint.
 """
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from contextlib import closing
 from pathlib import Path
 import re
@@ -72,17 +72,18 @@ def _polarity_risk(query: str, body: str) -> list[str]:
     return ["possible_obligation_mismatch"] if query_permission or source_permission else []
 
 
-def _heads(database: Path) -> list[tuple[str, int, str]]:
+def _heads(database: Path) -> Iterator[tuple[str, int, str]]:
     # Store construction initializes the schema. A read-only connection avoids
     # that side effect and reads all candidate heads with one SQLite statement.
     uri = database.resolve().as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as db:
-        return db.execute("""
+        rows = db.execute("""
             SELECT b.id, r.revision, r.body
             FROM blocks AS b JOIN block_revisions AS r
                 ON r.block_id = b.id AND r.revision = b.head
             ORDER BY b.id
         """).fetchall()
+    yield from rows
 
 
 def lookup(
@@ -97,7 +98,10 @@ def lookup(
                            source_catalog=source_catalog)
 
 
-def rank_candidates(passage, rows, *, owner=None, scope=None, source_catalog=None) -> dict:
+def rank_candidates(
+    passage: str, rows: Iterable[tuple[str, int, str]], *, owner: str | None = None,
+    scope: str | None = None, source_catalog: Mapping[str, Mapping[str, str]] | None = None,
+) -> dict:
     """Return candidate text, revisions, and risks for explicit author review.
 
     The optional catalog is keyed by block ID with optional owner/scope.

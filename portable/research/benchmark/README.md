@@ -1,0 +1,53 @@
+# Global Blocks benchmarks
+
+The test for a shared passage is what happens **after its authority changes**. A current guide, a signed quotation and an independently owned copy may all start with the same words. The useful outcome is for the guide to follow its source while the other two keep their intended behavior. The [protocol](PROTOCOL.md) gives the controls and the questions each experiment can answer.
+
+## Publication and ordinary reads
+
+![Median publication plus read latency across three corpus sizes and three reopen patterns](mounted-latency.png)
+
+In the original single-container run with 1,024 documents, 768 followed the source. The ordinary-files publisher already knew exactly which 768 to rewrite. Every read was checked against its predetermined expected bytes. The Linux FUSE comparison verified 8,178 reads; the separate exploratory run checked the same number. These are three paired rounds per cell with warm processes on one Docker Linux host. Whiskers span the three observations. The ordinary-files curve shown is from the original run.
+
+| Change one source, then open | Ordinary files, original run | Linux FUSE, original | Ordinary files, exploratory run | Linux FUSE, reusable reader |
+| --- | ---: | ---: | ---: | ---: |
+| 1 of 1,024 | 25.79 ms | 6.44 ms | 25.47 ms | 6.32 ms |
+| 16 of 1,024 | 25.48 ms | 9.09 ms | 24.84 ms | 5.49 ms |
+| All 1,024 | 29.88 ms | 598.23 ms | 31.05 ms | 293.23 ms |
+
+The experimental reader reuses a read-only SQLite connection and keeps at most the last rendered result. It checks for a replacement database and a changed SQLite data version on each lookup. It passed the ordinary-read, grep, copy and held-descriptor smoke checks. The trial changed both connection reuse and projection caching together. Full scans remained slower than reading materialized ordinary files. The ordinary control has per-file replacement and no shared revision history. The block store retains revision and conditional-save receipts. [Original observations](mounted-linux.json) · [Exploratory observations](reused-linux.json) · [Runner](mounted.py)
+
+## Sixty-four revisions with retained history
+
+A second comparison used Git on macOS. There were 96 documents, 72 live placements and 63 changes after the initial revision. Every configuration produced all 96 expected documents and preserved all 64 source values. Document layouts stayed fixed. The Git layout control reads one source and a layout manifest explicitly when rendering. Git files uses checked-in materialized Markdown. SQLite uses the portable Store API and persists its editing bases.
+
+| Configuration | Total of 63 publications | Final render/read of 96 | Logical bytes after compaction |
+| --- | ---: | ---: | ---: |
+| Git with materialized files | 6.32 s | 1.59 ms | 767,928 |
+| Git with a source and layout | 1.24 s | 0.08 ms | 84,819 |
+| SQLite block store | 0.061 s | 8.17 ms | 110,592 |
+
+Git publication includes starting the CLI and writing a commit. SQLite publication runs in the same process. The normalized Git control had the smallest final storage and fastest batch render. It loaded the source and manifest once per batch. The SQLite API opened each document independently. Totals include worktree files and Git metadata or the SQLite store. These are logical bytes, not filesystem block allocation. The pilot used foreground Git packing to measure completed work. Its first attempt allowed background packing, so the measurement was repeated; the intervening no-prune experiment is also retained. [Raw observations and object counts](history-macos.json) · [No-prune comparison](history-macos-no-prune.json) · [Runner](history.py)
+
+## Existing-source lookup at 100,000 heads
+
+A fresh eight-passage write hook returned its review in 4.38 s within the configured five-second deadline. A prebuilt frozen index returned the same candidates and risk metadata for those eight passages in 2.1 ms of combined lookup time, excluding the 1.58 s build and subprocess startup. The index used 81.3 MB. One deliberately disjoint-vocabulary paraphrase remained undiscovered in both arms. The fixture has selective query terms and a synthetic distribution of distractors. [Three catalog sizes and hook deadline trials](lookup-macos.json)
+
+In a separate experiment, SQLite triggers recorded changed source IDs. A lookup considered current heads for dirty IDs alongside indexed candidates. This preserved the full-scan answer immediately after an edit and insertion, after a rolled-back refresh, and with 1,000 unindexed source changes. Refreshing two source entries took 1.4 ms; refreshing 1,000 took 125 ms. Building the index increased the 100,000-head store from 22.7 MB to 121.8 MB and took 7.12 s. This remains a research implementation. The default pre-write hook still uses the full scan. [Freshness and rollback receipts](incremental-macos.json)
+
+## When identical words have different owners
+
+The two-depot, historical quotation, fictional dialogue, local exception and provisional shared-source cases came from Wisdom’s Blockify side conversation. A Jev decision probe held the wording constant and varied the editorial record. With that record it selected eight of nine intended actions, including different choices for independent depot authority and delegated regional authority. On the independently chosen provisional date it abstained where the gold action was to keep local prose. No wrong live link was proposed. All nine projected documents had the intended bytes at the start and after both source changes. With ownership and intent withheld, it abstained on all nine. This small explicit set tests the usefulness of evidence in a suggestion, with no automatic authority to link documents. [Full replay](authority-replay.json) · [Masked replay](authority-masked-replay.json) · [TypeSafe Choice documentation](https://docs.typesafe.ai/primitives/choice)
+
+## Reproduction
+
+Run from the repository root. All stores and Git repositories used by these commands are disposable. Save new output to a fresh path to preserve the provided receipts.
+
+```sh
+python -B -m portable.research.benchmark.history
+python -B -m portable.research.benchmark.lookup_scale
+python -B -m portable.research.benchmark.incremental
+python -B -m portable.research.benchmark.authority score portable/research/benchmark/jev-full.json
+docker build -f portable/linux/Dockerfile -t global-blocks-benchmark .
+docker run --rm --network none --cap-drop ALL --cap-add SYS_ADMIN --device /dev/fuse global-blocks-benchmark python3 -m portable.research.benchmark.mounted
+docker run --rm --network none --cap-drop ALL --cap-add SYS_ADMIN --device /dev/fuse global-blocks-benchmark python3 -m portable.research.benchmark.mounted --reader reused
+```
