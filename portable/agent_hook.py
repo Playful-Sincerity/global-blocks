@@ -2,6 +2,9 @@
 import argparse
 from contextlib import closing
 import json
+import os
+import shlex
+import subprocess
 from pathlib import Path
 import re
 import sqlite3
@@ -50,10 +53,23 @@ def reminder(database, event):
             "must remain readable. Confirm the intended relationship before changing any document."}}
 
 
+def settings(database):
+    root = str(Path(__file__).resolve().parents[1])
+    bootstrap = "import sys; sys.path.insert(0, " + repr(root) + "); from portable.agent_hook import main; main()"
+    argv = [sys.executable, "-c", bootstrap, str(Path(database).resolve())]
+    command = subprocess.list2cmdline(argv) if os.name == "nt" else shlex.join(argv)
+    return {"hooks": {"PostToolUse": [{"matcher": "Write|Edit", "hooks": [
+        {"type": "command", "command": command, "timeout": 5}]}]}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("store", type=Path)
+    parser.add_argument("--settings", action="store_true", help="print an isolated Claude hook configuration")
     args = parser.parse_args()
+    if args.settings:
+        print(json.dumps(settings(args.store), indent=2))
+        return
     try:
         result = reminder(args.store, json.load(sys.stdin))
         if result:

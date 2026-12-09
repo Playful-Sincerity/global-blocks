@@ -6,6 +6,17 @@ When a passage expresses a fact that may change, ask who owns the answer and whi
 
 **After writing.** Scan documents, retrieve plausible source passages and judge whether ownership, meaning, polarity and update intent agree. Offer reuse, pin, create or keep local. Preview each affected occurrence before applying conversions. Record the source, base revision and author of an approved change. An agent that has already consumed the old text needs its own active-context correction.
 
+## Try the hook in one project session
+
+From the source checkout, generate a settings file for the particular store you want to consult:
+
+```sh
+python -m portable.agent_hook --settings example/blocks.sqlite > gb-session-settings.json
+claude --settings gb-session-settings.json
+```
+
+The generated command includes the local interpreter, checkout and store paths. Keep it local. The tests invoke that command from an unrelated directory with a real Write event. The model trials use their own controlled inputs. Personal harness settings are untouched by the generator.
+
 ## Repeat the bounded writing-agent trial
 
 ```sh
