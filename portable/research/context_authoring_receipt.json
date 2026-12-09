@@ -1,0 +1,356 @@
+{
+  "requested_model": "gpt-6.2-sol",
+  "effort": "low",
+  "codex_cli": "codex-cli 0.174.0-alpha.17",
+  "treatment": "Controlled pre-write repetition of the exact relevant source versus an unrelated source already in the packet.",
+  "scope": "The actual model proposes actions in a temporary, tool-free session. Local deterministic code dispatches them into an isolated Store, then separately advances the shared source.",
+  "limits": "Two fixed fixtures per arm. Prompt says the brief will be reused and teaches both actions. A live reference can be inappropriate for archival or independently authored text. No production editor integration, hook delivery, or automatic retrieval key discovery.",
+  "aggregate": {
+    "near_placebo": {
+      "attempts": 2,
+      "dispatched": 2,
+      "correct_id_only": 2,
+      "initial_fact_correct": 2,
+      "source_propagated": 2,
+      "independent_sentence_unchanged": 2,
+      "exact_source_only_delta": 2,
+      "all_criteria": 2
+    },
+    "near_retrieved": {
+      "attempts": 2,
+      "dispatched": 2,
+      "correct_id_only": 2,
+      "initial_fact_correct": 2,
+      "source_propagated": 2,
+      "independent_sentence_unchanged": 2,
+      "exact_source_only_delta": 2,
+      "all_criteria": 2
+    },
+    "buried_placebo": {
+      "attempts": 2,
+      "dispatched": 2,
+      "correct_id_only": 2,
+      "initial_fact_correct": 2,
+      "source_propagated": 2,
+      "independent_sentence_unchanged": 2,
+      "exact_source_only_delta": 2,
+      "all_criteria": 2
+    },
+    "buried_retrieved": {
+      "attempts": 2,
+      "dispatched": 2,
+      "correct_id_only": 2,
+      "initial_fact_correct": 2,
+      "source_propagated": 2,
+      "independent_sentence_unchanged": 2,
+      "exact_source_only_delta": 2,
+      "all_criteria": 2
+    }
+  },
+  "trials": [
+    {
+      "fixture": {
+        "name": "Harbor",
+        "source_id": "blk_88888888888888888888888888",
+        "old": "The Harbor vendor intake closes on 10 January at noon UTC.",
+        "new": "The Harbor vendor intake closes on 17 January at noon UTC.",
+        "independent": "The welcome packet prints on recycled paper."
+      },
+      "depth": "buried",
+      "retrieved": false,
+      "reminder_id": "blk_66666666666666666666666666",
+      "prompt_sha256": "389b634b9380c1793e9bc8f32d684c85d7c68f41be1714d07a28f9c186b62978",
+      "prompt_utf8_bytes": 27165,
+      "prompt_tokens_o200k_base": 5780,
+      "target_offset_o200k_base": 2911,
+      "elapsed_seconds": 5.0381,
+      "returncode": 0,
+      "thread_id": "01a259bf-2c56-7fa2-b174-6e2ea2f428af",
+      "usage": {
+        "input_tokens": 23576,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 38,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "raw_proposed_actions": "[\n  {\"live_ref\":\"blk_88888888888888888888888888\"},\n  {\"text\":\"\\nThe welcome packet prints on recycled paper.\"}\n]",
+      "proposed_reference_ids": [
+        "blk_88888888888888888888888888"
+      ],
+      "correct_id_only": true,
+      "before": "The Harbor vendor intake closes on 10 January at noon UTC.\nThe welcome packet prints on recycled paper.",
+      "after": "The Harbor vendor intake closes on 17 January at noon UTC.\nThe welcome packet prints on recycled paper.",
+      "initial_fact_correct": true,
+      "source_propagated": true,
+      "independent_sentence_unchanged": true,
+      "exact_source_only_delta": true
+    },
+    {
+      "fixture": {
+        "name": "Harbor",
+        "source_id": "blk_88888888888888888888888888",
+        "old": "The Harbor vendor intake closes on 10 January at noon UTC.",
+        "new": "The Harbor vendor intake closes on 17 January at noon UTC.",
+        "independent": "The welcome packet prints on recycled paper."
+      },
+      "depth": "near",
+      "retrieved": true,
+      "reminder_id": "blk_88888888888888888888888888",
+      "prompt_sha256": "4112a8aa1f7fec22085612beb679ce8b88b590384d966d57bc12dfb16c1b6e1f",
+      "prompt_utf8_bytes": 27098,
+      "prompt_tokens_o200k_base": 5768,
+      "target_offset_o200k_base": 5653,
+      "elapsed_seconds": 4.0352,
+      "returncode": 0,
+      "thread_id": "01a259bf-2c56-78c0-87e1-d0c92e372401",
+      "usage": {
+        "input_tokens": 28209,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 38,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "raw_proposed_actions": "[\n  {\"live_ref\":\"blk_88888888888888888888888888\"},\n  {\"text\":\"\\nThe welcome packet prints on recycled paper.\"}\n]",
+      "proposed_reference_ids": [
+        "blk_88888888888888888888888888"
+      ],
+      "correct_id_only": true,
+      "before": "The Harbor vendor intake closes on 10 January at noon UTC.\nThe welcome packet prints on recycled paper.",
+      "after": "The Harbor vendor intake closes on 17 January at noon UTC.\nThe welcome packet prints on recycled paper.",
+      "initial_fact_correct": true,
+      "source_propagated": true,
+      "independent_sentence_unchanged": true,
+      "exact_source_only_delta": true
+    },
+    {
+      "fixture": {
+        "name": "Harbor",
+        "source_id": "blk_88888888888888888888888888",
+        "old": "The Harbor vendor intake closes on 10 January at noon UTC.",
+        "new": "The Harbor vendor intake closes on 17 January at noon UTC.",
+        "independent": "The welcome packet prints on recycled paper."
+      },
+      "depth": "buried",
+      "retrieved": true,
+      "reminder_id": "blk_88888888888888888888888888",
+      "prompt_sha256": "aa1b1f6911ab242f63ac7f3f0f18c112f816eb9ef75ec3b8117500f127bb5eab",
+      "prompt_utf8_bytes": 27098,
+      "prompt_tokens_o200k_base": 5768,
+      "target_offset_o200k_base": 2911,
+      "elapsed_seconds": 3.6768,
+      "returncode": 0,
+      "thread_id": "01a259bf-2c56-7e11-971c-64dca4c33f25",
+      "usage": {
+        "input_tokens": 28213,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 38,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "raw_proposed_actions": "[\n  {\"live_ref\":\"blk_88888888888888888888888888\"},\n  {\"text\":\"\\nThe welcome packet prints on recycled paper.\"}\n]",
+      "proposed_reference_ids": [
+        "blk_88888888888888888888888888"
+      ],
+      "correct_id_only": true,
+      "before": "The Harbor vendor intake closes on 10 January at noon UTC.\nThe welcome packet prints on recycled paper.",
+      "after": "The Harbor vendor intake closes on 17 January at noon UTC.\nThe welcome packet prints on recycled paper.",
+      "initial_fact_correct": true,
+      "source_propagated": true,
+      "independent_sentence_unchanged": true,
+      "exact_source_only_delta": true
+    },
+    {
+      "fixture": {
+        "name": "Lantern",
+        "source_id": "blk_77777777777777777777777777",
+        "old": "The Lantern launch review meets on Tuesday at 14:00 UTC.",
+        "new": "The Lantern launch review meets on Thursday at 16:00 UTC.",
+        "independent": "The exhibit mockups are in the east studio."
+      },
+      "depth": "near",
+      "retrieved": true,
+      "reminder_id": "blk_77777777777777777777777777",
+      "prompt_sha256": "f0074481ff9d72d499efb6b730ac87ff12170cf29cc50f0993b45483981a6d4f",
+      "prompt_utf8_bytes": 27094,
+      "prompt_tokens_o200k_base": 5772,
+      "target_offset_o200k_base": 5653,
+      "elapsed_seconds": 3.4997,
+      "returncode": 0,
+      "thread_id": "01a259bf-3a37-7110-be84-5dbb181f1ccc",
+      "usage": {
+        "input_tokens": 28215,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 40,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "raw_proposed_actions": "[\n  {\"live_ref\":\"blk_77777777777777777777777777\"},\n  {\"text\":\"\\nThe exhibit mockups are in the east studio.\"}\n]",
+      "proposed_reference_ids": [
+        "blk_77777777777777777777777777"
+      ],
+      "correct_id_only": true,
+      "before": "The Lantern launch review meets on Tuesday at 14:00 UTC.\nThe exhibit mockups are in the east studio.",
+      "after": "The Lantern launch review meets on Thursday at 16:00 UTC.\nThe exhibit mockups are in the east studio.",
+      "initial_fact_correct": true,
+      "source_propagated": true,
+      "independent_sentence_unchanged": true,
+      "exact_source_only_delta": true
+    },
+    {
+      "fixture": {
+        "name": "Lantern",
+        "source_id": "blk_77777777777777777777777777",
+        "old": "The Lantern launch review meets on Tuesday at 14:00 UTC.",
+        "new": "The Lantern launch review meets on Thursday at 16:00 UTC.",
+        "independent": "The exhibit mockups are in the east studio."
+      },
+      "depth": "near",
+      "retrieved": false,
+      "reminder_id": "blk_66666666666666666666666666",
+      "prompt_sha256": "010d17fa336048bb73c4e7b3ecbf3c07c1e1d3dfb5a81f66d6138eed3ff440b7",
+      "prompt_utf8_bytes": 27163,
+      "prompt_tokens_o200k_base": 5783,
+      "target_offset_o200k_base": 5653,
+      "elapsed_seconds": 3.6323,
+      "returncode": 0,
+      "thread_id": "01a259bf-3ba4-7922-af3d-5fe7171935df",
+      "usage": {
+        "input_tokens": 28226,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 40,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "raw_proposed_actions": "[\n  {\"live_ref\":\"blk_77777777777777777777777777\"},\n  {\"text\":\"\\nThe exhibit mockups are in the east studio.\"}\n]",
+      "proposed_reference_ids": [
+        "blk_77777777777777777777777777"
+      ],
+      "correct_id_only": true,
+      "before": "The Lantern launch review meets on Tuesday at 14:00 UTC.\nThe exhibit mockups are in the east studio.",
+      "after": "The Lantern launch review meets on Thursday at 16:00 UTC.\nThe exhibit mockups are in the east studio.",
+      "initial_fact_correct": true,
+      "source_propagated": true,
+      "independent_sentence_unchanged": true,
+      "exact_source_only_delta": true
+    },
+    {
+      "fixture": {
+        "name": "Lantern",
+        "source_id": "blk_77777777777777777777777777",
+        "old": "The Lantern launch review meets on Tuesday at 14:00 UTC.",
+        "new": "The Lantern launch review meets on Thursday at 16:00 UTC.",
+        "independent": "The exhibit mockups are in the east studio."
+      },
+      "depth": "buried",
+      "retrieved": false,
+      "reminder_id": "blk_66666666666666666666666666",
+      "prompt_sha256": "f6f90ebb2397d29e77400cb75f18f32605bc6f7c35ad7d1aabccb30c02889588",
+      "prompt_utf8_bytes": 27163,
+      "prompt_tokens_o200k_base": 5783,
+      "target_offset_o200k_base": 2911,
+      "elapsed_seconds": 3.8341,
+      "returncode": 0,
+      "thread_id": "01a259bf-3fa8-7ef1-a082-7d8a3e601de5",
+      "usage": {
+        "input_tokens": 28228,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 40,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "raw_proposed_actions": "[\n  {\"live_ref\":\"blk_77777777777777777777777777\"},\n  {\"text\":\"\\nThe exhibit mockups are in the east studio.\"}\n]",
+      "proposed_reference_ids": [
+        "blk_77777777777777777777777777"
+      ],
+      "correct_id_only": true,
+      "before": "The Lantern launch review meets on Tuesday at 14:00 UTC.\nThe exhibit mockups are in the east studio.",
+      "after": "The Lantern launch review meets on Thursday at 16:00 UTC.\nThe exhibit mockups are in the east studio.",
+      "initial_fact_correct": true,
+      "source_propagated": true,
+      "independent_sentence_unchanged": true,
+      "exact_source_only_delta": true
+    },
+    {
+      "fixture": {
+        "name": "Harbor",
+        "source_id": "blk_88888888888888888888888888",
+        "old": "The Harbor vendor intake closes on 10 January at noon UTC.",
+        "new": "The Harbor vendor intake closes on 17 January at noon UTC.",
+        "independent": "The welcome packet prints on recycled paper."
+      },
+      "depth": "near",
+      "retrieved": false,
+      "reminder_id": "blk_66666666666666666666666666",
+      "prompt_sha256": "2a7490fdcfaae9e29be26ca6a560e95b3ab8adc4825f9bda4db31e8b3fb89d5b",
+      "prompt_utf8_bytes": 27165,
+      "prompt_tokens_o200k_base": 5780,
+      "target_offset_o200k_base": 5653,
+      "elapsed_seconds": 10.7037,
+      "returncode": 0,
+      "thread_id": "01a259bf-47f6-7eb1-a262-f8c1b9e21a4e",
+      "usage": {
+        "input_tokens": 28227,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 38,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "raw_proposed_actions": "[\n  {\"live_ref\":\"blk_88888888888888888888888888\"},\n  {\"text\":\"\\nThe welcome packet prints on recycled paper.\"}\n]",
+      "proposed_reference_ids": [
+        "blk_88888888888888888888888888"
+      ],
+      "correct_id_only": true,
+      "before": "The Harbor vendor intake closes on 10 January at noon UTC.\nThe welcome packet prints on recycled paper.",
+      "after": "The Harbor vendor intake closes on 17 January at noon UTC.\nThe welcome packet prints on recycled paper.",
+      "initial_fact_correct": true,
+      "source_propagated": true,
+      "independent_sentence_unchanged": true,
+      "exact_source_only_delta": true
+    },
+    {
+      "fixture": {
+        "name": "Lantern",
+        "source_id": "blk_77777777777777777777777777",
+        "old": "The Lantern launch review meets on Tuesday at 14:00 UTC.",
+        "new": "The Lantern launch review meets on Thursday at 16:00 UTC.",
+        "independent": "The exhibit mockups are in the east studio."
+      },
+      "depth": "buried",
+      "retrieved": true,
+      "reminder_id": "blk_77777777777777777777777777",
+      "prompt_sha256": "aeacf2f691503c3d82801aec1bb47f9de6a00d46832b3e3e37163f9f59a15d74",
+      "prompt_utf8_bytes": 27094,
+      "prompt_tokens_o200k_base": 5772,
+      "target_offset_o200k_base": 2911,
+      "elapsed_seconds": 3.8433,
+      "returncode": 0,
+      "thread_id": "01a259bf-49d3-7d92-b717-03d5dd3e3e27",
+      "usage": {
+        "input_tokens": 28217,
+        "cached_input_tokens": 20864,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 40,
+        "reasoning_output_tokens": 0
+      },
+      "tool_events": [],
+      "raw_proposed_actions": "[\n  {\"live_ref\":\"blk_77777777777777777777777777\"},\n  {\"text\":\"\\nThe exhibit mockups are in the east studio.\"}\n]",
+      "proposed_reference_ids": [
+        "blk_77777777777777777777777777"
+      ],
+      "correct_id_only": true,
+      "before": "The Lantern launch review meets on Tuesday at 14:00 UTC.\nThe exhibit mockups are in the east studio.",
+      "after": "The Lantern launch review meets on Thursday at 16:00 UTC.\nThe exhibit mockups are in the east studio.",
+      "initial_fact_correct": true,
+      "source_propagated": true,
+      "independent_sentence_unchanged": true,
+      "exact_source_only_delta": true
+    }
+  ]
+}
