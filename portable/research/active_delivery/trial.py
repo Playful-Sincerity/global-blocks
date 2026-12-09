@@ -127,10 +127,10 @@ def barrier(root):
     print("Fixture publication barrier completed.")
 
 
-def _native(root, enabled, reader, prompt, session=None, *, hook_command=None, publisher=None):
+def _native(root, enabled, reader, prompt, session=None, *, hook_command=None, publisher=None, model=MODEL):
     hook_cmd = json.dumps(hook_command or command("hook", root, int(enabled), "--reader", reader))
     args = ["codex", "exec", "--ignore-user-config", "--ignore-rules", "--sandbox", "workspace-write",
-            "-C", str(root), "-m", MODEL, "--disable", "memories",
+            "-C", str(root), "-m", model, "--disable", "memories",
             "-c", 'model_reasoning_effort="low"', "-c", "project_doc_max_bytes=0",
             "-c", 'approval_policy="never"', "-c", f'projects.{json.dumps(str(root))}.trust_level="trusted"',
             "--dangerously-bypass-hook-trust", "--skip-git-repo-check", "--json"]

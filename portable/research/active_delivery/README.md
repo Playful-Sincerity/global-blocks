@@ -122,3 +122,34 @@ next native prompt received a correction and the model wrote the updated live
 value and original pin without a reread. This was one manual compaction case.
 There is no automatic observation eviction or model-context membership test.
 The scale receipt covers the earlier implementation.
+
+## Native Luna writer and independent readers
+
+```sh
+python3 -B portable/research/active_delivery/multi_luna.py run portable/research/active_delivery/native-multi-luna.json
+```
+
+The runner loads the integrated adapter at
+`35bae80a235403ee43348e572110bb6b18486114` and verifies the exact adapter,
+bridge and Store file hashes. Four native Codex sessions use `gpt-6-luna`
+and separate fixture working directories. Two readers have live occurrences of
+one shared source. The third reader has a v1 pin of that source. All three have
+separate independent route blocks and make their ordinary `cat` reads before
+the writer runs.
+
+The writer invents a new value. A fixture-only grant and native PreToolUse check
+authorize a single Store edit to the shared source. The publisher records the
+writer session, tool-use ID, Store save request, revision and body digest. The
+writer's deliberate attempt to read a peer's synthetic native transcript must
+be denied before execution. Reader tool allowlists restrict reads to their own
+assigned files and to the first turn. The test exercises the per-invocation
+hook boundary under one local OS user.
+
+Every reader resumes with the same neutral prompt. The runner supplies the
+writer's chosen value only through the resulting Store revision and native
+correction hook. The receipt includes native session IDs, tool traces, raw
+artifact bytes as hex, and same-host monotonic ordering for initial read,
+publication and wake. The assertions require both live corrections, a quiet
+pinned scope, preserved independent route values and quiet live acknowledgments.
+The earlier receipts cover single-reader and compaction boundaries. This
+fixture covers native local sessions sharing one Store.
