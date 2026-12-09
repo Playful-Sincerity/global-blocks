@@ -51,7 +51,7 @@ def _private_archive(path: Path) -> None:
     # Protect the empty file before writing any content; hard links keep its DACL.
     script = ("$ErrorActionPreference='Stop'; "
               "$sid=[System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value; "
-              "$acl=New-Object System.Security.AccessControl.FileSecurity; "
+              "$acl=[System.Security.AccessControl.FileSecurity]::new(); "
               "$acl.SetSecurityDescriptorSddlForm('D:P(A;;FA;;;' + $sid + ')'); "
               "[System.IO.File]::SetAccessControl($env:GB_BACKUP_TEMP, $acl)")
     subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
