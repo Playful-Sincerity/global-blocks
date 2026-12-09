@@ -1,0 +1,41 @@
+{
+  "boundary": "Exact recorded Codex bytes replayed via Store.open and Store.save in a disposable SQLite file.",
+  "initial_malformed_reference": "An attachment must contain the exact selected revision text",
+  "references_at_revision_1": {
+    "live.md": [
+      {
+        "id": "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "mode": "live",
+        "version": 1
+      }
+    ],
+    "archive.md": [
+      {
+        "id": "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "mode": "pinned",
+        "version": 1
+      }
+    ],
+    "other.md": [],
+    "negative.md": [],
+    "local.md": []
+  },
+  "before": {
+    "live.md": "The Lantern launch deadline is Thursday at 16:00 UTC.\n",
+    "archive.md": "# Archive\n\nThe Lantern launch deadline is Thursday at 16:00 UTC.\n",
+    "other.md": "The Lantern launch deadline is Thursday at 16:00 UTC.\n",
+    "negative.md": "The Lantern launch deadline is not Thursday at 16:00 UTC.\n",
+    "local.md": "The exhibit mockups are in the east studio.\n"
+  },
+  "after": {
+    "live.md": "The Lantern launch deadline is Friday at 18:00 UTC.\n",
+    "archive.md": "# Archive\n\nThe Lantern launch deadline is Thursday at 16:00 UTC.\n",
+    "other.md": "The Lantern launch deadline is Thursday at 16:00 UTC.\n",
+    "negative.md": "The Lantern launch deadline is not Thursday at 16:00 UTC.\n",
+    "local.md": "The exhibit mockups are in the east studio.\n"
+  },
+  "advanced": [
+    "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+    2
+  ]
+}
