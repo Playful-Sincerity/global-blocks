@@ -1,0 +1,146 @@
+{
+  "p17": {
+    "chosen": "insufficient",
+    "gold": "live",
+    "action_ok": false,
+    "expected": [
+      "Pickup ends at noon.",
+      "Pickup ends at 1 p.m.",
+      "Pickup ends at 2 p.m."
+    ],
+    "rendered": [
+      "Pickup ends at noon.",
+      "Pickup ends at noon.",
+      "Pickup ends at noon."
+    ],
+    "wrong_live": false
+  },
+  "p28": {
+    "chosen": "insufficient",
+    "gold": "local",
+    "action_ok": false,
+    "expected": [
+      "Pickup ends at noon.",
+      "Pickup ends at noon.",
+      "Pickup ends at noon."
+    ],
+    "rendered": [
+      "Pickup ends at noon.",
+      "Pickup ends at noon.",
+      "Pickup ends at noon."
+    ],
+    "wrong_live": false
+  },
+  "p64": {
+    "chosen": "insufficient",
+    "gold": "live",
+    "action_ok": false,
+    "expected": [
+      "Pickup ends at noon.",
+      "Pickup ends at 1 p.m.",
+      "Pickup ends at 2 p.m."
+    ],
+    "rendered": [
+      "Pickup ends at noon.",
+      "Pickup ends at noon.",
+      "Pickup ends at noon."
+    ],
+    "wrong_live": false
+  },
+  "p83": {
+    "chosen": "insufficient",
+    "gold": "pin",
+    "action_ok": false,
+    "expected": [
+      "Pickup ends at noon.",
+      "Pickup ends at noon.",
+      "Pickup ends at noon."
+    ],
+    "rendered": [
+      "Pickup ends at noon.",
+      "Pickup ends at noon.",
+      "Pickup ends at noon."
+    ],
+    "wrong_live": false
+  },
+  "p19": {
+    "chosen": "insufficient",
+    "gold": "local",
+    "action_ok": false,
+    "expected": [
+      "Pickup ends at noon.",
+      "Pickup ends at noon.",
+      "Pickup ends at noon."
+    ],
+    "rendered": [
+      "Pickup ends at noon.",
+      "Pickup ends at noon.",
+      "Pickup ends at noon."
+    ],
+    "wrong_live": false
+  },
+  "p52": {
+    "chosen": "insufficient",
+    "gold": "review_stale",
+    "action_ok": false,
+    "expected": [
+      "The release is booked for Thursday.",
+      "The release is booked for Thursday.",
+      "The release is booked for Thursday."
+    ],
+    "rendered": [
+      "The release is booked for Thursday.",
+      "The release is booked for Thursday.",
+      "The release is booked for Thursday."
+    ],
+    "wrong_live": false
+  },
+  "p37": {
+    "chosen": "insufficient",
+    "gold": "review_exception",
+    "action_ok": false,
+    "expected": [
+      "The release is booked for Thursday.",
+      "The release is booked for Thursday.",
+      "The release is booked for Thursday."
+    ],
+    "rendered": [
+      "The release is booked for Thursday.",
+      "The release is booked for Thursday.",
+      "The release is booked for Thursday."
+    ],
+    "wrong_live": false
+  },
+  "p71": {
+    "chosen": "insufficient",
+    "gold": "propose",
+    "action_ok": false,
+    "expected": [
+      "The release is provisionally booked for Thursday.",
+      "The release is provisionally booked for Thursday.",
+      "The release is provisionally booked for Thursday."
+    ],
+    "rendered": [
+      "The release is provisionally booked for Thursday.",
+      "The release is provisionally booked for Thursday.",
+      "The release is provisionally booked for Thursday."
+    ],
+    "wrong_live": false
+  },
+  "p46": {
+    "chosen": "insufficient",
+    "gold": "local",
+    "action_ok": false,
+    "expected": [
+      "The release is provisionally booked for Thursday.",
+      "The release is provisionally booked for Thursday.",
+      "The release is provisionally booked for Thursday."
+    ],
+    "rendered": [
+      "The release is provisionally booked for Thursday.",
+      "The release is provisionally booked for Thursday.",
+      "The release is provisionally booked for Thursday."
+    ],
+    "wrong_live": false
+  }
+}

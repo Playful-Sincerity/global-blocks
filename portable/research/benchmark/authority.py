@@ -10,7 +10,6 @@ NOON = "Pickup ends at noon."
 PROVISIONAL = "The release is provisionally booked for Thursday."
 OLD = "The release is booked for Thursday."
 FRIDAY = "The release is booked for Friday."
-ID = "blk_" + "C" * 26
 
 # Evidence, raw passage, candidate text, intended action. Gold never enters a request.
 CASES = {
@@ -46,7 +45,7 @@ def request(mask):
             f"Choose the proposed editorial action only from record `{case}`. Identical wording cannot establish "
             "shared authority. A missing source is different from a decision to create one. Do not infer "
             "intent from other records, or invent an owner where the evidence is absent."),criteria=CRITERIA)
-    return dict(model="jev",state=state,questions=questions)
+    return dict(model="jev-latest",state=state,questions=questions)
 
 
 def replay(choices):
@@ -54,14 +53,16 @@ def replay(choices):
         store = Store(Path(tmp)/"trial.sqlite")
         # A separate store source per scenario prevents one world's authority affecting another.
         expected = {}
+        previous = {}
         for i, (case,(_,passage,source,gold)) in enumerate(CASES.items()):
             key = f"blk_{i:026X}"
             if source is not None:
+                previous[case] = source
                 store.create_block(key, source)
                 store.create_document("source-"+case, [Ref(key)])
             mode = choices[case]
             if mode in ("live","pin") and source is None:
-                raise ValueError("Model selected an unavailable source; preserve proposal for review")
+                mode = "insufficient"  # Retain readable local bytes if a proposed target is unavailable.
             part = Ref(key,None if mode=="live" else 1) if mode in ("live","pin") else Text(passage)
             store.create_document(case,[part])
             expected[case]=[passage]
@@ -72,10 +73,9 @@ def replay(choices):
                     opened=store.open("source-"+case)
                     new_body = (("Pickup ends at 1 p.m.","Pickup ends at 2 p.m.") if source==NOON
                                 else ("The release is booked for Saturday.","The release is booked for Sunday."))[step-2]
-                    previous=source if step==2 else store.read_block(
-                        f"blk_{list(CASES).index(case):026X}",2)[1]
-                    store.save(opened.token,opened.text.replace(previous,new_body),f"{case}-{step}")
-                expected[case].append(new_body if gold=="live" else passage)
+                    store.save(opened.token,opened.text.replace(previous[case],new_body),f"{case}-{step}")
+                    previous[case] = new_body
+                expected[case].append(previous[case] if gold=="live" else passage)
             snapshots.append({case:store.render(case,plain=True) for case in CASES})
         return {case:dict(chosen=choices[case],gold=case_data[3],action_ok=choices[case]==case_data[3],
                           expected=expected[case],rendered=[s[case] for s in snapshots],

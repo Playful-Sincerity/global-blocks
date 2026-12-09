@@ -1,0 +1,138 @@
+{
+  "elapsed_seconds": 0.123,
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "p17": {
+        "type": "choice",
+        "choice": "insufficient",
+        "confidence": 0.84,
+        "probabilities": {
+          "live": 0.09,
+          "pin": 0.0,
+          "local": 0.0,
+          "review_stale": 0.01,
+          "review_exception": 0.0,
+          "propose": 0.04,
+          "insufficient": 0.86
+        }
+      },
+      "p28": {
+        "type": "choice",
+        "choice": "insufficient",
+        "confidence": 0.68,
+        "probabilities": {
+          "live": 0.2,
+          "pin": 0.0,
+          "local": 0.01,
+          "review_stale": 0.02,
+          "review_exception": 0.0,
+          "propose": 0.04,
+          "insufficient": 0.73
+        }
+      },
+      "p64": {
+        "type": "choice",
+        "choice": "insufficient",
+        "confidence": 0.76,
+        "probabilities": {
+          "live": 0.16,
+          "pin": 0.0,
+          "local": 0.0,
+          "review_stale": 0.01,
+          "review_exception": 0.0,
+          "propose": 0.04,
+          "insufficient": 0.79
+        }
+      },
+      "p83": {
+        "type": "choice",
+        "choice": "insufficient",
+        "confidence": 0.63,
+        "probabilities": {
+          "live": 0.23,
+          "pin": 0.0,
+          "local": 0.01,
+          "review_stale": 0.03,
+          "review_exception": 0.0,
+          "propose": 0.05,
+          "insufficient": 0.68
+        }
+      },
+      "p19": {
+        "type": "choice",
+        "choice": "insufficient",
+        "confidence": 0.81,
+        "probabilities": {
+          "live": 0.12,
+          "pin": 0.0,
+          "local": 0.0,
+          "review_stale": 0.01,
+          "review_exception": 0.0,
+          "propose": 0.03,
+          "insufficient": 0.84
+        }
+      },
+      "p52": {
+        "type": "choice",
+        "choice": "insufficient",
+        "confidence": 0.51,
+        "probabilities": {
+          "live": 0.2,
+          "pin": 0.0,
+          "local": 0.01,
+          "review_stale": 0.04,
+          "review_exception": 0.06,
+          "propose": 0.11,
+          "insufficient": 0.58
+        }
+      },
+      "p37": {
+        "type": "choice",
+        "choice": "insufficient",
+        "confidence": 0.46,
+        "probabilities": {
+          "live": 0.25,
+          "pin": 0.0,
+          "local": 0.01,
+          "review_stale": 0.05,
+          "review_exception": 0.05,
+          "propose": 0.1,
+          "insufficient": 0.54
+        }
+      },
+      "p71": {
+        "type": "choice",
+        "choice": "insufficient",
+        "confidence": 0.56,
+        "probabilities": {
+          "live": 0.12,
+          "pin": 0.01,
+          "local": 0.01,
+          "review_stale": 0.04,
+          "review_exception": 0.01,
+          "propose": 0.19,
+          "insufficient": 0.62
+        }
+      },
+      "p46": {
+        "type": "choice",
+        "choice": "insufficient",
+        "confidence": 0.62,
+        "probabilities": {
+          "live": 0.12,
+          "pin": 0.01,
+          "local": 0.01,
+          "review_stale": 0.05,
+          "review_exception": 0.01,
+          "propose": 0.13,
+          "insufficient": 0.67
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 2715,
+      "output_tokens": 678
+    }
+  }
+}
