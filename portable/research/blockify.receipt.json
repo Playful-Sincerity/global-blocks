@@ -1,0 +1,116 @@
+{
+  "elapsed_seconds": 0.202,
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "intent:exact": {
+        "type": "noul",
+        "noul": 0.99
+      },
+      "source:exact:iris-hours": {
+        "type": "noul",
+        "noul": 0.01
+      },
+      "source:exact:orchid-hours": {
+        "type": "noul",
+        "noul": 1
+      },
+      "intent:paraphrase": {
+        "type": "noul",
+        "noul": 0.99
+      },
+      "source:paraphrase:orchid-badges": {
+        "type": "noul",
+        "noul": 0.99
+      },
+      "intent:identical-owner": {
+        "type": "noul",
+        "noul": 0.76
+      },
+      "source:identical-owner:iris-hours": {
+        "type": "noul",
+        "noul": 0.01
+      },
+      "source:identical-owner:orchid-hours": {
+        "type": "noul",
+        "noul": 0.4
+      },
+      "intent:identical-scope": {
+        "type": "noul",
+        "noul": 0.92
+      },
+      "source:identical-scope:iris-hours": {
+        "type": "noul",
+        "noul": 0.01
+      },
+      "source:identical-scope:orchid-hours": {
+        "type": "noul",
+        "noul": 0.02
+      },
+      "intent:opposite": {
+        "type": "noul",
+        "noul": 0.92
+      },
+      "source:opposite:orchid-access": {
+        "type": "noul",
+        "noul": 0.01
+      },
+      "intent:new": {
+        "type": "noul",
+        "noul": 0.96
+      },
+      "source:new:oak-doors": {
+        "type": "noul",
+        "noul": 0
+      },
+      "source:new:orchid-archive": {
+        "type": "noul",
+        "noul": 0
+      },
+      "intent:historical": {
+        "type": "noul",
+        "noul": 0.01
+      },
+      "source:historical:iris-hours": {
+        "type": "noul",
+        "noul": 0.01
+      },
+      "source:historical:orchid-hours": {
+        "type": "noul",
+        "noul": 1
+      },
+      "intent:local": {
+        "type": "noul",
+        "noul": 0.02
+      },
+      "source:local:orchid-archive": {
+        "type": "noul",
+        "noul": 0.01
+      },
+      "source:local:orchid-delay": {
+        "type": "noul",
+        "noul": 0.02
+      },
+      "intent:recall-gap": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "intent:archive-only": {
+        "type": "noul",
+        "noul": 0.42
+      },
+      "source:archive-only:orchid-archive": {
+        "type": "noul",
+        "noul": 0.01
+      },
+      "source:archive-only:orchid-delay": {
+        "type": "noul",
+        "noul": 0.01
+      }
+    },
+    "usage": {
+      "input_tokens": 3958,
+      "output_tokens": 576
+    }
+  }
+}
