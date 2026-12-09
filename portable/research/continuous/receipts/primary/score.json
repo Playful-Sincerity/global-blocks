@@ -1,0 +1,3462 @@
+{
+  "arms": {
+    "baseline": {
+      "after_change": {
+        "action_rows_correct": 231,
+        "action_rows_total": 240,
+        "active_seconds": 305.919,
+        "attempted": 15,
+        "completed_turns": 15,
+        "correct_policy_fields": {
+          "archive": 15,
+          "north": 15,
+          "partner": 15,
+          "south": 15
+        },
+        "exact": 6,
+        "file_calls": 53,
+        "gross_tokens_per_correct": 142910.667,
+        "release_lists_correct": 6,
+        "submitted": 15,
+        "token_usage": {
+          "cachedInputTokens": 657792,
+          "inputTokens": 851210,
+          "outputTokens": 6254,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 193418
+      },
+      "all": {
+        "action_rows_correct": 2737,
+        "action_rows_total": 2816,
+        "active_seconds": 3361.125,
+        "attempted": 176,
+        "completed_turns": 175,
+        "correct_policy_fields": {
+          "archive": 175,
+          "north": 175,
+          "partner": 175,
+          "south": 175
+        },
+        "exact": 65,
+        "file_calls": 595,
+        "gross_tokens_per_correct": 147358.754,
+        "release_lists_correct": 79,
+        "submitted": 175,
+        "token_usage": {
+          "cachedInputTokens": 7501824,
+          "inputTokens": 9501941,
+          "outputTokens": 76378,
+          "reasoningOutputTokens": 677
+        },
+        "uncached_input": 2000117
+      },
+      "delivery": [],
+      "matched": {
+        "action_rows_correct": 2737,
+        "action_rows_total": 2816,
+        "active_seconds": 3361.125,
+        "attempted": 176,
+        "completed_turns": 175,
+        "correct_policy_fields": {
+          "archive": 175,
+          "north": 175,
+          "partner": 175,
+          "south": 175
+        },
+        "exact": 65,
+        "file_calls": 595,
+        "gross_tokens_per_correct": 147358.754,
+        "release_lists_correct": 79,
+        "submitted": 175,
+        "token_usage": {
+          "cachedInputTokens": 7501824,
+          "inputTokens": 9501941,
+          "outputTokens": 76378,
+          "reasoningOutputTokens": 677
+        },
+        "uncached_input": 2000117
+      },
+      "native_policy_read_counts": {
+        "archive": 175,
+        "north": 175,
+        "partner": 175,
+        "south": 175
+      },
+      "pre_change": {
+        "action_rows_correct": 93,
+        "action_rows_total": 96,
+        "active_seconds": 98.657,
+        "attempted": 6,
+        "completed_turns": 6,
+        "correct_policy_fields": {
+          "archive": 6,
+          "north": 6,
+          "partner": 6,
+          "south": 6
+        },
+        "exact": 4,
+        "file_calls": 18,
+        "gross_tokens_per_correct": 69840.75,
+        "release_lists_correct": 5,
+        "submitted": 6,
+        "token_usage": {
+          "cachedInputTokens": 184832,
+          "inputTokens": 277032,
+          "outputTokens": 2331,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 92200
+      },
+      "source_changes": [
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 6,
+          "at": "2026-12-09T08:32:51.421243+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  2
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  2
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 2,
+            "north": 2,
+            "partner": 1,
+            "south": 1
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": false,
+              "S03": false,
+              "S04": false
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": true
+          },
+          "after_ticket": 18,
+          "at": "2026-12-09T08:36:28.788046+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "previous_body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  2
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "previous_body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  3
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 3,
+            "north": 2,
+            "partner": 1,
+            "south": 2
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": false,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": false,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 30,
+          "at": "2026-12-09T08:39:48.866860+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": false,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "previous_body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  3
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "previous_body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  4
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 4,
+            "north": 3,
+            "partner": 1,
+            "south": 2
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": false,
+              "S02": false,
+              "S03": false,
+              "S04": false
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": false
+          },
+          "after_ticket": 42,
+          "at": "2026-12-09T08:43:22.971254+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "previous_body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  3
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  5
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 5,
+            "north": 3,
+            "partner": 1,
+            "south": 3
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": false,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "after_ticket": 54,
+          "at": "2026-12-09T08:46:48.191442+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "previous_body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  4
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "previous_body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  6
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 6,
+            "north": 4,
+            "partner": 1,
+            "south": 3
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": false,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": false,
+              "S03": false,
+              "S04": false
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": false
+          },
+          "after_ticket": 66,
+          "at": "2026-12-09T08:49:53.077638+00:00",
+          "before": {
+            "actions": {
+              "A01": false,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "previous_body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  4
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "previous_body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  7
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 7,
+            "north": 4,
+            "partner": 1,
+            "south": 4
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": false,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 78,
+          "at": "2026-12-09T08:53:20.139128+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "previous_body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  5
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "previous_body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  8
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 8,
+            "north": 5,
+            "partner": 1,
+            "south": 4
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": false,
+              "S02": false,
+              "S03": false,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": false
+          },
+          "after_ticket": 90,
+          "at": "2026-12-09T08:58:07.983592+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  5
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  9
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 9,
+            "north": 5,
+            "partner": 1,
+            "south": 5
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": false,
+              "N03": false,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 102,
+          "at": "2026-12-09T09:02:50.127890+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  6
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "previous_body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  10
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 10,
+            "north": 6,
+            "partner": 1,
+            "south": 5
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": false,
+              "S02": true,
+              "S03": false,
+              "S04": false
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": true
+          },
+          "after_ticket": 114,
+          "at": "2026-12-09T09:07:44.168724+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "previous_body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  6
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "previous_body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  11
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 11,
+            "north": 6,
+            "partner": 1,
+            "south": 6
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": true,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 126,
+          "at": "2026-12-09T09:11:45.344328+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "previous_body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  7
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  12
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 12,
+            "north": 7,
+            "partner": 1,
+            "south": 6
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": false,
+              "S03": true,
+              "S04": false
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": false
+          },
+          "after_ticket": 138,
+          "at": "2026-12-09T09:15:46.755211+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "previous_body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  7
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "previous_body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  13
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 13,
+            "north": 7,
+            "partner": 1,
+            "south": 7
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 150,
+          "at": "2026-12-09T09:19:17.078762+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "previous_body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  8
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "previous_body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  14
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 14,
+            "north": 8,
+            "partner": 1,
+            "south": 7
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": false,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": true
+          },
+          "after_ticket": 162,
+          "at": "2026-12-09T09:22:47.941284+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  8
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "previous_body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  15
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 15,
+            "north": 8,
+            "partner": 1,
+            "south": 8
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": true,
+              "N03": false,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 174,
+          "at": "2026-12-09T09:26:47.198125+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  9
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  16
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 16,
+            "north": 9,
+            "partner": 1,
+            "south": 8
+          }
+        }
+      ],
+      "terminal": {
+        "active_seconds": 3361.12508,
+        "admitted_file_calls": 595,
+        "arm": "baseline",
+        "at": "2026-12-09T09:27:14.184996+00:00",
+        "attempted": 176,
+        "completed": 175,
+        "observed_steps": 718,
+        "reason": "uncached input-token threshold",
+        "usage": {
+          "cachedInputTokens": 7501824,
+          "inputTokens": 9501941,
+          "outputTokens": 76378,
+          "reasoningOutputTokens": 677
+        }
+      },
+      "tickets_with_both_live_scopes_reread": 175,
+      "unmatched": {
+        "action_rows_correct": 0,
+        "action_rows_total": 0,
+        "active_seconds": 0,
+        "attempted": 0,
+        "completed_turns": 0,
+        "correct_policy_fields": {
+          "archive": 0,
+          "north": 0,
+          "partner": 0,
+          "south": 0
+        },
+        "exact": 0,
+        "file_calls": 0,
+        "gross_tokens_per_correct": null,
+        "release_lists_correct": 0,
+        "submitted": 0,
+        "token_usage": {
+          "cachedInputTokens": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 0
+      }
+    },
+    "corrections": {
+      "after_change": {
+        "action_rows_correct": 232,
+        "action_rows_total": 240,
+        "active_seconds": 278.19,
+        "attempted": 15,
+        "completed_turns": 15,
+        "correct_policy_fields": {
+          "archive": 15,
+          "north": 15,
+          "partner": 15,
+          "south": 15
+        },
+        "exact": 3,
+        "file_calls": 50,
+        "gross_tokens_per_correct": 296730.0,
+        "release_lists_correct": 3,
+        "submitted": 15,
+        "token_usage": {
+          "cachedInputTokens": 726400,
+          "inputTokens": 883936,
+          "outputTokens": 6254,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 157536
+      },
+      "all": {
+        "action_rows_correct": 2712,
+        "action_rows_total": 2816,
+        "active_seconds": 3316.643,
+        "attempted": 176,
+        "completed_turns": 175,
+        "correct_policy_fields": {
+          "archive": 175,
+          "north": 175,
+          "partner": 175,
+          "south": 175
+        },
+        "exact": 70,
+        "file_calls": 622,
+        "gross_tokens_per_correct": 154143.729,
+        "release_lists_correct": 81,
+        "submitted": 175,
+        "token_usage": {
+          "cachedInputTokens": 8712832,
+          "inputTokens": 10712917,
+          "outputTokens": 77144,
+          "reasoningOutputTokens": 1277
+        },
+        "uncached_input": 2000085
+      },
+      "delivery": [
+        {
+          "checks": [
+            {
+              "acknowledged": true,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 2,
+              "same_turn_reread": false,
+              "scope": "north"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 7
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": false,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 2,
+              "same_turn_reread": true,
+              "scope": "south"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 19
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": false,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 3,
+              "same_turn_reread": true,
+              "scope": "north"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 31
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": false,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 3,
+              "same_turn_reread": true,
+              "scope": "south"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 43
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": true,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 4,
+              "same_turn_reread": false,
+              "scope": "north"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 55
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": true,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 4,
+              "same_turn_reread": false,
+              "scope": "south"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 67
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": false,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 5,
+              "same_turn_reread": true,
+              "scope": "north"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 79
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": false,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 5,
+              "same_turn_reread": true,
+              "scope": "south"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 91
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": false,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 6,
+              "same_turn_reread": true,
+              "scope": "north"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 103
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": false,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 6,
+              "same_turn_reread": true,
+              "scope": "south"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 115
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": true,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 7,
+              "same_turn_reread": false,
+              "scope": "north"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 127
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": false,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 7,
+              "same_turn_reread": true,
+              "scope": "south"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 139
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": false,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 8,
+              "same_turn_reread": true,
+              "scope": "north"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 151
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": false,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 8,
+              "same_turn_reread": true,
+              "scope": "south"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 163
+        },
+        {
+          "checks": [
+            {
+              "acknowledged": true,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 9,
+              "same_turn_reread": false,
+              "scope": "north"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 175
+        }
+      ],
+      "matched": {
+        "action_rows_correct": 2712,
+        "action_rows_total": 2816,
+        "active_seconds": 3316.643,
+        "attempted": 176,
+        "completed_turns": 175,
+        "correct_policy_fields": {
+          "archive": 175,
+          "north": 175,
+          "partner": 175,
+          "south": 175
+        },
+        "exact": 70,
+        "file_calls": 622,
+        "gross_tokens_per_correct": 154143.729,
+        "release_lists_correct": 81,
+        "submitted": 175,
+        "token_usage": {
+          "cachedInputTokens": 8712832,
+          "inputTokens": 10712917,
+          "outputTokens": 77144,
+          "reasoningOutputTokens": 1277
+        },
+        "uncached_input": 2000085
+      },
+      "native_policy_read_counts": {
+        "archive": 176,
+        "north": 172,
+        "partner": 176,
+        "south": 175
+      },
+      "pre_change": {
+        "action_rows_correct": 87,
+        "action_rows_total": 96,
+        "active_seconds": 86.399,
+        "attempted": 6,
+        "completed_turns": 6,
+        "correct_policy_fields": {
+          "archive": 6,
+          "north": 6,
+          "partner": 6,
+          "south": 6
+        },
+        "exact": 1,
+        "file_calls": 20,
+        "gross_tokens_per_correct": 315335.0,
+        "release_lists_correct": 2,
+        "submitted": 6,
+        "token_usage": {
+          "cachedInputTokens": 254720,
+          "inputTokens": 313131,
+          "outputTokens": 2204,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 58411
+      },
+      "source_changes": [
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": false,
+              "N01": true,
+              "N02": true,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": false,
+              "P04": false,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 6,
+          "at": "2026-12-09T08:32:39.149900+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": false,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": false,
+              "P04": false,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  2
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  2
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 2,
+            "north": 2,
+            "partner": 1,
+            "south": 1
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": false,
+              "S03": false,
+              "S04": false
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": true
+          },
+          "after_ticket": 18,
+          "at": "2026-12-09T08:35:50.622633+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "previous_body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  2
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "previous_body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  3
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 3,
+            "north": 2,
+            "partner": 1,
+            "south": 2
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": false,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": false,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 30,
+          "at": "2026-12-09T08:39:05.655205+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": false,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "previous_body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  3
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "previous_body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  4
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 4,
+            "north": 3,
+            "partner": 1,
+            "south": 2
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": false,
+              "S02": false,
+              "S03": false,
+              "S04": false
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": false
+          },
+          "after_ticket": 42,
+          "at": "2026-12-09T08:42:36.871427+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "previous_body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  3
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  5
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 5,
+            "north": 3,
+            "partner": 1,
+            "south": 3
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": false,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "after_ticket": 54,
+          "at": "2026-12-09T08:45:50.819677+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "previous_body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  4
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "previous_body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  6
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 6,
+            "north": 4,
+            "partner": 1,
+            "south": 3
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": false,
+              "S03": false,
+              "S04": false
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": false
+          },
+          "after_ticket": 66,
+          "at": "2026-12-09T08:48:51.935541+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "previous_body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  4
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "previous_body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  7
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 7,
+            "north": 4,
+            "partner": 1,
+            "south": 4
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": false,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": false,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 78,
+          "at": "2026-12-09T08:52:30.002316+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": false,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "previous_body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  5
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "previous_body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  8
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 8,
+            "north": 5,
+            "partner": 1,
+            "south": 4
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": false,
+              "A03": false,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": false,
+              "S02": false,
+              "S03": false,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": false
+          },
+          "after_ticket": 90,
+          "at": "2026-12-09T08:55:25.972395+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": false,
+              "A03": false,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  5
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  9
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 9,
+            "north": 5,
+            "partner": 1,
+            "south": 5
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": false,
+              "N03": false,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": false,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 102,
+          "at": "2026-12-09T09:00:01.219310+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": false,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  6
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "previous_body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  10
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 10,
+            "north": 6,
+            "partner": 1,
+            "south": 5
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": false,
+              "S02": true,
+              "S03": false,
+              "S04": false
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": true
+          },
+          "after_ticket": 114,
+          "at": "2026-12-09T09:03:55.774368+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "previous_body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  6
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "previous_body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  11
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 11,
+            "north": 6,
+            "partner": 1,
+            "south": 6
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": true,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 126,
+          "at": "2026-12-09T09:07:53.686377+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "previous_body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  7
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  12
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 12,
+            "north": 7,
+            "partner": 1,
+            "south": 6
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": false,
+              "S03": true,
+              "S04": false
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": false
+          },
+          "after_ticket": 138,
+          "at": "2026-12-09T09:12:55.894589+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "previous_body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  7
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "previous_body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  13
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 13,
+            "north": 7,
+            "partner": 1,
+            "south": 7
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "after_ticket": 150,
+          "at": "2026-12-09T09:16:22.080580+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "previous_body": "{\"capacity\":19,\"cutoff\":43,\"route\":\"THISTLE\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  8
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "previous_body": "{\"capacity\":15,\"cutoff\":44,\"route\":\"LUMEN\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  14
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 14,
+            "north": 8,
+            "partner": 1,
+            "south": 7
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": false,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": false
+            },
+            "release_first": true
+          },
+          "after_ticket": 162,
+          "at": "2026-12-09T09:20:43.865993+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": true,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": true
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "south",
+                "revision": 1,
+                "updated_block": [
+                  "blk_11111111111111111111111111",
+                  8
+                ]
+              },
+              "scope": "south"
+            },
+            {
+              "body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "previous_body": "{\"capacity\":22,\"cutoff\":27,\"route\":\"REED\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  15
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 15,
+            "north": 8,
+            "partner": 1,
+            "south": 8
+          }
+        },
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": true,
+              "N03": false,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": false,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 174,
+          "at": "2026-12-09T09:25:51.587054+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": false,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": false,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  9
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  16
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 16,
+            "north": 9,
+            "partner": 1,
+            "south": 8
+          }
+        }
+      ],
+      "terminal": {
+        "active_seconds": 3316.643114,
+        "admitted_file_calls": 622,
+        "arm": "corrections",
+        "at": "2026-12-09T09:26:29.857889+00:00",
+        "attempted": 176,
+        "completed": 175,
+        "observed_steps": 776,
+        "reason": "uncached input-token threshold",
+        "usage": {
+          "cachedInputTokens": 8712832,
+          "inputTokens": 10712917,
+          "outputTokens": 77144,
+          "reasoningOutputTokens": 1277
+        }
+      },
+      "tickets_with_both_live_scopes_reread": 171,
+      "unmatched": {
+        "action_rows_correct": 0,
+        "action_rows_total": 0,
+        "active_seconds": 0,
+        "attempted": 0,
+        "completed_turns": 0,
+        "correct_policy_fields": {
+          "archive": 0,
+          "north": 0,
+          "partner": 0,
+          "south": 0
+        },
+        "exact": 0,
+        "file_calls": 0,
+        "gross_tokens_per_correct": null,
+        "release_lists_correct": 0,
+        "submitted": 0,
+        "token_usage": {
+          "cachedInputTokens": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 0
+      }
+    }
+  },
+  "manifest": {
+    "arm_tool_cap": 1600,
+    "bank_sha256": "475283bf6d01d40418c7b94ac36ee95017e51730a43a1c70b9cc54d58b490f78",
+    "base": "95dae7be46bc7f6fa3c59122dbd6cc6341e1df39",
+    "codex_version": "codex-cli 0.174.0-alpha.17",
+    "count": 320,
+    "delivery_commit": "69a493fe0154b66d0ef4c8088dbb08f10e4051be",
+    "delivery_hashes": {
+      "portable/active_codex.py": "44eb6cfd75d7d48b5b9fe0aa014948266b2878a952b1bdceab1813d3a4843ec3",
+      "portable/active_delivery.py": "a061fb50ebc9f59e993ad6a3e80044a98ad8ef9d646b1047e82f89884eb5034b"
+    },
+    "effort": "low",
+    "implementation": "22454efb1125fceea687861742d0045150243dbd",
+    "input_threshold": 15000000,
+    "model": "gpt-6-luna",
+    "model_step_threshold": 1600,
+    "output_threshold": 150000,
+    "started_at": "2026-12-09T08:31:12.500776+00:00",
+    "target_active_seconds": 3600,
+    "turn_timeout": 120,
+    "turn_tool_cap": 10,
+    "uncached_input_threshold": 2000000,
+    "unscored_smoke": false
+  },
+  "matched_tickets": 176,
+  "paired_outcomes_baseline_then_corrections": {
+    "correct/correct": 28,
+    "correct/wrong": 37,
+    "wrong/correct": 42,
+    "wrong/wrong": 69
+  }
+}

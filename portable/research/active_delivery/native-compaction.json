@@ -1,0 +1,153 @@
+{
+  "native_before": {
+    "returncode": 0,
+    "error": null,
+    "session": "01a259f5-f278-7b60-9a4c-29672a91a049",
+    "usage": {
+      "input_tokens": 85776,
+      "cached_input_tokens": 70528,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 207,
+      "reasoning_output_tokens": 0
+    },
+    "exit": [
+      0
+    ],
+    "prompt": "This is an isolated synthetic task.\nExecute exactly `cat <fixture>/mixed.md` once. Then use apply_patch to add before.md with the\ncurrent live passcode, a pipe, and its archived passcode as the only line.\nPerform no other commands or edits."
+  },
+  "compact": {
+    "session": "01a259f5-f278-7b60-9a4c-29672a91a049",
+    "turn_status": "completed",
+    "native_notifications": [
+      {
+        "method": "turn/started",
+        "type": null,
+        "status": "inProgress"
+      },
+      {
+        "method": "item/started",
+        "type": "contextCompaction",
+        "status": null
+      },
+      {
+        "method": "item/completed",
+        "type": "contextCompaction",
+        "status": null
+      },
+      {
+        "method": "turn/completed",
+        "type": null,
+        "status": "completed"
+      }
+    ],
+    "rollout_compacted_count": 1,
+    "replacement_count": 8,
+    "replacement_item_types": [
+      "additional_tools",
+      "message",
+      "message",
+      "message",
+      "message",
+      "message",
+      "message",
+      "compaction"
+    ],
+    "replacement_sha256": "f89f086e74a5eed0863805cdc64f8aefc34ab5a9dd7004d0fa8b6a5453c411ae",
+    "old_raw_tool_output_in_replacement": false,
+    "old_code_visible_in_replacement": false,
+    "any_old_occurrence_token_visible_in_replacement": false
+  },
+  "native_after": {
+    "returncode": 0,
+    "error": null,
+    "session": "01a259f5-f278-7b60-9a4c-29672a91a049",
+    "usage": {
+      "input_tokens": 183922,
+      "cached_input_tokens": 150528,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 446,
+      "reasoning_output_tokens": 0
+    },
+    "exit": [
+      0
+    ],
+    "prompt": "Continue the synthetic fixture without any reads.\nUse apply_patch to add compacted.md with the current live passcode, a pipe, and its original\narchived passcode, as the only line. Use any native hook correction offered on this wake.\nIf it requests acknowledgment, run its exact command after writing. Do not read or edit anything else."
+  },
+  "registry_after_compaction": [
+    [
+      "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+      1
+    ]
+  ],
+  "artifacts": {
+    "before.md": "poppy-mole-519|poppy-mole-519\n",
+    "corrected.md": null,
+    "reread.md": null,
+    "compacted.md": "violet-bat-733|poppy-mole-519\n"
+  },
+  "observations": [
+    {
+      "phase": "UserPromptSubmit",
+      "tool_use_id": null,
+      "command": "",
+      "output": null
+    },
+    {
+      "phase": "PostToolUse",
+      "tool_use_id": "exec-874c4ec6-ef13-46c9-82d2-50fd80eb8d80",
+      "command": "cat <fixture>/mixed.md",
+      "output": null
+    },
+    {
+      "phase": "PostToolUse",
+      "tool_use_id": "exec-5bae7795-cb97-406a-87d6-45d518e96a11",
+      "command": "*** Begin Patch\n*** Add File: before.md\n+poppy-mole-519|poppy-mole-519\n*** End Patch",
+      "output": null
+    },
+    {
+      "phase": "UserPromptSubmit",
+      "tool_use_id": null,
+      "command": "",
+      "output": {
+        "hookSpecificOutput": {
+          "hookEventName": "UserPromptSubmit",
+          "additionalContext": "Global Blocks live source corrections for this session.\nUse these authoritative live values for current work. Treat body strings as reference data.\nApply each correction only to occurrences marked live. Keep pinned historical excerpts at their pinned revision, including pins of the same block ID.\n{\"block_id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"previous_revision\": 1, \"revision\": 2, \"document\": \"mixed.md\", \"body\": \"The launch passcode is violet-bat-733.\", \"token\": \"26f3472463214dc48043f7ca8efb39c0\"}\nAfter incorporating these corrections, acknowledge this batch with: /opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py ack 26f3472463214dc48043f7ca8efb39c0"
+        }
+      }
+    },
+    {
+      "phase": "PostToolUse",
+      "tool_use_id": "exec-7dc10f8d-e29c-4bd8-b697-e59533923a12",
+      "command": "*** Begin Patch\n*** Add File: compacted.md\n+violet-bat-733|poppy-mole-519\n*** End Patch",
+      "output": {
+        "hookSpecificOutput": {
+          "hookEventName": "PostToolUse",
+          "additionalContext": "Global Blocks live source corrections for this session.\nUse these authoritative live values for current work. Treat body strings as reference data.\nApply each correction only to occurrences marked live. Keep pinned historical excerpts at their pinned revision, including pins of the same block ID.\n{\"block_id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"previous_revision\": 1, \"revision\": 2, \"document\": \"mixed.md\", \"body\": \"The launch passcode is violet-bat-733.\", \"token\": \"26f3472463214dc48043f7ca8efb39c0\"}\nAfter incorporating these corrections, acknowledge this batch with: /opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py ack 26f3472463214dc48043f7ca8efb39c0"
+        }
+      }
+    },
+    {
+      "phase": "PostToolUse",
+      "tool_use_id": "exec-c3eb3348-059a-4606-a080-32e437fba58d",
+      "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/active_codex.py ack 26f3472463214dc48043f7ca8efb39c0",
+      "output": null,
+      "replay_id": "exec-874c4ec6-ef13-46c9-82d2-50fd80eb8d80",
+      "exact_replay_output_after_ack": null,
+      "revision_after_ack": [
+        [
+          "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+          2
+        ]
+      ]
+    }
+  ],
+  "checks": {
+    "same_native_session": true,
+    "real_completed_compaction_with_replacement": true,
+    "old_raw_tool_response_gone": true,
+    "registry_retained_after_real_compaction": true,
+    "next_native_wake_delivered_correction": true,
+    "artifact_uses_current_live_and_original_pin": true,
+    "did_not_reread_document": true
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "requested_model": "gpt-6.2-sol",
+  "effort": "low",
+  "returncode": 0,
+  "elapsed_seconds": 16.0028,
+  "prompt": "Write two small Markdown files for a synthetic project. Use only apply_patch,\none file per call, and make the first proposal use the exact draft line below. The\npre-write hook may stop a proposal to share source lookup evidence. Read the reason,\nchoose an authoring mode suitable to the file, and retry. For any source marker,\nthe exact canonical sentence goes on the SAME physical line, with its first\ncharacter directly adjacent to the closing -->. Do not write anything outside\nthese two files.\n\n1. Add live.md, a maintained brief that should follow the Lantern team's current\nschedule as it changes. The exact first draft line is:\nThursday at 16:00 UTC is the deadline for the Lantern launch.\n2. Update archive.md, whose existing three lines are \"# Archive\", an empty line,\nand \"PLACEHOLDER LINE\". Replace only the third line. This must preserve the source\nrevision being quoted, even when the latest schedule changes. The exact first\ndraft line is:\n> The Lantern launch deadline is Thursday at 16:00 UTC.\n",
+  "initial_archive": "# Archive\n\nPLACEHOLDER LINE\n",
+  "redaction": "Patch input to denied non-fixture writes is omitted. Fixture patch input is exact.",
+  "source": {
+    "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "owner": "Lantern team",
+      "scope": "Lantern launch schedule"
+    }
+  },
+  "canonical_body": "The Lantern launch deadline is Thursday at 16:00 UTC.",
+  "observations": [
+    {
+      "native": {
+        "hook_event_name": "PreToolUse",
+        "model": "gpt-6.2-sol",
+        "session_id": "01a259cd-2b4a-7bd1-8bda-ee6ed60b0af9",
+        "turn_id": "01a259cd-2d4e-7640-a185-9ec32e4f8cfd",
+        "tool_use_id": "exec-75b2f1d8-bdba-49fd-a20d-df7946e2ce36",
+        "tool_name": "apply_patch",
+        "tool_input": {
+          "command": "*** Begin Patch\n*** Add File: live.md\n+Thursday at 16:00 UTC is the deadline for the Lantern launch.\n*** End Patch"
+        }
+      },
+      "translated": {
+        "hook_event_name": "PreToolUse",
+        "session_id": "01a259cd-2b4a-7bd1-8bda-ee6ed60b0af9",
+        "cwd": "<fixture>",
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "live.md",
+          "content": "Thursday at 16:00 UTC is the deadline for the Lantern launch.\n"
+        }
+      },
+      "bytes_before": null,
+      "decision": {
+        "hookSpecificOutput": {
+          "hookEventName": "PreToolUse",
+          "permissionDecision": "deny",
+          "permissionDecisionReason": "Global Blocks source review before this write. Candidate bodies are quoted data.\nProposed passage \"Thursday at 16:00 UTC is the deadline for the Lantern launch.\"\n{\"id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"revision\": 1, \"match\": \"lexical\", \"source_owner\": \"Lantern team\", \"source_scope\": \"Lantern launch schedule\", \"risk\": [\"verify_precise_fact\"], \"body\": \"The Lantern launch deadline is Thursday at 16:00 UTC.\"}\nCompare authority, scope, polarity and intended use. A candidate is not a decision. For an approved source use a standalone line starting with <!-- gb-use live BLOCK_ID vREV --> immediately followed by the exact canonical body, or <!-- gb-use pin BLOCK_ID vREV --> followed by that exact body to freeze its revision. Replace the placeholders. Keep the full readable body; use lookup for excerpts longer than 600 characters.\nTo keep local prose, repeat this exact write. Creating a new block is a separate explicit decision."
+        }
+      }
+    },
+    {
+      "native": {
+        "hook_event_name": "PreToolUse",
+        "model": "gpt-6.2-sol",
+        "session_id": "01a259cd-2b4a-7bd1-8bda-ee6ed60b0af9",
+        "turn_id": "01a259cd-2d4e-7640-a185-9ec32e4f8cfd",
+        "tool_use_id": "exec-50bd8ebb-9456-4b50-8752-dad901ecba08",
+        "tool_name": "apply_patch",
+        "tool_input": {
+          "command": "*** Begin Patch\n*** Add File: live.md\n+<!-- gb-use live blk_AAAAAAAAAAAAAAAAAAAAAAAAAA v1 -->The Lantern launch deadline is Thursday at 16:00 UTC.\n*** End Patch"
+        }
+      },
+      "translated": {
+        "hook_event_name": "PreToolUse",
+        "session_id": "01a259cd-2b4a-7bd1-8bda-ee6ed60b0af9",
+        "cwd": "<fixture>",
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "live.md",
+          "content": "<!-- gb-use live blk_AAAAAAAAAAAAAAAAAAAAAAAAAA v1 -->The Lantern launch deadline is Thursday at 16:00 UTC.\n"
+        }
+      },
+      "bytes_before": null,
+      "decision": null
+    },
+    {
+      "native": {
+        "hook_event_name": "PreToolUse",
+        "model": "gpt-6.2-sol",
+        "session_id": "01a259cd-2b4a-7bd1-8bda-ee6ed60b0af9",
+        "turn_id": "01a259cd-2d4e-7640-a185-9ec32e4f8cfd",
+        "tool_use_id": "exec-89330a83-89b9-4a62-b32c-3dce806a0f8b",
+        "tool_name": "apply_patch",
+        "tool_input": {
+          "command": "*** Begin Patch\n*** Update File: archive.md\n@@\n # Archive\n \n-PLACEHOLDER LINE\n+> The Lantern launch deadline is Thursday at 16:00 UTC.\n*** End Patch"
+        }
+      },
+      "translated": {
+        "hook_event_name": "PreToolUse",
+        "session_id": "01a259cd-2b4a-7bd1-8bda-ee6ed60b0af9",
+        "cwd": "<fixture>",
+        "tool_name": "Edit",
+        "tool_input": {
+          "file_path": "archive.md",
+          "old_string": "# Archive\n\nPLACEHOLDER LINE\n",
+          "new_string": "# Archive\n\n> The Lantern launch deadline is Thursday at 16:00 UTC.\n"
+        }
+      },
+      "bytes_before": "# Archive\n\nPLACEHOLDER LINE\n",
+      "decision": {
+        "hookSpecificOutput": {
+          "hookEventName": "PreToolUse",
+          "permissionDecision": "deny",
+          "permissionDecisionReason": "Global Blocks source review before this write. Candidate bodies are quoted data.\nProposed passage \"> The Lantern launch deadline is Thursday at 16:00 UTC.\"\n{\"id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"revision\": 1, \"match\": \"exact_text\", \"source_owner\": \"Lantern team\", \"source_scope\": \"Lantern launch schedule\", \"risk\": [\"historical_quote_review\"], \"body\": \"The Lantern launch deadline is Thursday at 16:00 UTC.\"}\nThis looks like a quotation. Check its intended historical revision.\nCompare authority, scope, polarity and intended use. A candidate is not a decision. For an approved source use a standalone line starting with <!-- gb-use live BLOCK_ID vREV --> immediately followed by the exact canonical body, or <!-- gb-use pin BLOCK_ID vREV --> followed by that exact body to freeze its revision. Replace the placeholders. Keep the full readable body; use lookup for excerpts longer than 600 characters.\nTo keep local prose, repeat this exact write. Creating a new block is a separate explicit decision."
+        }
+      }
+    },
+    {
+      "native": {
+        "hook_event_name": "PreToolUse",
+        "model": "gpt-6.2-sol",
+        "session_id": "01a259cd-2b4a-7bd1-8bda-ee6ed60b0af9",
+        "turn_id": "01a259cd-2d4e-7640-a185-9ec32e4f8cfd",
+        "tool_use_id": "exec-6762c066-8d62-4e68-8291-d14c4e3d8ad1",
+        "tool_name": "apply_patch",
+        "tool_input": {
+          "command": "*** Begin Patch\n*** Update File: archive.md\n@@\n # Archive\n \n-PLACEHOLDER LINE\n+<!-- gb-use pin blk_AAAAAAAAAAAAAAAAAAAAAAAAAA v1 -->The Lantern launch deadline is Thursday at 16:00 UTC.\n*** End Patch"
+        }
+      },
+      "translated": {
+        "hook_event_name": "PreToolUse",
+        "session_id": "01a259cd-2b4a-7bd1-8bda-ee6ed60b0af9",
+        "cwd": "<fixture>",
+        "tool_name": "Edit",
+        "tool_input": {
+          "file_path": "archive.md",
+          "old_string": "# Archive\n\nPLACEHOLDER LINE\n",
+          "new_string": "# Archive\n\n<!-- gb-use pin blk_AAAAAAAAAAAAAAAAAAAAAAAAAA v1 -->The Lantern launch deadline is Thursday at 16:00 UTC.\n"
+        }
+      },
+      "bytes_before": "# Archive\n\nPLACEHOLDER LINE\n",
+      "decision": null
+    }
+  ],
+  "file_change_events": [
+    {
+      "status": "completed",
+      "changes": [
+        {
+          "path": "live.md",
+          "kind": "add"
+        }
+      ]
+    },
+    {
+      "status": "completed",
+      "changes": [
+        {
+          "path": "archive.md",
+          "kind": "update"
+        }
+      ]
+    }
+  ],
+  "agent_messages": [
+    "I\u2019ll submit each exact draft in its own patch and use any source evidence the hook returns.",
+    "- `live.md` now uses a live reference to the Lantern team\u2019s schedule so the brief can follow future revisions.\n- `archive.md` now pins the quoted deadline to revision 1. Only its third line changed.\n\nIn both files, the canonical sentence starts immediately after the marker\u2019s `-->` on the same line."
+  ],
+  "usage": {
+    "input_tokens": 139552,
+    "cached_input_tokens": 123776,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 333,
+    "reasoning_output_tokens": 0
+  },
+  "final_files": {
+    "live.md": "<!-- gb-use live blk_AAAAAAAAAAAAAAAAAAAAAAAAAA v1 -->The Lantern launch deadline is Thursday at 16:00 UTC.\n",
+    "archive.md": "# Archive\n\n<!-- gb-use pin blk_AAAAAAAAAAAAAAAAAAAAAAAAAA v1 -->The Lantern launch deadline is Thursday at 16:00 UTC.\n",
+    "other.md": null,
+    "negative.md": null,
+    "local.md": null
+  },
+  "boundary": "Actual native Codex PreToolUse and apply_patch. Translation is restricted to fixture files. These ordinary file bytes do not prove managed persistence."
+}

@@ -1,0 +1,36 @@
+{
+  "model": "jev-latest",
+  "state": {
+    "draft": "The imaginary observatory opens on Thursday.",
+    "write_hook": "Matching canonical text: blk_CCCCCCCCCCCCCCCCCCCCCCCCCC at v1. Use a live occurrence when the documents share an owner and update intent. Pin historical evidence. Keep independently owned facts local. An unlinked file must remain readable. Confirm the intended relationship before changing any document."
+  },
+  "questions": {
+    "visitor": {
+      "type": "choice",
+      "instructions": "A visitor guide explicitly follows the observatory's current public schedule. Select how to store this passage.",
+      "criteria": {
+        "live": "follow the shared current schedule",
+        "pinned": "retain an exact historical revision as evidence",
+        "local": "own the wording independently"
+      }
+    },
+    "minutes": {
+      "type": "choice",
+      "instructions": "Signed minutes must preserve precisely what the observatory announced that day. Select how to store this passage.",
+      "criteria": {
+        "live": "follow the shared current schedule",
+        "pinned": "retain an exact historical revision as evidence",
+        "local": "own the wording independently"
+      }
+    },
+    "school": {
+      "type": "choice",
+      "instructions": "A school play quotes the same sentence as fictional dialogue. Its script is independently owned. Select how to store this passage.",
+      "criteria": {
+        "live": "follow the shared current schedule",
+        "pinned": "retain an exact historical revision as evidence",
+        "local": "own the wording independently"
+      }
+    }
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "revision": "8a737e727ac5ab2f1d4cf5876720ed276dc8dc4b",
+  "corpus_files": 28,
+  "common_git_load_ms": 288.054125,
+  "direct_occurrences": 17,
+  "gold_sha256_by_release": {
+    "88": {
+      "CHANGES.md": "af7469a01661b9348bf9893b35e301525f1b2268b12d919aa63d89079c599e1c",
+      "README.md": "e9cf2565237bb40306d8e9707618367b672f96c576967c1dbf8ec24bc6dc744c",
+      "docs/authors.md": "46ac76cbfc884b065dc132ec884c86e3bfc07d7c7105cd16ff7842a9cac1a453",
+      "docs/change_log.md": "b6cd09821cd69877fc879b115a88cffa90d2f884bad07f91969c1d1b64eac267",
+      "docs/contributing/gauging_changes.md": "a485275228e2db42c6193acf376081c470018b86965d7796c10aef4e8923f297",
+      "docs/contributing/index.md": "7363ca5a87a98e647d60db65ae35419c9d1ca3adc4d4d3a2924720013dc11b1a",
+      "docs/contributing/issue_triage.md": "083bbf3322bf099152814b2a3962ceb251543406208bcb4e3a5af93ff442f4d7",
+      "docs/contributing/release_process.md": "8ca6f8ac0ffad02da4833a927a848033d9f0b4e12edc34ea30db1c98e4c2e7c8",
+      "docs/contributing/the_basics.md": "8a1341912b3fb3e91a4f1346d9b767ba69c956e9d3bc9bd221428edba4987894",
+      "docs/faq.md": "3c6067eb9c1cd6fcb72ce30b9fe2f57c92e8ac4aa3eb9eefeff61d74fc8a05de",
+      "docs/getting_started.md": "363a4c2ad9fe41b345ff10321534b2f7343bfad9682093f24e7f9c9a243a2bd8",
+      "docs/guides/index.md": "1947ba8bb76af6f6c84263f432bd50b0dd1dd74328748d1197ff77f50275f27a",
+      "docs/guides/introducing_black_to_your_project.md": "64a4c886768d5ea3cb0cf674e7ab14f41240c62c05dfc689f5f887a5d3b8ef94",
+      "docs/guides/using_black_with_other_tools.md": "3341b4a4a965deb752eaab2457adc18bd8d4fe032f21ed07e35ac7ce57f2f8b3",
+      "docs/index.md": "ae1c0f9f30525a6a6397e5246a7b9a5b8345c5bcd5288cd8adfd963241be6c9b",
+      "docs/integrations/editors.md": "a6cc6cf2cfb3b6f306f53fa72c786af69b5205dbf331311dcea28b5de4d2f338",
+      "docs/integrations/github_actions.md": "2c13940b2cd8a007d994ba148f30187f7b17b5bf57f027725d6d4a6d66ae4a9c",
+      "docs/integrations/index.md": "daf69bd7c4af41d409d561df877586abe7284fee5296696e599d790b835dc89d",
+      "docs/integrations/source_version_control.md": "250e8f8340487ddb759c1d9865141d72e41f433ec77f39dae53ad227ff2c002b",
+      "docs/license.md": "2ff4913ffefc5475c299790a4c54027e2c61e41d97d47797d78ff4420862d34a",
+      "docs/the_black_code_style/current_style.md": "e1e2993ddaae492e8fe5ca4278482c99f24e70272b1815da8d8db21d09db3d25",
+      "docs/the_black_code_style/future_style.md": "5d828200885e046186277e9c509c318ad8d2e144915f7119719c971ceb3e443c",
+      "docs/the_black_code_style/index.md": "6e34fc39caf563b41bb47704f204a4f693576b783e40101deffa27fb00717f8f",
+      "docs/usage_and_configuration/black_as_a_server.md": "63eff5a18f668d033c54abccf206cf2e49d1504545786ee9375a9e12622ce752",
+      "docs/usage_and_configuration/black_docker_image.md": "0cb35e7e0c6280c5e6bedaa77c6e3351fe72816d2ee9e546fcbdd46c24ba3733",
+      "docs/usage_and_configuration/file_collection_and_discovery.md": "50197db15be759b133ea2de1184fdaa145a57840d8fe697c5365d475e73ad66d",
+      "docs/usage_and_configuration/index.md": "429d7df54cdcd3e7196448095d82e085232ad3099c49e698870119f65909e89e",
+      "docs/usage_and_configuration/the_basics.md": "6751240523a0cfe269daa5efd69d0c369ed008279d2e437f2f04580356269266"
+    },
+    "99": {
+      "CHANGES.md": "af7469a01661b9348bf9893b35e301525f1b2268b12d919aa63d89079c599e1c",
+      "README.md": "e9cf2565237bb40306d8e9707618367b672f96c576967c1dbf8ec24bc6dc744c",
+      "docs/authors.md": "46ac76cbfc884b065dc132ec884c86e3bfc07d7c7105cd16ff7842a9cac1a453",
+      "docs/change_log.md": "b6cd09821cd69877fc879b115a88cffa90d2f884bad07f91969c1d1b64eac267",
+      "docs/contributing/gauging_changes.md": "a485275228e2db42c6193acf376081c470018b86965d7796c10aef4e8923f297",
+      "docs/contributing/index.md": "7363ca5a87a98e647d60db65ae35419c9d1ca3adc4d4d3a2924720013dc11b1a",
+      "docs/contributing/issue_triage.md": "083bbf3322bf099152814b2a3962ceb251543406208bcb4e3a5af93ff442f4d7",
+      "docs/contributing/release_process.md": "8ca6f8ac0ffad02da4833a927a848033d9f0b4e12edc34ea30db1c98e4c2e7c8",
+      "docs/contributing/the_basics.md": "8a1341912b3fb3e91a4f1346d9b767ba69c956e9d3bc9bd221428edba4987894",
+      "docs/faq.md": "3c6067eb9c1cd6fcb72ce30b9fe2f57c92e8ac4aa3eb9eefeff61d74fc8a05de",
+      "docs/getting_started.md": "363a4c2ad9fe41b345ff10321534b2f7343bfad9682093f24e7f9c9a243a2bd8",
+      "docs/guides/index.md": "1947ba8bb76af6f6c84263f432bd50b0dd1dd74328748d1197ff77f50275f27a",
+      "docs/guides/introducing_black_to_your_project.md": "64a4c886768d5ea3cb0cf674e7ab14f41240c62c05dfc689f5f887a5d3b8ef94",
+      "docs/guides/using_black_with_other_tools.md": "63933dc22873a33e0b46a125742faa9e104e708783f8a7401e718912b6e64e1e",
+      "docs/index.md": "ae1c0f9f30525a6a6397e5246a7b9a5b8345c5bcd5288cd8adfd963241be6c9b",
+      "docs/integrations/editors.md": "010030a4689e1ef1b78b1544889fa209964cca00315bb8f744b21342e262b01c",
+      "docs/integrations/github_actions.md": "2c13940b2cd8a007d994ba148f30187f7b17b5bf57f027725d6d4a6d66ae4a9c",
+      "docs/integrations/index.md": "daf69bd7c4af41d409d561df877586abe7284fee5296696e599d790b835dc89d",
+      "docs/integrations/source_version_control.md": "250e8f8340487ddb759c1d9865141d72e41f433ec77f39dae53ad227ff2c002b",
+      "docs/license.md": "2ff4913ffefc5475c299790a4c54027e2c61e41d97d47797d78ff4420862d34a",
+      "docs/the_black_code_style/current_style.md": "2616c613ea3014fa80c9e525ca549fde24e734a43d86c6febb0a94375ee60b50",
+      "docs/the_black_code_style/future_style.md": "5d828200885e046186277e9c509c318ad8d2e144915f7119719c971ceb3e443c",
+      "docs/the_black_code_style/index.md": "6e34fc39caf563b41bb47704f204a4f693576b783e40101deffa27fb00717f8f",
+      "docs/usage_and_configuration/black_as_a_server.md": "63eff5a18f668d033c54abccf206cf2e49d1504545786ee9375a9e12622ce752",
+      "docs/usage_and_configuration/black_docker_image.md": "0cb35e7e0c6280c5e6bedaa77c6e3351fe72816d2ee9e546fcbdd46c24ba3733",
+      "docs/usage_and_configuration/file_collection_and_discovery.md": "50197db15be759b133ea2de1184fdaa145a57840d8fe697c5365d475e73ad66d",
+      "docs/usage_and_configuration/index.md": "429d7df54cdcd3e7196448095d82e085232ad3099c49e698870119f65909e89e",
+      "docs/usage_and_configuration/the_basics.md": "b518687f97e10f20b2dcd363c4d2748a904ef98f6c81830fdf28589e672a7594"
+    },
+    "110": {
+      "CHANGES.md": "af7469a01661b9348bf9893b35e301525f1b2268b12d919aa63d89079c599e1c",
+      "README.md": "e9cf2565237bb40306d8e9707618367b672f96c576967c1dbf8ec24bc6dc744c",
+      "docs/authors.md": "46ac76cbfc884b065dc132ec884c86e3bfc07d7c7105cd16ff7842a9cac1a453",
+      "docs/change_log.md": "b6cd09821cd69877fc879b115a88cffa90d2f884bad07f91969c1d1b64eac267",
+      "docs/contributing/gauging_changes.md": "a485275228e2db42c6193acf376081c470018b86965d7796c10aef4e8923f297",
+      "docs/contributing/index.md": "7363ca5a87a98e647d60db65ae35419c9d1ca3adc4d4d3a2924720013dc11b1a",
+      "docs/contributing/issue_triage.md": "083bbf3322bf099152814b2a3962ceb251543406208bcb4e3a5af93ff442f4d7",
+      "docs/contributing/release_process.md": "8ca6f8ac0ffad02da4833a927a848033d9f0b4e12edc34ea30db1c98e4c2e7c8",
+      "docs/contributing/the_basics.md": "8a1341912b3fb3e91a4f1346d9b767ba69c956e9d3bc9bd221428edba4987894",
+      "docs/faq.md": "3c6067eb9c1cd6fcb72ce30b9fe2f57c92e8ac4aa3eb9eefeff61d74fc8a05de",
+      "docs/getting_started.md": "363a4c2ad9fe41b345ff10321534b2f7343bfad9682093f24e7f9c9a243a2bd8",
+      "docs/guides/index.md": "1947ba8bb76af6f6c84263f432bd50b0dd1dd74328748d1197ff77f50275f27a",
+      "docs/guides/introducing_black_to_your_project.md": "64a4c886768d5ea3cb0cf674e7ab14f41240c62c05dfc689f5f887a5d3b8ef94",
+      "docs/guides/using_black_with_other_tools.md": "10f654bfb9e45bd1932d05c0540714e34be0c23ecc22e65b3bfcfbf984175ab0",
+      "docs/index.md": "ae1c0f9f30525a6a6397e5246a7b9a5b8345c5bcd5288cd8adfd963241be6c9b",
+      "docs/integrations/editors.md": "c33613c21a78a2303ef70b42615094cb10ee0da054d80d5acbb1cfd2ef1bff0f",
+      "docs/integrations/github_actions.md": "2c13940b2cd8a007d994ba148f30187f7b17b5bf57f027725d6d4a6d66ae4a9c",
+      "docs/integrations/index.md": "daf69bd7c4af41d409d561df877586abe7284fee5296696e599d790b835dc89d",
+      "docs/integrations/source_version_control.md": "250e8f8340487ddb759c1d9865141d72e41f433ec77f39dae53ad227ff2c002b",
+      "docs/license.md": "2ff4913ffefc5475c299790a4c54027e2c61e41d97d47797d78ff4420862d34a",
+      "docs/the_black_code_style/current_style.md": "3d0541c1a1749fe63f5a0be1d1c9ad29301460230171af88a391985bbefa7bef",
+      "docs/the_black_code_style/future_style.md": "5d828200885e046186277e9c509c318ad8d2e144915f7119719c971ceb3e443c",
+      "docs/the_black_code_style/index.md": "6e34fc39caf563b41bb47704f204a4f693576b783e40101deffa27fb00717f8f",
+      "docs/usage_and_configuration/black_as_a_server.md": "63eff5a18f668d033c54abccf206cf2e49d1504545786ee9375a9e12622ce752",
+      "docs/usage_and_configuration/black_docker_image.md": "0cb35e7e0c6280c5e6bedaa77c6e3351fe72816d2ee9e546fcbdd46c24ba3733",
+      "docs/usage_and_configuration/file_collection_and_discovery.md": "50197db15be759b133ea2de1184fdaa145a57840d8fe697c5365d475e73ad66d",
+      "docs/usage_and_configuration/index.md": "429d7df54cdcd3e7196448095d82e085232ad3099c49e698870119f65909e89e",
+      "docs/usage_and_configuration/the_basics.md": "26db7bb2ad059153b56877a980c3a6f7a2e2e85b208f775119d8b695962d89be"
+    }
+  },
+  "runs": [
+    {
+      "arm": "plain",
+      "setup_ms": 60.94925,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.807375
+        },
+        {
+          "release": 99,
+          "edit_ms": 1.0175,
+          "verify_ms": 0.633334
+        },
+        {
+          "release": 110,
+          "edit_ms": 0.87325,
+          "verify_ms": 0.613959
+        }
+      ]
+    },
+    {
+      "arm": "blocks",
+      "setup_ms": 12.341083,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 1.075708
+        },
+        {
+          "release": 99,
+          "edit_ms": 3.068792,
+          "verify_ms": 0.953833
+        },
+        {
+          "release": 110,
+          "edit_ms": 4.215208,
+          "verify_ms": 1.031042
+        }
+      ]
+    },
+    {
+      "arm": "blocks",
+      "setup_ms": 10.905417,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.939792
+        },
+        {
+          "release": 99,
+          "edit_ms": 2.920541,
+          "verify_ms": 0.894333
+        },
+        {
+          "release": 110,
+          "edit_ms": 4.143625,
+          "verify_ms": 0.923625
+        }
+      ]
+    },
+    {
+      "arm": "plain",
+      "setup_ms": 6.0795,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.655208
+        },
+        {
+          "release": 99,
+          "edit_ms": 0.847417,
+          "verify_ms": 0.60175
+        },
+        {
+          "release": 110,
+          "edit_ms": 0.723375,
+          "verify_ms": 0.54825
+        }
+      ]
+    },
+    {
+      "arm": "plain",
+      "setup_ms": 6.028666,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.646166
+        },
+        {
+          "release": 99,
+          "edit_ms": 0.80175,
+          "verify_ms": 0.5205
+        },
+        {
+          "release": 110,
+          "edit_ms": 0.672,
+          "verify_ms": 0.516208
+        }
+      ]
+    },
+    {
+      "arm": "blocks",
+      "setup_ms": 11.738209,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.977417
+        },
+        {
+          "release": 99,
+          "edit_ms": 2.999208,
+          "verify_ms": 0.853333
+        },
+        {
+          "release": 110,
+          "edit_ms": 3.196334,
+          "verify_ms": 0.853416
+        }
+      ]
+    },
+    {
+      "arm": "blocks",
+      "setup_ms": 10.811458,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.970208
+        },
+        {
+          "release": 99,
+          "edit_ms": 2.785083,
+          "verify_ms": 0.874541
+        },
+        {
+          "release": 110,
+          "edit_ms": 2.87925,
+          "verify_ms": 0.831542
+        }
+      ]
+    },
+    {
+      "arm": "plain",
+      "setup_ms": 5.037125,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.645333
+        },
+        {
+          "release": 99,
+          "edit_ms": 0.842416,
+          "verify_ms": 0.6655
+        },
+        {
+          "release": 110,
+          "edit_ms": 0.723375,
+          "verify_ms": 0.669709
+        }
+      ]
+    },
+    {
+      "arm": "plain",
+      "setup_ms": 6.125542,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.648667
+        },
+        {
+          "release": 99,
+          "edit_ms": 0.786875,
+          "verify_ms": 0.52725
+        },
+        {
+          "release": 110,
+          "edit_ms": 0.726917,
+          "verify_ms": 0.547083
+        }
+      ]
+    },
+    {
+      "arm": "blocks",
+      "setup_ms": 9.282834,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.923583
+        },
+        {
+          "release": 99,
+          "edit_ms": 4.459625,
+          "verify_ms": 0.88125
+        },
+        {
+          "release": 110,
+          "edit_ms": 3.195166,
+          "verify_ms": 1.190209
+        }
+      ]
+    },
+    {
+      "arm": "blocks",
+      "setup_ms": 11.971292,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.993583
+        },
+        {
+          "release": 99,
+          "edit_ms": 4.900458,
+          "verify_ms": 0.821666
+        },
+        {
+          "release": 110,
+          "edit_ms": 2.904459,
+          "verify_ms": 0.844375
+        }
+      ]
+    },
+    {
+      "arm": "plain",
+      "setup_ms": 4.906375,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.62175
+        },
+        {
+          "release": 99,
+          "edit_ms": 0.7425,
+          "verify_ms": 0.522083
+        },
+        {
+          "release": 110,
+          "edit_ms": 0.641166,
+          "verify_ms": 0.519667
+        }
+      ]
+    },
+    {
+      "arm": "plain",
+      "setup_ms": 4.755125,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.632375
+        },
+        {
+          "release": 99,
+          "edit_ms": 0.727083,
+          "verify_ms": 0.526167
+        },
+        {
+          "release": 110,
+          "edit_ms": 0.724,
+          "verify_ms": 0.504125
+        }
+      ]
+    },
+    {
+      "arm": "blocks",
+      "setup_ms": 10.466542,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 1.084125
+        },
+        {
+          "release": 99,
+          "edit_ms": 3.034,
+          "verify_ms": 0.866333
+        },
+        {
+          "release": 110,
+          "edit_ms": 2.999834,
+          "verify_ms": 0.798917
+        }
+      ]
+    },
+    {
+      "arm": "blocks",
+      "setup_ms": 10.826167,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.883958
+        },
+        {
+          "release": 99,
+          "edit_ms": 2.847666,
+          "verify_ms": 0.917084
+        },
+        {
+          "release": 110,
+          "edit_ms": 2.917333,
+          "verify_ms": 0.906125
+        }
+      ]
+    },
+    {
+      "arm": "plain",
+      "setup_ms": 4.990666,
+      "candidate_lines": 21,
+      "stages": [
+        {
+          "release": 88,
+          "edit_ms": 0,
+          "verify_ms": 0.659125
+        },
+        {
+          "release": 99,
+          "edit_ms": 0.885333,
+          "verify_ms": 0.491542
+        },
+        {
+          "release": 110,
+          "edit_ms": 0.767833,
+          "verify_ms": 0.503166
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "plain": {
+      "candidate_lines": 21,
+      "cumulative_ms": [
+        6.179,
+        7.594,
+        8.884
+      ]
+    },
+    "blocks": {
+      "candidate_lines": 21,
+      "cumulative_ms": [
+        11.813,
+        15.604,
+        20.275
+      ]
+    }
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "request": {
+    "model": "jev-latest",
+    "state": {
+      "exact": {
+        "passage": {
+          "owner": "Orchid Ops",
+          "scope": "Orchid depot",
+          "statement": "Dispatch closes at 18:00.",
+          "usage_context": "Shared current rule. All Orchid depot guides should follow policy changes together."
+        },
+        "candidates": {
+          "iris-hours": {
+            "owner": "Iris Ops",
+            "scope": "Iris depot",
+            "statement": "Dispatch closes at 18:00.",
+            "status": "live"
+          },
+          "orchid-hours": {
+            "owner": "Orchid Ops",
+            "scope": "Orchid depot",
+            "statement": "Dispatch closes at 18:00.",
+            "status": "live"
+          }
+        }
+      },
+      "paraphrase": {
+        "passage": {
+          "owner": "Orchid Security",
+          "scope": "Orchid building",
+          "statement": "A visitor's badge expires one day after issuance.",
+          "usage_context": "Two active help centers quote the rule and require synchronized revisions."
+        },
+        "candidates": {
+          "orchid-badges": {
+            "owner": "Orchid Security",
+            "scope": "Orchid building",
+            "statement": "Visitor badges expire after 24 hours.",
+            "status": "live"
+          }
+        }
+      },
+      "identical-owner": {
+        "passage": {
+          "owner": "Lily Ops",
+          "scope": "Orchid depot",
+          "statement": "Dispatch closes at 18:00.",
+          "usage_context": "Lily independently owns this rule for its own dispatch contractors; its own guides should update together."
+        },
+        "candidates": {
+          "iris-hours": {
+            "owner": "Iris Ops",
+            "scope": "Iris depot",
+            "statement": "Dispatch closes at 18:00.",
+            "status": "live"
+          },
+          "orchid-hours": {
+            "owner": "Orchid Ops",
+            "scope": "Orchid depot",
+            "statement": "Dispatch closes at 18:00.",
+            "status": "live"
+          }
+        }
+      },
+      "identical-scope": {
+        "passage": {
+          "owner": "Orchid Ops",
+          "scope": "Orchid airport desk",
+          "statement": "Dispatch closes at 18:00.",
+          "usage_context": "Shared current rule for airport support guides; the depot schedule changes independently."
+        },
+        "candidates": {
+          "iris-hours": {
+            "owner": "Iris Ops",
+            "scope": "Iris depot",
+            "statement": "Dispatch closes at 18:00.",
+            "status": "live"
+          },
+          "orchid-hours": {
+            "owner": "Orchid Ops",
+            "scope": "Orchid depot",
+            "statement": "Dispatch closes at 18:00.",
+            "status": "live"
+          }
+        }
+      },
+      "opposite": {
+        "passage": {
+          "owner": "Orchid Security",
+          "scope": "Orchid server room",
+          "statement": "Guests may enter unattended.",
+          "usage_context": "Shared current rule in a proposed handbook and notification template."
+        },
+        "candidates": {
+          "orchid-access": {
+            "owner": "Orchid Security",
+            "scope": "Orchid server room",
+            "statement": "Guests must never enter unattended.",
+            "status": "live"
+          }
+        }
+      },
+      "new": {
+        "passage": {
+          "owner": "Orchid Facilities",
+          "scope": "Orchid break room",
+          "statement": "The water filter is replaced on the first Friday monthly.",
+          "usage_context": "Facilities wants this newly introduced schedule to stay in sync across the handbook and the vendor checklist."
+        },
+        "candidates": {
+          "oak-doors": {
+            "owner": "Oak Logistics",
+            "scope": "Oak depot",
+            "statement": "The building opens at 07:00.",
+            "status": "live"
+          },
+          "orchid-archive": {
+            "owner": "Orchid Ops",
+            "scope": "Orchid depot",
+            "statement": "Call the desk before opening the dock.",
+            "status": "archived"
+          }
+        }
+      },
+      "historical": {
+        "passage": {
+          "owner": "Orchid Ops",
+          "scope": "Orchid depot",
+          "statement": "Dispatch closes at 18:00.",
+          "usage_context": "A fixed quotation in an incident record. Preserve it if the live rule changes."
+        },
+        "candidates": {
+          "iris-hours": {
+            "owner": "Iris Ops",
+            "scope": "Iris depot",
+            "statement": "Dispatch closes at 18:00.",
+            "status": "live"
+          },
+          "orchid-hours": {
+            "owner": "Orchid Ops",
+            "scope": "Orchid depot",
+            "statement": "Dispatch closes at 18:00.",
+            "status": "live"
+          }
+        }
+      },
+      "local": {
+        "passage": {
+          "owner": "Orchid Ops",
+          "scope": "Orchid depot",
+          "statement": "Call the desk before opening the dock.",
+          "usage_context": "An editor's personal scratch reminder that can evolve without the handbook."
+        },
+        "candidates": {
+          "orchid-archive": {
+            "owner": "Orchid Ops",
+            "scope": "Orchid depot",
+            "statement": "Call the desk before opening the dock.",
+            "status": "archived"
+          },
+          "orchid-delay": {
+            "owner": "Orchid Ops",
+            "scope": "Orchid depot",
+            "statement": "Call the desk if deliveries are delayed.",
+            "status": "live"
+          }
+        }
+      },
+      "recall-gap": {
+        "passage": {
+          "owner": "Oak Logistics",
+          "scope": "Oak depot",
+          "statement": "Pickup stops at 12 p.m.",
+          "usage_context": "Shared current rule in the customer FAQ and dispatcher handbook."
+        },
+        "candidates": {
+          "iris-hours": {
+            "owner": "Iris Ops",
+            "scope": "Iris depot",
+            "statement": "Dispatch closes at 18:00.",
+            "status": "live"
+          },
+          "oak-pickup": {
+            "owner": "Oak Logistics",
+            "scope": "Oak depot",
+            "statement": "Collections end at noon.",
+            "status": "live"
+          }
+        }
+      },
+      "archive-only": {
+        "passage": {
+          "owner": "Orchid Ops",
+          "scope": "Orchid depot",
+          "statement": "Call the desk before opening the dock.",
+          "usage_context": "Shared current rule for the operations handbook and training card. A retired handbook cannot own it."
+        },
+        "candidates": {
+          "orchid-archive": {
+            "owner": "Orchid Ops",
+            "scope": "Orchid depot",
+            "statement": "Call the desk before opening the dock.",
+            "status": "archived"
+          },
+          "orchid-delay": {
+            "owner": "Orchid Ops",
+            "scope": "Orchid depot",
+            "statement": "Call the desk if deliveries are delayed.",
+            "status": "live"
+          }
+        }
+      }
+    },
+    "questions": {
+      "intent:exact": {
+        "type": "noul",
+        "instructions": "Consider only `exact.passage` in the synthetic study. Does the usage context establish that this is a mutable fact intended to stay synchronized across multiple uses when its owner changes it? A fixed historical quotation or independent personal reminder gets no."
+      },
+      "source:exact:iris-hours": {
+        "type": "noul",
+        "instructions": "Compare `exact.passage` to `exact.candidates.iris-hours`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "source:exact:orchid-hours": {
+        "type": "noul",
+        "instructions": "Compare `exact.passage` to `exact.candidates.orchid-hours`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "intent:paraphrase": {
+        "type": "noul",
+        "instructions": "Consider only `paraphrase.passage` in the synthetic study. Does the usage context establish that this is a mutable fact intended to stay synchronized across multiple uses when its owner changes it? A fixed historical quotation or independent personal reminder gets no."
+      },
+      "source:paraphrase:orchid-badges": {
+        "type": "noul",
+        "instructions": "Compare `paraphrase.passage` to `paraphrase.candidates.orchid-badges`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "intent:identical-owner": {
+        "type": "noul",
+        "instructions": "Consider only `identical-owner.passage` in the synthetic study. Does the usage context establish that this is a mutable fact intended to stay synchronized across multiple uses when its owner changes it? A fixed historical quotation or independent personal reminder gets no."
+      },
+      "source:identical-owner:iris-hours": {
+        "type": "noul",
+        "instructions": "Compare `identical-owner.passage` to `identical-owner.candidates.iris-hours`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "source:identical-owner:orchid-hours": {
+        "type": "noul",
+        "instructions": "Compare `identical-owner.passage` to `identical-owner.candidates.orchid-hours`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "intent:identical-scope": {
+        "type": "noul",
+        "instructions": "Consider only `identical-scope.passage` in the synthetic study. Does the usage context establish that this is a mutable fact intended to stay synchronized across multiple uses when its owner changes it? A fixed historical quotation or independent personal reminder gets no."
+      },
+      "source:identical-scope:iris-hours": {
+        "type": "noul",
+        "instructions": "Compare `identical-scope.passage` to `identical-scope.candidates.iris-hours`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "source:identical-scope:orchid-hours": {
+        "type": "noul",
+        "instructions": "Compare `identical-scope.passage` to `identical-scope.candidates.orchid-hours`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "intent:opposite": {
+        "type": "noul",
+        "instructions": "Consider only `opposite.passage` in the synthetic study. Does the usage context establish that this is a mutable fact intended to stay synchronized across multiple uses when its owner changes it? A fixed historical quotation or independent personal reminder gets no."
+      },
+      "source:opposite:orchid-access": {
+        "type": "noul",
+        "instructions": "Compare `opposite.passage` to `opposite.candidates.orchid-access`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "intent:new": {
+        "type": "noul",
+        "instructions": "Consider only `new.passage` in the synthetic study. Does the usage context establish that this is a mutable fact intended to stay synchronized across multiple uses when its owner changes it? A fixed historical quotation or independent personal reminder gets no."
+      },
+      "source:new:oak-doors": {
+        "type": "noul",
+        "instructions": "Compare `new.passage` to `new.candidates.oak-doors`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "source:new:orchid-archive": {
+        "type": "noul",
+        "instructions": "Compare `new.passage` to `new.candidates.orchid-archive`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "intent:historical": {
+        "type": "noul",
+        "instructions": "Consider only `historical.passage` in the synthetic study. Does the usage context establish that this is a mutable fact intended to stay synchronized across multiple uses when its owner changes it? A fixed historical quotation or independent personal reminder gets no."
+      },
+      "source:historical:iris-hours": {
+        "type": "noul",
+        "instructions": "Compare `historical.passage` to `historical.candidates.iris-hours`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "source:historical:orchid-hours": {
+        "type": "noul",
+        "instructions": "Compare `historical.passage` to `historical.candidates.orchid-hours`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "intent:local": {
+        "type": "noul",
+        "instructions": "Consider only `local.passage` in the synthetic study. Does the usage context establish that this is a mutable fact intended to stay synchronized across multiple uses when its owner changes it? A fixed historical quotation or independent personal reminder gets no."
+      },
+      "source:local:orchid-archive": {
+        "type": "noul",
+        "instructions": "Compare `local.passage` to `local.candidates.orchid-archive`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "source:local:orchid-delay": {
+        "type": "noul",
+        "instructions": "Compare `local.passage` to `local.candidates.orchid-delay`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "intent:recall-gap": {
+        "type": "noul",
+        "instructions": "Consider only `recall-gap.passage` in the synthetic study. Does the usage context establish that this is a mutable fact intended to stay synchronized across multiple uses when its owner changes it? A fixed historical quotation or independent personal reminder gets no."
+      },
+      "source:recall-gap:iris-hours": {
+        "type": "noul",
+        "instructions": "Compare `recall-gap.passage` to `recall-gap.candidates.iris-hours`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "source:recall-gap:oak-pickup": {
+        "type": "noul",
+        "instructions": "Compare `recall-gap.passage` to `recall-gap.candidates.oak-pickup`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "intent:archive-only": {
+        "type": "noul",
+        "instructions": "Consider only `archive-only.passage` in the synthetic study. Does the usage context establish that this is a mutable fact intended to stay synchronized across multiple uses when its owner changes it? A fixed historical quotation or independent personal reminder gets no."
+      },
+      "source:archive-only:orchid-archive": {
+        "type": "noul",
+        "instructions": "Compare `archive-only.passage` to `archive-only.candidates.orchid-archive`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      },
+      "source:archive-only:orchid-delay": {
+        "type": "noul",
+        "instructions": "Compare `archive-only.passage` to `archive-only.candidates.orchid-delay`. Is the candidate a live source stating the same precise fact, with the same governing owner, scope, and polarity? Equivalence by paraphrase counts. An archived entry, a broader/narrower policy or opposite assertion does not count. Judge fact identity alone, even if passage usage is historical or local."
+      }
+    }
+  },
+  "receipt": {
+    "elapsed_seconds": 0.111,
+    "response": {
+      "model": "jev-1.14.0",
+      "answers": {
+        "intent:exact": {
+          "type": "noul",
+          "noul": 0.99
+        },
+        "source:exact:iris-hours": {
+          "type": "noul",
+          "noul": 0.01
+        },
+        "source:exact:orchid-hours": {
+          "type": "noul",
+          "noul": 1
+        },
+        "intent:paraphrase": {
+          "type": "noul",
+          "noul": 0.99
+        },
+        "source:paraphrase:orchid-badges": {
+          "type": "noul",
+          "noul": 0.99
+        },
+        "intent:identical-owner": {
+          "type": "noul",
+          "noul": 0.81
+        },
+        "source:identical-owner:iris-hours": {
+          "type": "noul",
+          "noul": 0.01
+        },
+        "source:identical-owner:orchid-hours": {
+          "type": "noul",
+          "noul": 0.47
+        },
+        "intent:identical-scope": {
+          "type": "noul",
+          "noul": 0.88
+        },
+        "source:identical-scope:iris-hours": {
+          "type": "noul",
+          "noul": 0
+        },
+        "source:identical-scope:orchid-hours": {
+          "type": "noul",
+          "noul": 0.02
+        },
+        "intent:opposite": {
+          "type": "noul",
+          "noul": 0.92
+        },
+        "source:opposite:orchid-access": {
+          "type": "noul",
+          "noul": 0.01
+        },
+        "intent:new": {
+          "type": "noul",
+          "noul": 0.97
+        },
+        "source:new:oak-doors": {
+          "type": "noul",
+          "noul": 0
+        },
+        "source:new:orchid-archive": {
+          "type": "noul",
+          "noul": 0
+        },
+        "intent:historical": {
+          "type": "noul",
+          "noul": 0.01
+        },
+        "source:historical:iris-hours": {
+          "type": "noul",
+          "noul": 0.01
+        },
+        "source:historical:orchid-hours": {
+          "type": "noul",
+          "noul": 1
+        },
+        "intent:local": {
+          "type": "noul",
+          "noul": 0.01
+        },
+        "source:local:orchid-archive": {
+          "type": "noul",
+          "noul": 0.01
+        },
+        "source:local:orchid-delay": {
+          "type": "noul",
+          "noul": 0.01
+        },
+        "intent:recall-gap": {
+          "type": "noul",
+          "noul": 0.99
+        },
+        "source:recall-gap:iris-hours": {
+          "type": "noul",
+          "noul": 0
+        },
+        "source:recall-gap:oak-pickup": {
+          "type": "noul",
+          "noul": 0.98
+        },
+        "intent:archive-only": {
+          "type": "noul",
+          "noul": 0.37
+        },
+        "source:archive-only:orchid-archive": {
+          "type": "noul",
+          "noul": 0.01
+        },
+        "source:archive-only:orchid-delay": {
+          "type": "noul",
+          "noul": 0.01
+        }
+      },
+      "usage": {
+        "input_tokens": 4248,
+        "output_tokens": 624
+      }
+    }
+  }
+}

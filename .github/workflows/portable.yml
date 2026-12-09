@@ -1,0 +1,43 @@
+name: Portable filesystem
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'portable/**'
+      - 'plugins/global-blocks/filesystem/snapshot.py'
+      - 'plugins/global-blocks/hooks-handlers/portal_syntax.py'
+      - '.github/workflows/portable.yml'
+permissions:
+  contents: read
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -v
+      - run: python -m portable.demo
+  linux-mount:
+    runs-on: ubuntu-24.04
+    env:
+      FUSE_LIBRARY_PATH: /lib/x86_64-linux-gnu/libfuse.so.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the Linux user-space filesystem tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fuse libfuse2t64 ed
+          python -m pip install fusepy==3.0.1
+      - run: python -m portable.linux.smoke
+      - run: python -m portable.linux.edit_smoke

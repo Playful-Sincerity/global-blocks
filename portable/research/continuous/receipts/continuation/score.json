@@ -1,0 +1,222 @@
+{
+  "arms": {
+    "baseline": {
+      "all": {
+        "action_rows_correct": 233,
+        "action_rows_total": 240,
+        "active_seconds": 240.327,
+        "attempted": 15,
+        "completed_turns": 15,
+        "correct_policy_fields": {
+          "archive": 15,
+          "north": 15,
+          "partner": 15,
+          "south": 15
+        },
+        "exact": 5,
+        "file_calls": 47,
+        "gross_tokens_per_correct": 155514.6,
+        "release_lists_correct": 6,
+        "submitted": 15,
+        "token_usage": {
+          "cachedInputTokens": 610048,
+          "inputTokens": 771511,
+          "outputTokens": 6062,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 161463
+      },
+      "matched": {
+        "action_rows_correct": 233,
+        "action_rows_total": 240,
+        "active_seconds": 240.327,
+        "attempted": 15,
+        "completed_turns": 15,
+        "correct_policy_fields": {
+          "archive": 15,
+          "north": 15,
+          "partner": 15,
+          "south": 15
+        },
+        "exact": 5,
+        "file_calls": 47,
+        "gross_tokens_per_correct": 155514.6,
+        "release_lists_correct": 6,
+        "submitted": 15,
+        "token_usage": {
+          "cachedInputTokens": 610048,
+          "inputTokens": 771511,
+          "outputTokens": 6062,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 161463
+      },
+      "terminal": {
+        "active_seconds": 240.326502,
+        "admitted_file_calls": 47,
+        "arm": "baseline",
+        "attempted": 15,
+        "completed": 15,
+        "observed_steps": 62,
+        "reason": "remaining active-time target",
+        "thread_id": "01a25a21-b143-7b92-86a5-392857a73a52",
+        "usage": {
+          "cachedInputTokens": 610048,
+          "inputTokens": 771511,
+          "outputTokens": 6062,
+          "reasoningOutputTokens": 0
+        }
+      },
+      "unmatched": {
+        "action_rows_correct": 0,
+        "action_rows_total": 0,
+        "active_seconds": 0,
+        "attempted": 0,
+        "completed_turns": 0,
+        "correct_policy_fields": {
+          "archive": 0,
+          "north": 0,
+          "partner": 0,
+          "south": 0
+        },
+        "exact": 0,
+        "file_calls": 0,
+        "gross_tokens_per_correct": null,
+        "release_lists_correct": 0,
+        "submitted": 0,
+        "token_usage": {
+          "cachedInputTokens": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 0
+      }
+    },
+    "corrections": {
+      "all": {
+        "action_rows_correct": 248,
+        "action_rows_total": 256,
+        "active_seconds": 285.718,
+        "attempted": 16,
+        "completed_turns": 16,
+        "correct_policy_fields": {
+          "archive": 16,
+          "north": 16,
+          "partner": 16,
+          "south": 16
+        },
+        "exact": 5,
+        "file_calls": 53,
+        "gross_tokens_per_correct": 174437.6,
+        "release_lists_correct": 8,
+        "submitted": 16,
+        "token_usage": {
+          "cachedInputTokens": 682240,
+          "inputTokens": 865339,
+          "outputTokens": 6849,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 183099
+      },
+      "matched": {
+        "action_rows_correct": 233,
+        "action_rows_total": 240,
+        "active_seconds": 250.831,
+        "attempted": 15,
+        "completed_turns": 15,
+        "correct_policy_fields": {
+          "archive": 15,
+          "north": 15,
+          "partner": 15,
+          "south": 15
+        },
+        "exact": 5,
+        "file_calls": 47,
+        "gross_tokens_per_correct": 156622.4,
+        "release_lists_correct": 8,
+        "submitted": 15,
+        "token_usage": {
+          "cachedInputTokens": 618112,
+          "inputTokens": 777044,
+          "outputTokens": 6068,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 158932
+      },
+      "terminal": {
+        "active_seconds": 285.717579,
+        "admitted_file_calls": 53,
+        "arm": "corrections",
+        "attempted": 16,
+        "completed": 16,
+        "observed_steps": 69,
+        "reason": "remaining active-time target",
+        "thread_id": "01a25a21-b143-7b01-8c4e-adb85dd9b6bd",
+        "usage": {
+          "cachedInputTokens": 682240,
+          "inputTokens": 865339,
+          "outputTokens": 6849,
+          "reasoningOutputTokens": 0
+        }
+      },
+      "unmatched": {
+        "action_rows_correct": 15,
+        "action_rows_total": 16,
+        "active_seconds": 34.887,
+        "attempted": 1,
+        "completed_turns": 1,
+        "correct_policy_fields": {
+          "archive": 1,
+          "north": 1,
+          "partner": 1,
+          "south": 1
+        },
+        "exact": 0,
+        "file_calls": 6,
+        "gross_tokens_per_correct": null,
+        "release_lists_correct": 0,
+        "submitted": 1,
+        "token_usage": {
+          "cachedInputTokens": 64128,
+          "inputTokens": 88295,
+          "outputTokens": 781,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 24167
+      }
+    }
+  },
+  "manifest": {
+    "arm_file_call_cap": 180,
+    "delivery_commit": "69a493fe0154b66d0ef4c8088dbb08f10e4051be",
+    "delivery_hashes": {
+      "portable/active_codex.py": "44eb6cfd75d7d48b5b9fe0aa014948266b2878a952b1bdceab1813d3a4843ec3",
+      "portable/active_delivery.py": "a061fb50ebc9f59e993ad6a3e80044a98ad8ef9d646b1047e82f89884eb5034b"
+    },
+    "effort": "low",
+    "first_ticket": 177,
+    "implementation": "9e43f0a65ec643e47db3389a17a5f9c19087af13",
+    "input_threshold": 1500000,
+    "label": "Separate exploratory continuation, fresh participant identities",
+    "maximum_tickets": 36,
+    "model": "gpt-6-luna",
+    "output_threshold": 17000,
+    "primary_manifest_sha256": "fcd9e7b224383ca1d2b671f44392d02f24111cde5fd81a6b322689e6a53ef5d5",
+    "primary_terminal_sha256": "a13105d710c43046b05fa6cc25269dcd9c08da81940c029e4df539ca5aa1fa4f",
+    "primary_thread_ids": {
+      "baseline": "01a259ed-96eb-7f30-a8ea-cb65382088f7",
+      "corrections": "01a259ed-96eb-7772-8ac7-d91a68f9111b"
+    },
+    "provider_step_threshold": 160,
+    "started_at": "2026-12-09T09:28:06.926650+00:00",
+    "target_active_seconds": {
+      "baseline": 238.8749200000002,
+      "corrections": 283.35688600000003
+    },
+    "turn_file_call_cap": 10,
+    "turn_timeout_seconds": 120,
+    "uncached_input_threshold": 350000
+  },
+  "matched_tickets": 15
+}

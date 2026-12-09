@@ -1,0 +1,796 @@
+{
+  "provenance": {
+    "batch_size": 4,
+    "fixture_sha256": "d0fdb6d4e35d8e46b2f89fe6caf3d4ca1610b47d9bfe76e320007b5e769bf8e9",
+    "kind": "api_provenance",
+    "max_body_bytes": 1500,
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "probe_sha256": "fc55a6d67e97e2b095159dd9c0683906c8d3f08e0332b95e176458d0dc46e472",
+    "python": "3.14.7",
+    "run_at_utc": "2026-12-09T08:27:21.232795+00:00",
+    "source_commit": "69a493fe0154b66d0ef4c8088dbb08f10e4051be",
+    "source_sha256": "a061fb50ebc9f59e993ad6a3e80044a98ad8ef9d646b1047e82f89884eb5034b"
+  },
+  "scales": {
+    "1000": {
+      "burst/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 414208,
+            "p95": 606041,
+            "p99": 1364625
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 80
+      },
+      "burst/stale": {
+        "items": 32,
+        "max_batch_body_bytes": 116,
+        "max_batch_items": 4,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 558250,
+            "p95": 876750,
+            "p99": 2380458
+          },
+          "pending_ns": {
+            "p50": 674542,
+            "p95": 2764875,
+            "p99": 3104167
+          },
+          "quiet_after_drain_ns": {
+            "p50": 407167,
+            "p95": 541250,
+            "p99": 640250
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 20
+      },
+      "hot/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 454583,
+            "p95": 854084,
+            "p99": 1139667
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 90
+      },
+      "hot/stale": {
+        "items": 10,
+        "max_batch_body_bytes": 29,
+        "max_batch_items": 1,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 561167,
+            "p95": 734708,
+            "p99": 734708
+          },
+          "pending_ns": {
+            "p50": 658958,
+            "p95": 1041125,
+            "p99": 1041125
+          },
+          "quiet_after_drain_ns": {
+            "p50": 482750,
+            "p95": 924292,
+            "p99": 924292
+          },
+          "replay_ns": {
+            "p50": 830625,
+            "p95": 1465542,
+            "p99": 1465542
+          }
+        },
+        "replayed_acks_suppressed": 10,
+        "sessions": 10
+      },
+      "idle/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 465042,
+            "p95": 844167,
+            "p99": 1163292
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 100
+      },
+      "pins_only/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 396167,
+            "p95": 590958,
+            "p99": 794625
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 100
+      },
+      "reread/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 405083,
+            "p95": 581250,
+            "p99": 689625
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 100
+      },
+      "single/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 411625,
+            "p95": 908041,
+            "p99": 1238167
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 99
+      },
+      "single/stale": {
+        "items": 1,
+        "max_batch_body_bytes": 29,
+        "max_batch_items": 1,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 622583,
+            "p95": 622583,
+            "p99": 622583
+          },
+          "pending_ns": {
+            "p50": 594791,
+            "p95": 594791,
+            "p99": 594791
+          },
+          "quiet_after_drain_ns": {
+            "p50": 372250,
+            "p95": 372250,
+            "p99": 372250
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 1
+      },
+      "unrelated/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 393958,
+            "p95": 595083,
+            "p99": 680500
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 100
+      }
+    },
+    "10000": {
+      "burst/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 416125,
+            "p95": 577208,
+            "p99": 707667
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 332
+      },
+      "burst/stale": {
+        "items": 200,
+        "max_batch_body_bytes": 116,
+        "max_batch_items": 4,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 554000,
+            "p95": 744000,
+            "p99": 2247959
+          },
+          "pending_ns": {
+            "p50": 649000,
+            "p95": 846208,
+            "p99": 2217000
+          },
+          "quiet_after_drain_ns": {
+            "p50": 412166,
+            "p95": 548875,
+            "p99": 706250
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 168
+      },
+      "hot/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 417500,
+            "p95": 574125,
+            "p99": 782000
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 400
+      },
+      "hot/stale": {
+        "items": 100,
+        "max_batch_body_bytes": 29,
+        "max_batch_items": 1,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 581291,
+            "p95": 749958,
+            "p99": 840625
+          },
+          "pending_ns": {
+            "p50": 655542,
+            "p95": 878917,
+            "p99": 1479084
+          },
+          "quiet_after_drain_ns": {
+            "p50": 414417,
+            "p95": 581875,
+            "p99": 1036417
+          },
+          "replay_ns": {
+            "p50": 773542,
+            "p95": 974083,
+            "p99": 1380917
+          }
+        },
+        "replayed_acks_suppressed": 100,
+        "sessions": 100
+      },
+      "idle/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 408834,
+            "p95": 556042,
+            "p99": 663375
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 500
+      },
+      "pins_only/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 401875,
+            "p95": 503417,
+            "p99": 648375
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 500
+      },
+      "reread/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 412000,
+            "p95": 552792,
+            "p99": 1190417
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 464
+      },
+      "reread/stale": {
+        "items": 36,
+        "max_batch_body_bytes": 29,
+        "max_batch_items": 1,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 535750,
+            "p95": 673416,
+            "p99": 828709
+          },
+          "pending_ns": {
+            "p50": 623375,
+            "p95": 941042,
+            "p99": 1757167
+          },
+          "quiet_after_drain_ns": {
+            "p50": 400750,
+            "p95": 569958,
+            "p99": 1427125
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 36
+      },
+      "single/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 409875,
+            "p95": 558542,
+            "p99": 687417
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 499
+      },
+      "single/stale": {
+        "items": 1,
+        "max_batch_body_bytes": 29,
+        "max_batch_items": 1,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 510750,
+            "p95": 510750,
+            "p99": 510750
+          },
+          "pending_ns": {
+            "p50": 611875,
+            "p95": 611875,
+            "p99": 611875
+          },
+          "quiet_after_drain_ns": {
+            "p50": 398292,
+            "p95": 398292,
+            "p99": 398292
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 1
+      },
+      "unrelated/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 397875,
+            "p95": 524666,
+            "p99": 663084
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 500
+      }
+    },
+    "100000": {
+      "burst/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 539791,
+            "p95": 729250,
+            "p99": 2331167
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 682
+      },
+      "burst/stale": {
+        "items": 1788,
+        "max_batch_body_bytes": 116,
+        "max_batch_items": 4,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 644709,
+            "p95": 935542,
+            "p99": 2798459
+          },
+          "pending_ns": {
+            "p50": 827000,
+            "p95": 1167459,
+            "p99": 2352500
+          },
+          "quiet_after_drain_ns": {
+            "p50": 523375,
+            "p95": 704875,
+            "p99": 2027625
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 1318
+      },
+      "hot/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 566208,
+            "p95": 938959,
+            "p99": 1290000
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 1000
+      },
+      "hot/stale": {
+        "items": 1000,
+        "max_batch_body_bytes": 29,
+        "max_batch_items": 1,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 670250,
+            "p95": 1041667,
+            "p99": 1980750
+          },
+          "pending_ns": {
+            "p50": 848666,
+            "p95": 1354459,
+            "p99": 2393750
+          },
+          "quiet_after_drain_ns": {
+            "p50": 548167,
+            "p95": 900625,
+            "p99": 1503792
+          },
+          "replay_ns": {
+            "p50": 959750,
+            "p95": 1592833,
+            "p99": 2538626
+          }
+        },
+        "replayed_acks_suppressed": 1000,
+        "sessions": 1000
+      },
+      "idle/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 558875,
+            "p95": 868708,
+            "p99": 1382209
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 2000
+      },
+      "pins_only/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 622083,
+            "p95": 1295583,
+            "p99": 2105667
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 2000
+      },
+      "reread/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 517584,
+            "p95": 686167,
+            "p99": 926000
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 1064
+      },
+      "reread/stale": {
+        "items": 936,
+        "max_batch_body_bytes": 29,
+        "max_batch_items": 1,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 591500,
+            "p95": 948667,
+            "p99": 2577583
+          },
+          "pending_ns": {
+            "p50": 766958,
+            "p95": 1316542,
+            "p99": 3211875
+          },
+          "quiet_after_drain_ns": {
+            "p50": 498750,
+            "p95": 667875,
+            "p99": 933000
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 936
+      },
+      "single/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 619333,
+            "p95": 1069667,
+            "p99": 1436666
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 1999
+      },
+      "single/stale": {
+        "items": 1,
+        "max_batch_body_bytes": 29,
+        "max_batch_items": 1,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 541792,
+            "p95": 541792,
+            "p99": 541792
+          },
+          "pending_ns": {
+            "p50": 734709,
+            "p95": 734709,
+            "p99": 734709
+          },
+          "quiet_after_drain_ns": {
+            "p50": 492500,
+            "p95": 492500,
+            "p99": 492500
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 1
+      },
+      "unrelated/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 584375,
+            "p95": 1193958,
+            "p99": 1839667
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 2000
+      }
+    },
+    "250000": {
+      "burst/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 857417,
+            "p95": 2368167,
+            "p99": 5273458
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 1673
+      },
+      "burst/stale": {
+        "items": 4478,
+        "max_batch_body_bytes": 116,
+        "max_batch_items": 4,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 918708,
+            "p95": 2423541,
+            "p99": 5236708
+          },
+          "pending_ns": {
+            "p50": 1351125,
+            "p95": 3618334,
+            "p99": 7052083
+          },
+          "quiet_after_drain_ns": {
+            "p50": 891667,
+            "p95": 2384417,
+            "p99": 5305917
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 3327
+      },
+      "hot/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 731750,
+            "p95": 1520833,
+            "p99": 2517041
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 2500
+      },
+      "hot/stale": {
+        "items": 2500,
+        "max_batch_body_bytes": 29,
+        "max_batch_items": 1,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 821250,
+            "p95": 1635667,
+            "p99": 2704333
+          },
+          "pending_ns": {
+            "p50": 1119833,
+            "p95": 2229292,
+            "p99": 3468416
+          },
+          "quiet_after_drain_ns": {
+            "p50": 732541,
+            "p95": 1529750,
+            "p99": 2658375
+          },
+          "replay_ns": {
+            "p50": 1285959,
+            "p95": 2458749,
+            "p99": 4189916
+          }
+        },
+        "replayed_acks_suppressed": 2500,
+        "sessions": 2500
+      },
+      "idle/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 559333,
+            "p95": 818417,
+            "p99": 1282083
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 5000
+      },
+      "pins_only/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 565083,
+            "p95": 860250,
+            "p99": 1520625
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 5000
+      },
+      "reread/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 821458,
+            "p95": 2239792,
+            "p99": 4160083
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 2564
+      },
+      "reread/stale": {
+        "items": 2436,
+        "max_batch_body_bytes": 29,
+        "max_batch_items": 1,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 852542,
+            "p95": 2422416,
+            "p99": 5405042
+          },
+          "pending_ns": {
+            "p50": 1215666,
+            "p95": 3337500,
+            "p99": 7952750
+          },
+          "quiet_after_drain_ns": {
+            "p50": 855250,
+            "p95": 2345833,
+            "p99": 5244417
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 2436
+      },
+      "single/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 641250,
+            "p95": 1170667,
+            "p99": 1621166
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 4999
+      },
+      "single/stale": {
+        "items": 1,
+        "max_batch_body_bytes": 29,
+        "max_batch_items": 1,
+        "quantiles": {
+          "ack_ns": {
+            "p50": 1279875,
+            "p95": 1279875,
+            "p99": 1279875
+          },
+          "pending_ns": {
+            "p50": 1688833,
+            "p95": 1688833,
+            "p99": 1688833
+          },
+          "quiet_after_drain_ns": {
+            "p50": 910333,
+            "p95": 910333,
+            "p99": 910333
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 1
+      },
+      "unrelated/quiet": {
+        "items": 0,
+        "max_batch_body_bytes": 0,
+        "max_batch_items": 0,
+        "quantiles": {
+          "pending_ns": {
+            "p50": 575084,
+            "p95": 1217875,
+            "p99": 3219333
+          }
+        },
+        "replayed_acks_suppressed": 0,
+        "sessions": 5000
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "elapsed_seconds": 67.95550116704544,
+  "verified": {
+    "ordinary": {
+      "artifacts": 13,
+      "snapshot_fields_checked": 407,
+      "archive_original_pin_unchanged": true,
+      "archive_original_pin": {
+        "source": "a",
+        "revision": 1,
+        "occurrence": "bab97145702b4e1ebb6d8b12bf114cd5"
+      }
+    },
+    "quiet": {
+      "artifacts": 13,
+      "snapshot_fields_checked": 407,
+      "archive_original_pin_unchanged": true,
+      "archive_original_pin": {
+        "source": "a",
+        "revision": 1,
+        "occurrence": "0f9e192642ff4604b1e7c5cdc5777a9f"
+      }
+    },
+    "retrospective": {
+      "artifacts": 13,
+      "snapshot_fields_checked": 407,
+      "archive_original_pin_unchanged": true,
+      "archive_original_pin": {
+        "source": "a",
+        "revision": 1,
+        "occurrence": "d0c69195b612487cbe8174e96455c3aa"
+      }
+    }
+  }
+}

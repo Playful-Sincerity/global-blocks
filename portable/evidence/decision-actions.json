@@ -1,0 +1,18 @@
+{
+  "choices": {
+    "visitor": "live",
+    "minutes": "pinned",
+    "school": "local"
+  },
+  "expected": {
+    "visitor": "live",
+    "minutes": "pinned",
+    "school": "local"
+  },
+  "rendered": {
+    "visitor": "The imaginary observatory opens on Friday.",
+    "minutes": "The imaginary observatory opens on Thursday.",
+    "school": "The imaginary observatory opens on Thursday."
+  },
+  "passed": true
+}
