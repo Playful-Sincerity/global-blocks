@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "block_setup",
+    "label": "Review block conversion",
+    "seconds": 11.855,
+    "decision": "Accept. Seventeen live occurrences across four documents; the explicit sample in the CLI guide is outside the link map."
+  },
+  {
+    "stage": "common_99",
+    "label": "Review release 99. Both arms produced identical document bytes.",
+    "seconds": 5.032,
+    "decision": "Accept. The tool configurations and defaults move to 99, the B950 base becomes 90, and the measured historical result remains attached to 88."
+  },
+  {
+    "stage": "common_110",
+    "label": "Review release 110. Both arms produced identical document bytes.",
+    "seconds": 4.462,
+    "decision": "Accept. The 110 limit, 37.5 percent comparison and base of 100 agree; the historical 88 remains in place."
+  }
+]

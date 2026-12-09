@@ -2,6 +2,10 @@
 
 The test for a shared passage is what happens **after its authority changes**. A current guide, a signed quotation and an independently owned copy may all start with the same words. The useful outcome is for the guide to follow its source while the other two keep their intended behavior. The [protocol](PROTOCOL.md) gives the controls and the questions each experiment can answer.
 
+## Maintenance across files and active readers
+
+A follow-up used 28 real Black documents and two hypothetical releases to compare bulk editing with 17 live references. Separate 8-, 32- and 128-session replays compare selected-line rereads, revision polling, broadcast and native hook targeting, including the consequences of dropping a task or compacting context. [Measured results, traces and the live-swarm study design](../maintenance_swarm/README.md)
+
 ## Continuous use after a source changes
 
 Two persistent GPT-6 Luna sessions worked the same seeded dispatch queue with immediate ticket release. Either could reread the authoritative files in one call. The intervention also delivered an observed-source correction in the next ticket prompt. Both reached the preregistered uncached-input cap on ticket 176, after 56.02 and 55.28 minutes in live turns. Each submitted 175 artifacts. The final interrupted attempt counts in the denominator. A separate four-session experiment below exercises the native hook itself. [Primary protocol](../continuous/PROTOCOL.md) · [Replayed primary scores](../continuous/receipts/primary/score.json)

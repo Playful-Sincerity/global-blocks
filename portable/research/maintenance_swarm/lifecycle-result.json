@@ -1,0 +1,290 @@
+[
+  {
+    "policy": "retain",
+    "target": 2,
+    "rows": [
+      {
+        "role": "live",
+        "offered": true,
+        "reread": false,
+        "decision": "99",
+        "correct": true
+      },
+      {
+        "role": "ended",
+        "offered": true,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      },
+      {
+        "role": "summary",
+        "offered": true,
+        "reread": false,
+        "decision": "99",
+        "correct": true
+      },
+      {
+        "role": "evicted",
+        "offered": true,
+        "reread": false,
+        "decision": "99",
+        "correct": true
+      },
+      {
+        "role": "pinned",
+        "offered": false,
+        "reread": false,
+        "decision": "88",
+        "correct": true
+      },
+      {
+        "role": "unexposed",
+        "offered": false,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      }
+    ]
+  },
+  {
+    "policy": "end_task",
+    "target": 2,
+    "rows": [
+      {
+        "role": "live",
+        "offered": true,
+        "reread": false,
+        "decision": "99",
+        "correct": true
+      },
+      {
+        "role": "ended",
+        "offered": false,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      },
+      {
+        "role": "summary",
+        "offered": true,
+        "reread": false,
+        "decision": "99",
+        "correct": true
+      },
+      {
+        "role": "evicted",
+        "offered": true,
+        "reread": false,
+        "decision": "99",
+        "correct": true
+      },
+      {
+        "role": "pinned",
+        "offered": false,
+        "reread": false,
+        "decision": "88",
+        "correct": true
+      },
+      {
+        "role": "unexposed",
+        "offered": false,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      }
+    ]
+  },
+  {
+    "policy": "discard_on_compaction",
+    "target": 2,
+    "rows": [
+      {
+        "role": "live",
+        "offered": true,
+        "reread": false,
+        "decision": "99",
+        "correct": true
+      },
+      {
+        "role": "ended",
+        "offered": false,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      },
+      {
+        "role": "summary",
+        "offered": false,
+        "reread": false,
+        "decision": "88",
+        "correct": false
+      },
+      {
+        "role": "evicted",
+        "offered": false,
+        "reread": true,
+        "decision": "99",
+        "correct": true
+      },
+      {
+        "role": "pinned",
+        "offered": false,
+        "reread": false,
+        "decision": "88",
+        "correct": true
+      },
+      {
+        "role": "unexposed",
+        "offered": false,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      }
+    ]
+  },
+  {
+    "policy": "retain",
+    "target": 3,
+    "rows": [
+      {
+        "role": "live",
+        "offered": true,
+        "reread": false,
+        "decision": "110",
+        "correct": true
+      },
+      {
+        "role": "ended",
+        "offered": true,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      },
+      {
+        "role": "summary",
+        "offered": true,
+        "reread": false,
+        "decision": "110",
+        "correct": true
+      },
+      {
+        "role": "evicted",
+        "offered": true,
+        "reread": false,
+        "decision": "110",
+        "correct": true
+      },
+      {
+        "role": "pinned",
+        "offered": false,
+        "reread": false,
+        "decision": "88",
+        "correct": true
+      },
+      {
+        "role": "unexposed",
+        "offered": false,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      }
+    ]
+  },
+  {
+    "policy": "end_task",
+    "target": 3,
+    "rows": [
+      {
+        "role": "live",
+        "offered": true,
+        "reread": false,
+        "decision": "110",
+        "correct": true
+      },
+      {
+        "role": "ended",
+        "offered": false,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      },
+      {
+        "role": "summary",
+        "offered": true,
+        "reread": false,
+        "decision": "110",
+        "correct": true
+      },
+      {
+        "role": "evicted",
+        "offered": true,
+        "reread": false,
+        "decision": "110",
+        "correct": true
+      },
+      {
+        "role": "pinned",
+        "offered": false,
+        "reread": false,
+        "decision": "88",
+        "correct": true
+      },
+      {
+        "role": "unexposed",
+        "offered": false,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      }
+    ]
+  },
+  {
+    "policy": "discard_on_compaction",
+    "target": 3,
+    "rows": [
+      {
+        "role": "live",
+        "offered": true,
+        "reread": false,
+        "decision": "110",
+        "correct": true
+      },
+      {
+        "role": "ended",
+        "offered": false,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      },
+      {
+        "role": "summary",
+        "offered": false,
+        "reread": false,
+        "decision": "88",
+        "correct": false
+      },
+      {
+        "role": "evicted",
+        "offered": false,
+        "reread": true,
+        "decision": "110",
+        "correct": true
+      },
+      {
+        "role": "pinned",
+        "offered": false,
+        "reread": false,
+        "decision": "88",
+        "correct": true
+      },
+      {
+        "role": "unexposed",
+        "offered": false,
+        "reread": false,
+        "decision": null,
+        "correct": null
+      }
+    ]
+  }
+]

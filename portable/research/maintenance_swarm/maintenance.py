@@ -95,17 +95,17 @@ def update_literal(name, original, old, new):
 
 
 def parts(name, doc):
-    result = []
+    previous_end = 0
     index = 0
     for line in doc.splitlines(keepends=True):
         if is_live(name, line):
             for m in FIELD.finditer(line):
                 begin, end = index + m.start(), index + m.end()
-                yield Text(doc[result[-1] if result else 0:begin])
+                yield Text(doc[previous_end:begin])
                 yield Ref(BLOCK)
-                result.append(end)
+                previous_end = end
         index += len(line)
-    yield Text(doc[result[-1] if result else 0:])
+    yield Text(doc[previous_end:])
 
 
 def timed(fn):
@@ -114,7 +114,7 @@ def timed(fn):
     return val, (perf_counter_ns() - start) / 1e6
 
 
-def one(arm, docs, expected, root):
+def one(arm, docs, expected, root, capture=None):
     for name, body in docs.items():
         lossless_write(root/name, body)
     managed = None
@@ -147,7 +147,7 @@ def one(arm, docs, expected, root):
                 path = root/name
                 before = path.read_bytes().decode()
                 after = ancillary(name, update_literal(name, before, old, new), old, new)
-                lossless_write(path, after)
+                path.write_bytes(after.encode())
     for i, n in enumerate(VALUES):
         update_ms = 0 if not i else timed(lambda: apply(VALUES[i-1], n))[1]
         def check():
@@ -156,6 +156,9 @@ def one(arm, docs, expected, root):
                         else (root/name).read_bytes().decode())
                 assert digest(body) == expected[n][name], (arm, name, n)
         _, check_ms = timed(check)
+        if capture is not None:
+            capture(n, {name: (managed.render(name) if managed else (root/name).read_bytes().decode())
+                        for name in MANAGED})
         events.append({"release": n, "edit_ms": update_ms, "verify_ms": check_ms})
     return dict(arm=arm, setup_ms=setup_ms, candidate_lines=hits, stages=events)
 
