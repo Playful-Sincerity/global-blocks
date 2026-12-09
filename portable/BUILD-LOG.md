@@ -1,5 +1,15 @@
 # Global Blocks engineering log
 
+## 9 December 2026 · Does a changed fact reach the person using it?
+
+One Luna publisher chose a new dispatch code. Two live readers used it on their next ordinary wake and a third reader kept the historical code. All four had independent sessions, shared one block store and exchanged no messages. The configured hook recognized an ordinary mapped Markdown read. A subscription from a known read can persist across compaction; exact membership in the model's attention is unobservable. [Native four-agent trial and receipts](research/active_delivery/README.md)
+
+In a separate sustained trial, two Luna writers handled 176 dispatch tickets apiece. They could both reread current sources. Each preserved the correct policy on every submitted ticket. The writer receiving corrections used a new source value five times without rereading it. It also used more gross tokens over the full run. [Full comparison, source changes and raw evidence](research/benchmark/README.md#continuous-use-after-a-source-changes)
+
+![Cumulative correct solutions and model usage on the same synthetic ticket queue](research/benchmark/continuous-tickets.png)
+
+The scheduled authoring study answered a different question. Three agents had to choose how to write a passage *before* its source changed. None left the three tracked passages live, so every workflow needed editorial maintenance on both revisions. When the editor made the same live, pinned and plain actions explicit for everyone in two other cohorts, writers successfully established and retained links, even without an advisory. The next product question is whether ordinary authors adopt links in their own projects and how often suggestions interrupt them. [Scheduled authoring](research/longitudinal/RESULTS.md) · [Equal-options comparison](research/longitudinal/MATCHED-RESULTS.md) · [Original request checklist](ACCEPTANCE.md)
+
 ## 8 December 2026 · Looking up a source before an agent writes
 
 Five Markdown files began with a simple question: which of these facts should change when the Lantern team moves its deadline? A real agent kept the venue’s identical sentence, the negated sentence and an unrelated note local. The hook found the source of a paraphrased brief. The first attempt exposed an ambiguous marker instruction and an archive edit that missed the existing text. With the exact edit target and marker layout, a second session wrote the live brief and pinned archive. We clarified the hook wording. Replaying their saved bytes on a Linux mount and advancing Thursday to Friday changed only the live brief. The native agent ran on ordinary temporary files; the mount replay ran offline. [Native trial](research/prewrite_trial.py) · [Before and after](research/prewrite_managed_receipt.json) · [Remaining acceptance tests](ACCEPTANCE.md)
