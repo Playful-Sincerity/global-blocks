@@ -38,7 +38,9 @@ class PagingDelivery(ActiveDelivery):
 
 
 def trial(path,size,policy,ack,encoding):
-    delivery=(PagingDelivery if policy=="page" else ActiveDelivery)(Store(path))
+    reader = ActiveDelivery(Store(path))
+    pager = PagingDelivery(reader.store)
+    ignored_tokens = set()
     first, exposures = {}, Counter()
     signature=None
     next_send=delay=0
@@ -51,20 +53,24 @@ def trial(path,size,policy,ack,encoding):
         prompt=(i%16==0)
         event={"hook_event_name":"UserPromptSubmit" if prompt else "PostToolUse",
                "session_id":"author","tool_name":"apply_patch"}
+        rotating = policy == "page" or (policy == "quarter_page" and (i + 1) % 4 == 0)
+        delivery = pager if rotating else reader
         result=handle(delivery,event)
         text=result["hookSpecificOutput"]["additionalContext"] if result else ""
         records=[json.loads(line) for line in text.splitlines() if line.startswith("{")]
         tokens=[entry["token"] for entry in records]
         assert all(tokens) and len(tokens)==len(set(tokens))
+        if i == 0 and ack == "ignore_first_page":
+            ignored_tokens.update(tokens)
         ids=tuple(tokens)
         if ids!=signature:
             signature=ids
             next_send=i
             delay=1
-        emit=bool(records) and (policy in ("always","page") or prompt or i>=next_send)
+        emit=bool(records) and (policy in ("always","page","quarter_page") or prompt or i>=next_send)
         pcs=0
         if emit:
-            if policy=="page":
+            if rotating:
                 delivery.cursor=records[-1]["block_id"]
             messages+=1
             pcs=len(encoding.encode_ordinary(text))
@@ -81,7 +87,8 @@ def trial(path,size,policy,ack,encoding):
         for t in eligible:
             if t not in first or t in acknowledged:
                 continue
-            if (ack=="immediate" or (ack=="fourth_exposure" and exposures[t]>=4)
+            if (ack=="immediate" or (ack=="ignore_first_page" and t not in ignored_tokens)
+                    or (ack=="fourth_exposure" and exposures[t]>=4)
                     or (ack=="three_boundaries_later" and i-first[t]>=3)):
                 due.append(t)
         if due:
@@ -105,16 +112,23 @@ def main():
     import tiktoken
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paging",action="store_true",help="compare default retry with explicit rotation")
+    parser.add_argument("--ignored",action="store_true",help="compare scheduling with four ignored notices")
     args=parser.parse_args()
     enc=tiktoken.get_encoding("o200k_base")
     rows=[]
     with TemporaryDirectory() as tmp:
         root=Path(tmp)
-        for size in (1,128):
+        sizes = (128,) if args.ignored else (1,128)
+        rules = ["immediate","three_boundaries_later","fourth_exposure","never"]
+        policies = ("always","page" if args.paging else "coalesce")
+        if args.ignored:
+            rules.append("ignore_first_page")
+            policies = ("always","page","quarter_page")
+        for size in sizes:
             base=root/f"base-{size}.sqlite"
             fixture(base,size)
-            for ack in ("immediate","three_boundaries_later","fourth_exposure","never"):
-                for policy in ("always","page" if args.paging else "coalesce"):
+            for ack in rules:
+                for policy in policies:
                     path=root/f"case-{size}-{ack}-{policy}.sqlite"
                     shutil.copyfile(base,path)
                     rows.append(trial(path,size,policy,ack,enc))
