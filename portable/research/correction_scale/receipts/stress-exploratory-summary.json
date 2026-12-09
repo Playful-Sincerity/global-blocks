@@ -1,0 +1,134 @@
+{
+  "counts": {
+    "concurrent/adverse_rounds": 98,
+    "concurrent/observed_and_acked": 24,
+    "concurrent/polls/offer": 24,
+    "concurrent/polls/quiet": 831,
+    "concurrent/polls/unexpected_offer": 776,
+    "concurrent/recipient_rounds": 808,
+    "concurrent/writer_errors": 0,
+    "isolated/adverse_rounds": 0,
+    "isolated/writer_errors": 0
+  },
+  "distributions": {
+    "concurrent/ack_ns": {
+      "max": 1495000,
+      "n": 24,
+      "p50": 241584,
+      "p95": 1358292,
+      "p99": 1495000
+    },
+    "concurrent/offer_pending_ns": {
+      "max": 97670875,
+      "n": 24,
+      "p50": 23240625,
+      "p95": 95476250,
+      "p99": 97670875
+    },
+    "concurrent/quiet_pending_ns": {
+      "max": 252760166,
+      "n": 831,
+      "p50": 511875,
+      "p95": 10504917,
+      "p99": 87785042
+    },
+    "concurrent/unexpected_offer_pending_ns": {
+      "max": 128366250,
+      "n": 776,
+      "p50": 22506125,
+      "p95": 69073916,
+      "p99": 98700459
+    },
+    "concurrent/writer_lock_ns": {
+      "max": 568643375,
+      "n": 101,
+      "p50": 1320209,
+      "p95": 3843958,
+      "p99": 9443833
+    },
+    "concurrent/writer_total_ns": {
+      "max": 569074208,
+      "n": 101,
+      "p50": 1686583,
+      "p95": 4265000,
+      "p99": 9667667
+    },
+    "isolated/writer_lock_ns": {
+      "max": 856375,
+      "n": 101,
+      "p50": 316000,
+      "p95": 472708,
+      "p99": 674875
+    },
+    "isolated/writer_total_ns": {
+      "max": 1435709,
+      "n": 101,
+      "p50": 751291,
+      "p95": 1204375,
+      "p99": 1380917
+    },
+    "single/1000/ack_ns": {
+      "max": 3322875,
+      "n": 101,
+      "p50": 569167,
+      "p95": 2089125,
+      "p99": 3050375
+    },
+    "single/1000/idle_pending_ns": {
+      "max": 2729250,
+      "n": 101,
+      "p50": 558084,
+      "p95": 1371750,
+      "p99": 2217875
+    },
+    "single/1000/offer_pending_ns": {
+      "max": 4763750,
+      "n": 101,
+      "p50": 760416,
+      "p95": 1406166,
+      "p99": 3401583
+    },
+    "single/10000/ack_ns": {
+      "max": 2257666,
+      "n": 101,
+      "p50": 598125,
+      "p95": 736666,
+      "p99": 2078333
+    },
+    "single/10000/idle_pending_ns": {
+      "max": 2787542,
+      "n": 101,
+      "p50": 2336375,
+      "p95": 2537375,
+      "p99": 2570458
+    },
+    "single/10000/offer_pending_ns": {
+      "max": 5333250,
+      "n": 101,
+      "p50": 2562625,
+      "p95": 2780125,
+      "p99": 4784000
+    },
+    "single/100000/ack_ns": {
+      "max": 3730042,
+      "n": 101,
+      "p50": 723167,
+      "p95": 984959,
+      "p99": 2571250
+    },
+    "single/100000/idle_pending_ns": {
+      "max": 43379083,
+      "n": 101,
+      "p50": 22162875,
+      "p95": 29910417,
+      "p99": 43273458
+    },
+    "single/100000/offer_pending_ns": {
+      "max": 71727917,
+      "n": 101,
+      "p50": 22519250,
+      "p95": 32462958,
+      "p99": 51160167
+    }
+  }
+}

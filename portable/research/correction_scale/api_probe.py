@@ -1,4 +1,4 @@
-"""Measure public calls on the pinned sibling ActiveDelivery API, with synthetic input."""
+"""Measure public calls on the standalone ActiveDelivery API, with synthetic input."""
 from __future__ import annotations
 
 import argparse
@@ -23,21 +23,35 @@ from .benchmark import Fixture, Workload, block_id, compact_json, fixture_rows, 
 from .run import REPO, SCALES
 
 CASES = ("idle", "unrelated", "pins_only", "single", "hot", "burst", "reread")
-API_DEFAULT = "69a493f"
+API_PATH = Path("portable/active_delivery.py")
 
 
-def load_api(commit, directory):
-    resolved = subprocess.check_output(["git", "rev-parse", "--verify", commit + "^{commit}"],
-                                       cwd=REPO, text=True).strip()
-    data = subprocess.check_output(["git", "show", f"{resolved}:portable/active_delivery.py"],
-                                   cwd=REPO)
-    path = directory / "active_delivery.py"
+def add_source_arguments(parser):
+    parser.add_argument("--commit", help="load the API source from this Git revision")
+    parser.add_argument("--expected-sha256", help="require this SHA-256 before loading the API")
+
+
+def load_api(directory, commit=None, expected_sha256=None):
+    resolved = None
+    if commit is None:
+        data = (REPO / API_PATH).read_bytes()
+    else:
+        resolved = subprocess.check_output(
+            ["git", "rev-parse", "--verify", "--end-of-options", commit + "^{commit}"],
+            cwd=REPO, text=True,
+        ).strip()
+        data = subprocess.check_output(["git", "show", f"{resolved}:{API_PATH.as_posix()}"],
+                                       cwd=REPO)
+    digest = hashlib.sha256(data).hexdigest()
+    if expected_sha256 is not None and digest != expected_sha256.lower():
+        raise ValueError(f"ActiveDelivery source SHA-256 is {digest}, expected {expected_sha256}")
+    path = directory / API_PATH.name
     path.write_bytes(data)
     spec = importlib.util.spec_from_file_location("gb_scale_delivery_dependency", path)
     api = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = api
     spec.loader.exec_module(api)
-    return api, resolved, hashlib.sha256(data).hexdigest()
+    return api, resolved, digest
 
 
 def source_id(index):
@@ -289,7 +303,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     if not __debug__:
         parser.error("run without Python optimization so correctness assertions execute")
-    parser.add_argument("--commit", default=API_DEFAULT)
+    add_source_arguments(parser)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--scales", nargs="+", type=int, choices=SCALES, default=list(SCALES))
     parser.add_argument("--seed", type=int, default=7301)
@@ -297,7 +311,10 @@ def main():
     args.output.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(prefix="gb-delivery-scale-") as tmp:
         root = Path(tmp)
-        api, commit, digest = load_api(args.commit, root)
+        try:
+            api, commit, digest = load_api(root, args.commit, args.expected_sha256)
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            parser.error(str(exc))
         receipt = args.output / "api-raw.jsonl.gz"
         summary_file = args.output / "api-summary.json"
         if summary_file.exists():
