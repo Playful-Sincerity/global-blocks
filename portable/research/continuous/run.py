@@ -360,7 +360,12 @@ class Arm:
                     self.log("usage", ticket=self.index, telemetry=params)
                 elif method == "turn/completed":
                     terminal = params["turn"]
-                elif method and ("rateLimits" in method or method == "error"):
+                elif method and "rateLimits" in method:
+                    limits = params.get("rateLimits") or {}
+                    fields = ("limitId", "rateLimitReachedType", "spendControlReached")
+                    notice = {key: limits[key] for key in fields if key in limits}
+                    self.log("provider", ticket=self.index, method=method, params=notice)
+                elif method == "error":
                     self.log("provider", ticket=self.index, method=method, params=params)
                 elif "id" in event and method:
                     raise RuntimeError(f"Unexpected app-server request: {method}")
