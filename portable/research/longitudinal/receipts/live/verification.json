@@ -1,0 +1,17 @@
+{
+  "elapsed_seconds": 3666.3605509999907,
+  "verified": {
+    "ordinary": {
+      "artifacts": 12,
+      "snapshot_fields_checked": 384
+    },
+    "quiet": {
+      "artifacts": 12,
+      "snapshot_fields_checked": 384
+    },
+    "retrospective": {
+      "artifacts": 12,
+      "snapshot_fields_checked": 384
+    }
+  }
+}
