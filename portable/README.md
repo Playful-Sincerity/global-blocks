@@ -2,7 +2,7 @@
 
 A date appears in the meeting notes, the project brief and the approved minutes. Change it once. The notes and brief pick up Friday. The signed-off minutes still say Thursday. Bring back an offline copy that says Monday and inspect all three versions.
 
-Review the verified features, platform coverage and next acceptance tests in the [acceptance ledger](ACCEPTANCE.md).
+Review the verified features and remaining [acceptance tests](ACCEPTANCE.md), or inspect the [agent and filesystem benchmarks](research/benchmark/README.md) with raw observations and reproducible controls.
 
 ## Run the example
 

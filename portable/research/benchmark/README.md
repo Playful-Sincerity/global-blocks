@@ -2,6 +2,16 @@
 
 The test for a shared passage is what happens **after its authority changes**. A current guide, a signed quotation and an independently owned copy may all start with the same words. The useful outcome is for the guide to follow its source while the other two keep their intended behavior. The [protocol](PROTOCOL.md) gives the controls and the questions each experiment can answer.
 
+## Source suggestions during authoring
+
+In two compressed cohorts, all six Luna writers had the same live, pin and local options from their first turn. Each performed eight writing tasks and three maintenance audits. The two writers without hints and the two with one retrospective review each finished at 29/29 exact factual sections with correct authority. The two quiet-hint writers finished at 26/29 and 29/29. An independent inspection of the three exact failures found **one stale time** and **two correct values accompanied by extra prose**. All six preserved the existing historical pin, kept the declined print passage literal and authored a v1 pin for the meeting minutes. The two quiet-hint writers proposed the shared Friday rule for review, while the other four kept it local. These are six trajectories on one synthetic project with an explicit editor contract, not six independent deployments. [Equal-options protocol and receipts](../longitudinal/MATCHED-RESULTS.md)
+
+In a separate three-writer trial an available source’s ID and precise wording were absent from every initial packet. All arms could search for it. Two writers searched before the first edit and linked it. The third initially kept local text and found the source in a later review. After that repair, all three followed the second change. The side chat’s previously declined passage stayed independent in every arm. [Initially unseen source](../longitudinal/HIDDEN-RESULTS.md)
+
+## Independent agent sessions
+
+One real Luna writer and three isolated Luna reader sessions shared one store. The writer chose a new literal and committed it as revision two. The same neutral wake request went to each reader. Both live consumers used the new value and the pinned reader kept revision one. All three independently owned route values stayed unchanged. The receiving prompts contained no new code. Separate receipts establish the source commit, distinct session identities, emitted or quiet hook events and actual file contents. This validates a small live group. The larger routing experiment below uses synthetic clients. [Four-agent receipt and scope](../active_delivery/README.md)
+
 ## Publication and ordinary reads
 
 ![Median publication plus read latency across three corpus sizes and three reopen patterns](mounted-latency.png)
