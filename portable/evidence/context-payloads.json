@@ -1,0 +1,146 @@
+{
+  "encoding": "o200k_base",
+  "tiktoken_version": "0.12.0",
+  "fixture": "cafe-status-edit/v1",
+  "correction_input": "{\"scope\":\"Every live occurrence of the block in these already-known documents\",\"block\":\"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\",\"from_revision\":1,\"to_revision\":2,\"replace_suffix\":[\"Status: draft.\",\"Status: ready.\"]}",
+  "accounting": "Separately encode each exact text payload; sum UTF-8 bytes and token lengths. Digest each arm over ordered input payloads, each prefixed by its 8-byte big-endian length.",
+  "scope": "A reader with all initial documents and the mapping of live occurrences can apply a single status correction. The trial verifies reconstructed plain fixture bytes, not reconstructed current connected envelopes or model comprehension.",
+  "limits": "First-read costs are shown separately. Known-plus-correction includes the measured payloads retained under that strategy; actual context retention, message wrappers, prompt-cache accounting, API billing, and model behavior are outside this trial.",
+  "results": [
+    {
+      "documents": 1,
+      "initial_plain_documents": {
+        "inputs": 1,
+        "utf8_bytes": 1287,
+        "tokens": 228,
+        "framed_sha256": "c159b5da135a99b1408f1d500864c4402bd9e34de013493f5a20c512b75baf55"
+      },
+      "initial_connected_documents": {
+        "inputs": 1,
+        "utf8_bytes": 1598,
+        "tokens": 362,
+        "framed_sha256": "83cd0692e8761ce4ae163cc8c7ccefe3950030552e733ee24b9f5843b4cc5355"
+      },
+      "full_plain_reread": {
+        "inputs": 1,
+        "utf8_bytes": 1287,
+        "tokens": 228,
+        "framed_sha256": "d286d0019d0ddcdb24b6794549bea42951ba01f1a792e5d06329e6383ff2e7f7"
+      },
+      "full_connected_reread": {
+        "inputs": 1,
+        "utf8_bytes": 1598,
+        "tokens": 366,
+        "framed_sha256": "a65c06af0a51f59de2ca43dbe91eb67f5b61144af7571de5e4d2ce36c03c5b50"
+      },
+      "incremental_correction": {
+        "inputs": 1,
+        "utf8_bytes": 207,
+        "tokens": 47,
+        "framed_sha256": "e7dcc22819a368c6c0b8556dd016b39aa9e365ca7b7f69a03561d81e90161468"
+      },
+      "known_plain_plus_correction": {
+        "inputs": 2,
+        "utf8_bytes": 1494,
+        "tokens": 275,
+        "framed_sha256": "f4addfefe3913966dce9c7bc6a72bec28446e2ec09852fc0da71b11908a4ebc4"
+      },
+      "known_connected_plus_correction": {
+        "inputs": 2,
+        "utf8_bytes": 1805,
+        "tokens": 409,
+        "framed_sha256": "892cc0552236ab932e57ca388593cf4f816ad0e4bbfabf8ef94be5bd742568de"
+      }
+    },
+    {
+      "documents": 32,
+      "initial_plain_documents": {
+        "inputs": 32,
+        "utf8_bytes": 41184,
+        "tokens": 7296,
+        "framed_sha256": "b658675891b1c073ed0b47e252dd849e6a7c687ce60018e1a4333fc66278ab9d"
+      },
+      "initial_connected_documents": {
+        "inputs": 32,
+        "utf8_bytes": 51136,
+        "tokens": 11506,
+        "framed_sha256": "5c9d7dc66a2dae9b4d17a687127bb482a39f8b1288e879afd18d0695509c50f5"
+      },
+      "full_plain_reread": {
+        "inputs": 32,
+        "utf8_bytes": 41184,
+        "tokens": 7296,
+        "framed_sha256": "23a74162d5578acaf29741874fe61bb835fe57c844326526cdef641782727196"
+      },
+      "full_connected_reread": {
+        "inputs": 32,
+        "utf8_bytes": 51136,
+        "tokens": 11634,
+        "framed_sha256": "4f238af50cf4d6adc97f509dc351ba213abab3865381adb3d025986974181b74"
+      },
+      "incremental_correction": {
+        "inputs": 1,
+        "utf8_bytes": 207,
+        "tokens": 47,
+        "framed_sha256": "e7dcc22819a368c6c0b8556dd016b39aa9e365ca7b7f69a03561d81e90161468"
+      },
+      "known_plain_plus_correction": {
+        "inputs": 33,
+        "utf8_bytes": 41391,
+        "tokens": 7343,
+        "framed_sha256": "c6c581d42145425ef195f3125679502e851639b7b62caa31aaf8cfaa090d56ec"
+      },
+      "known_connected_plus_correction": {
+        "inputs": 33,
+        "utf8_bytes": 51343,
+        "tokens": 11553,
+        "framed_sha256": "0799c9fd77af2d922daf541e3820f1519163d35fa9a0a6cdccab41f89a50ec63"
+      }
+    },
+    {
+      "documents": 256,
+      "initial_plain_documents": {
+        "inputs": 256,
+        "utf8_bytes": 329472,
+        "tokens": 58368,
+        "framed_sha256": "e8edd33b9eb9bb2eb4a8a6abfd238bf7f731b8d95c18d20d0ea27dfeac56500d"
+      },
+      "initial_connected_documents": {
+        "inputs": 256,
+        "utf8_bytes": 409088,
+        "tokens": 92299,
+        "framed_sha256": "b0e18d1b2b5d7ae59c289ea3e732a285e50d8c485233491e202ed65acfd447ad"
+      },
+      "full_plain_reread": {
+        "inputs": 256,
+        "utf8_bytes": 329472,
+        "tokens": 58368,
+        "framed_sha256": "dda6e59f0ac7a8a5b188cb9d9adcce411e22e5c15bb64802ae318f29718a0e87"
+      },
+      "full_connected_reread": {
+        "inputs": 256,
+        "utf8_bytes": 409088,
+        "tokens": 93323,
+        "framed_sha256": "d728342eed3df36a952bdefcae26a1878774701a561b336f2ea0707557aa4328"
+      },
+      "incremental_correction": {
+        "inputs": 1,
+        "utf8_bytes": 207,
+        "tokens": 47,
+        "framed_sha256": "e7dcc22819a368c6c0b8556dd016b39aa9e365ca7b7f69a03561d81e90161468"
+      },
+      "known_plain_plus_correction": {
+        "inputs": 257,
+        "utf8_bytes": 329679,
+        "tokens": 58415,
+        "framed_sha256": "50cd3bdcef16c5ec5955e804b08950250443d22d2ed0427eb057c39e16419e91"
+      },
+      "known_connected_plus_correction": {
+        "inputs": 257,
+        "utf8_bytes": 409295,
+        "tokens": 92346,
+        "framed_sha256": "bff209ef1eaeb47040ccab1edbacd23b200e0d15e140ce2f3b88796da7d8b59b"
+      }
+    }
+  ]
+}

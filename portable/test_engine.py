@@ -1,6 +1,7 @@
 """Integration tests against real SQLite files and subprocess recovery."""
 
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -77,7 +78,7 @@ class StoreTests(unittest.TestCase):
     def test_render_does_not_persist_a_base(self):
         self.store.render("a.md")
         self.store.render("a.md", plain=True)
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM edit_bases").fetchone(), (0,))
 
     def test_literal_block_id_stays_prose_and_cannot_attach_a_forged_envelope(self):
@@ -208,7 +209,7 @@ CrashAtReceipt(sys.argv[1]).save(sys.argv[2], sys.argv[3], "crash")
         reopened = Store(self.path)
         self.assertEqual(reopened.render("a.md", plain=True), "Intro\nShared body 🧭\n\nEnd\n")
         self.assertEqual(reopened.read_block(FIRST), (1, "Shared body 🧭\n"))
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
             self.assertEqual(db.execute("SELECT COUNT(*) FROM saves").fetchone(), (0,))
         receipt = reopened.save(view.token, edit, "crash")

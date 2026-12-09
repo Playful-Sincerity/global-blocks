@@ -1,6 +1,7 @@
 """Run the offline working-copy commands as separate processes."""
 
 import json
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -58,7 +59,7 @@ class OfflineCopyTests(unittest.TestCase):
                          {"document_id": "a.md", "revision": 2, "updated_block": [BLOCK, 2]})
         self.assertEqual(offline, self.checkout_state(self.work))
         self.assertEqual(self.store.render("a.md", plain=True), "Heading\r\nChanged 🧭\r\n\r\nTail")
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM saves").fetchone(), (1,))
 
     def test_stale_checkout_preserves_dirty_data_and_reapplication_uses_fresh_token(self):

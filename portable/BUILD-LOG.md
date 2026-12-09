@@ -44,7 +44,7 @@ The first performance work should measure metadata lookups and repeated reads in
 
 ### What the token experiment actually measures
 
-For a separate 256-document fixture, a full plain reread encoded to 58,368 tokens with `o200k_base`. The connected form encoded to 93,323. For a reader already holding those documents and the occurrence mapping, one 47-token correction reproduced the new plain text byte for byte. Keeping the previous plain payloads plus that correction totaled 58,415 tokens. This establishes the size of an incremental update under explicit assumptions. Real agent comprehension, request construction, eviction, caching and billing need a separate experiment. The tokenizer is an optional experiment dependency. [Exact inputs and counts](evidence/update-tokens.json) · [Experiment](token_trial.py).
+For a separate 256-document fixture, a full plain reread encoded to 58,368 tokens with `o200k_base`. The connected form encoded to 93,323. For a reader already holding those documents and the occurrence mapping, one 47-token correction reproduced the new plain text byte for byte. Keeping the previous plain payloads plus that correction totaled 58,415 tokens. This establishes the size of an incremental update under explicit assumptions. Real agent comprehension, request construction, eviction, caching and billing need a separate experiment. The tokenizer is an optional experiment dependency. [Payload hashes and counts](evidence/context-payloads.json) · [Experiment](token_trial.py).
 
 ### Decisions for product review
 
