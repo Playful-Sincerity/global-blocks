@@ -233,6 +233,32 @@ class Store:
             _, parts = self._document(db, document_id)
             return self._render(db, document_id, parts, plain=plain)
 
+    def _edit_view(self, db: sqlite3.Connection, document_id: str) -> View:
+        revision, parts = self._document(db, document_id)
+        text = self._render(db, document_id, parts)
+        identity = json.dumps([document_id, revision, snapshot.digest(text)], ensure_ascii=True)
+        return View("view-" + snapshot.digest(identity), text, revision)
+
+    def preview_edit(self, document_id: str) -> View:
+        """Describe one editing base without changing storage on ordinary reads."""
+        with self._transaction(write=False) as db:
+            return self._edit_view(db, document_id)
+
+    def publish_edit(self, document_id: str, token: str, text: str) -> SaveResult:
+        """Bind an editor's preserved header to a trusted view, then apply the normal save."""
+        with self._transaction() as db:
+            prior = db.execute("SELECT document_id FROM edit_bases WHERE token = ?", (token,)).fetchone()
+            if prior is None:
+                view = self._edit_view(db, document_id)
+                if token != view.token:
+                    raise Conflict("Editing base has changed or cannot be verified")
+                db.execute("INSERT INTO edit_bases VALUES (?, ?, ?, ?)",
+                           (token, document_id, view.revision, view.text))
+            elif prior != (document_id,) or not token.startswith("view-"):
+                raise Conflict("Editing base belongs to a different document")
+        # The standard save rechecks the trusted base under its own write lock.
+        return self.save(token, text, "mounted:" + token + ":" + snapshot.digest(text))
+
     def open(self, document_id: str) -> View:
         """Capture the trusted view and persist its token for conditional save."""
         with self._transaction() as db:
