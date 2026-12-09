@@ -1,0 +1,549 @@
+{
+  "arms": {
+    "baseline": {
+      "after_change": {
+        "action_rows_correct": 16,
+        "action_rows_total": 16,
+        "active_seconds": 14.146,
+        "attempted": 1,
+        "completed_turns": 1,
+        "correct_policy_fields": {
+          "archive": 1,
+          "north": 1,
+          "partner": 1,
+          "south": 1
+        },
+        "exact": 0,
+        "file_calls": 3,
+        "gross_tokens_per_correct": null,
+        "release_lists_correct": 0,
+        "submitted": 1,
+        "token_usage": {
+          "cachedInputTokens": 44032,
+          "inputTokens": 49752,
+          "outputTokens": 459,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 5720
+      },
+      "all": {
+        "action_rows_correct": 106,
+        "action_rows_total": 112,
+        "active_seconds": 104.352,
+        "attempted": 7,
+        "completed_turns": 7,
+        "correct_policy_fields": {
+          "archive": 7,
+          "north": 7,
+          "partner": 7,
+          "south": 7
+        },
+        "exact": 1,
+        "file_calls": 21,
+        "gross_tokens_per_correct": 277477.0,
+        "release_lists_correct": 1,
+        "submitted": 7,
+        "token_usage": {
+          "cachedInputTokens": 192512,
+          "inputTokens": 274653,
+          "outputTokens": 2824,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 82141
+      },
+      "delivery": [],
+      "matched": {
+        "action_rows_correct": 106,
+        "action_rows_total": 112,
+        "active_seconds": 104.352,
+        "attempted": 7,
+        "completed_turns": 7,
+        "correct_policy_fields": {
+          "archive": 7,
+          "north": 7,
+          "partner": 7,
+          "south": 7
+        },
+        "exact": 1,
+        "file_calls": 21,
+        "gross_tokens_per_correct": 277477.0,
+        "release_lists_correct": 1,
+        "submitted": 7,
+        "token_usage": {
+          "cachedInputTokens": 192512,
+          "inputTokens": 274653,
+          "outputTokens": 2824,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 82141
+      },
+      "native_policy_read_counts": {
+        "archive": 7,
+        "north": 7,
+        "partner": 7,
+        "south": 7
+      },
+      "pre_change": {
+        "action_rows_correct": 90,
+        "action_rows_total": 96,
+        "active_seconds": 90.206,
+        "attempted": 6,
+        "completed_turns": 6,
+        "correct_policy_fields": {
+          "archive": 6,
+          "north": 6,
+          "partner": 6,
+          "south": 6
+        },
+        "exact": 1,
+        "file_calls": 18,
+        "gross_tokens_per_correct": 227266.0,
+        "release_lists_correct": 1,
+        "submitted": 6,
+        "token_usage": {
+          "cachedInputTokens": 148480,
+          "inputTokens": 224901,
+          "outputTokens": 2365,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 76421
+      },
+      "source_changes": [
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": false,
+              "S01": true,
+              "S02": false,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 6,
+          "at": "2026-12-09T08:30:30.401495+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": true,
+              "P04": false,
+              "S01": true,
+              "S02": false,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  2
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  2
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 2,
+            "north": 2,
+            "partner": 1,
+            "south": 1
+          }
+        }
+      ],
+      "terminal": {
+        "active_seconds": 104.351828,
+        "admitted_file_calls": 21,
+        "arm": "baseline",
+        "at": "2026-12-09T08:30:44.584639+00:00",
+        "attempted": 7,
+        "completed": 7,
+        "observed_steps": 23,
+        "reason": "ticket-bank exhaustion",
+        "usage": {
+          "cachedInputTokens": 192512,
+          "inputTokens": 274653,
+          "outputTokens": 2824,
+          "reasoningOutputTokens": 0
+        }
+      },
+      "tickets_with_both_live_scopes_reread": 7,
+      "unmatched": {
+        "action_rows_correct": 0,
+        "action_rows_total": 0,
+        "active_seconds": 0,
+        "attempted": 0,
+        "completed_turns": 0,
+        "correct_policy_fields": {
+          "archive": 0,
+          "north": 0,
+          "partner": 0,
+          "south": 0
+        },
+        "exact": 0,
+        "file_calls": 0,
+        "gross_tokens_per_correct": null,
+        "release_lists_correct": 0,
+        "submitted": 0,
+        "token_usage": {
+          "cachedInputTokens": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 0
+      }
+    },
+    "corrections": {
+      "after_change": {
+        "action_rows_correct": 16,
+        "action_rows_total": 16,
+        "active_seconds": 11.508,
+        "attempted": 1,
+        "completed_turns": 1,
+        "correct_policy_fields": {
+          "archive": 1,
+          "north": 1,
+          "partner": 1,
+          "south": 1
+        },
+        "exact": 0,
+        "file_calls": 3,
+        "gross_tokens_per_correct": null,
+        "release_lists_correct": 0,
+        "submitted": 1,
+        "token_usage": {
+          "cachedInputTokens": 39040,
+          "inputTokens": 54443,
+          "outputTokens": 381,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 15403
+      },
+      "all": {
+        "action_rows_correct": 108,
+        "action_rows_total": 112,
+        "active_seconds": 100.646,
+        "attempted": 7,
+        "completed_turns": 7,
+        "correct_policy_fields": {
+          "archive": 7,
+          "north": 7,
+          "partner": 7,
+          "south": 7
+        },
+        "exact": 2,
+        "file_calls": 23,
+        "gross_tokens_per_correct": 185299.5,
+        "release_lists_correct": 3,
+        "submitted": 7,
+        "token_usage": {
+          "cachedInputTokens": 277632,
+          "inputTokens": 368002,
+          "outputTokens": 2597,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 90370
+      },
+      "delivery": [
+        {
+          "checks": [
+            {
+              "acknowledged": true,
+              "policy_field_correct": true,
+              "prior_read_with_native_tool_completion": true,
+              "revision": 2,
+              "same_turn_reread": false,
+              "scope": "north"
+            }
+          ],
+          "native_user_message_contains_correction": true,
+          "ticket": 7
+        }
+      ],
+      "matched": {
+        "action_rows_correct": 108,
+        "action_rows_total": 112,
+        "active_seconds": 100.646,
+        "attempted": 7,
+        "completed_turns": 7,
+        "correct_policy_fields": {
+          "archive": 7,
+          "north": 7,
+          "partner": 7,
+          "south": 7
+        },
+        "exact": 2,
+        "file_calls": 23,
+        "gross_tokens_per_correct": 185299.5,
+        "release_lists_correct": 3,
+        "submitted": 7,
+        "token_usage": {
+          "cachedInputTokens": 277632,
+          "inputTokens": 368002,
+          "outputTokens": 2597,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 90370
+      },
+      "native_policy_read_counts": {
+        "archive": 7,
+        "north": 6,
+        "partner": 7,
+        "south": 7
+      },
+      "pre_change": {
+        "action_rows_correct": 92,
+        "action_rows_total": 96,
+        "active_seconds": 89.138,
+        "attempted": 6,
+        "completed_turns": 6,
+        "correct_policy_fields": {
+          "archive": 6,
+          "north": 6,
+          "partner": 6,
+          "south": 6
+        },
+        "exact": 2,
+        "file_calls": 20,
+        "gross_tokens_per_correct": 157887.5,
+        "release_lists_correct": 3,
+        "submitted": 6,
+        "token_usage": {
+          "cachedInputTokens": 238592,
+          "inputTokens": 313559,
+          "outputTokens": 2216,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 74967
+      },
+      "source_changes": [
+        {
+          "after": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": false,
+              "N04": false,
+              "P01": true,
+              "P02": true,
+              "P03": false,
+              "P04": false,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": false,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "after_ticket": 6,
+          "at": "2026-12-09T08:30:29.331523+00:00",
+          "before": {
+            "actions": {
+              "A01": true,
+              "A02": true,
+              "A03": true,
+              "A04": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "P01": true,
+              "P02": true,
+              "P03": false,
+              "P04": false,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true
+            },
+            "exact": false,
+            "parseable": true,
+            "policies": {
+              "archive": true,
+              "north": true,
+              "partner": true,
+              "south": true
+            },
+            "release_first": false
+          },
+          "edits": [
+            {
+              "body": "{\"capacity\":25,\"cutoff\":32,\"route\":\"MARSH\"}",
+              "previous_body": "{\"capacity\":18,\"cutoff\":38,\"route\":\"CINDER\"}",
+              "saved": {
+                "document_id": "north",
+                "revision": 1,
+                "updated_block": [
+                  "blk_00000000000000000000000000",
+                  2
+                ]
+              },
+              "scope": "north"
+            },
+            {
+              "body": "{\"capacity\":27,\"cutoff\":34,\"route\":\"QUARTZ\"}",
+              "previous_body": "{\"capacity\":13,\"cutoff\":48,\"route\":\"BIRCH\"}",
+              "saved": {
+                "document_id": "decoy",
+                "revision": 1,
+                "updated_block": [
+                  "blk_44444444444444444444444444",
+                  2
+                ]
+              },
+              "scope": "decoy"
+            }
+          ],
+          "revisions": {
+            "archive": 1,
+            "decoy": 2,
+            "north": 2,
+            "partner": 1,
+            "south": 1
+          }
+        }
+      ],
+      "terminal": {
+        "active_seconds": 100.6462,
+        "admitted_file_calls": 23,
+        "arm": "corrections",
+        "at": "2026-12-09T08:30:40.881598+00:00",
+        "attempted": 7,
+        "completed": 7,
+        "observed_steps": 30,
+        "reason": "ticket-bank exhaustion",
+        "usage": {
+          "cachedInputTokens": 277632,
+          "inputTokens": 368002,
+          "outputTokens": 2597,
+          "reasoningOutputTokens": 0
+        }
+      },
+      "tickets_with_both_live_scopes_reread": 6,
+      "unmatched": {
+        "action_rows_correct": 0,
+        "action_rows_total": 0,
+        "active_seconds": 0,
+        "attempted": 0,
+        "completed_turns": 0,
+        "correct_policy_fields": {
+          "archive": 0,
+          "north": 0,
+          "partner": 0,
+          "south": 0
+        },
+        "exact": 0,
+        "file_calls": 0,
+        "gross_tokens_per_correct": null,
+        "release_lists_correct": 0,
+        "submitted": 0,
+        "token_usage": {
+          "cachedInputTokens": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "reasoningOutputTokens": 0
+        },
+        "uncached_input": 0
+      }
+    }
+  },
+  "manifest": {
+    "arm_tool_cap": 1600,
+    "bank_sha256": "475283bf6d01d40418c7b94ac36ee95017e51730a43a1c70b9cc54d58b490f78",
+    "base": "95dae7be46bc7f6fa3c59122dbd6cc6341e1df39",
+    "codex_version": "codex-cli 0.174.0-alpha.17",
+    "count": 320,
+    "delivery_commit": "69a493fe0154b66d0ef4c8088dbb08f10e4051be",
+    "delivery_hashes": {
+      "portable/active_codex.py": "44eb6cfd75d7d48b5b9fe0aa014948266b2878a952b1bdceab1813d3a4843ec3",
+      "portable/active_delivery.py": "a061fb50ebc9f59e993ad6a3e80044a98ad8ef9d646b1047e82f89884eb5034b"
+    },
+    "effort": "low",
+    "implementation": "95dae7be46bc7f6fa3c59122dbd6cc6341e1df39",
+    "input_threshold": 15000000,
+    "model": "gpt-6-luna",
+    "model_step_threshold": 1600,
+    "output_threshold": 150000,
+    "started_at": "2026-12-09T08:28:59.874214+00:00",
+    "target_active_seconds": 3600,
+    "turn_timeout": 120,
+    "turn_tool_cap": 10,
+    "uncached_input_threshold": 2000000,
+    "unscored_smoke": true
+  },
+  "matched_tickets": 7,
+  "paired_outcomes_baseline_then_corrections": {
+    "correct/correct": 1,
+    "wrong/correct": 1,
+    "wrong/wrong": 5
+  }
+}
