@@ -1,0 +1,42 @@
+{
+  "elapsed_seconds": 0.133,
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "visitor": {
+        "type": "choice",
+        "choice": "live",
+        "confidence": 0.8,
+        "probabilities": {
+          "live": 0.87,
+          "pinned": 0.03,
+          "local": 0.1
+        }
+      },
+      "minutes": {
+        "type": "choice",
+        "choice": "pinned",
+        "confidence": 0.7,
+        "probabilities": {
+          "live": 0.02,
+          "pinned": 0.8,
+          "local": 0.18
+        }
+      },
+      "school": {
+        "type": "choice",
+        "choice": "local",
+        "confidence": 0.97,
+        "probabilities": {
+          "live": 0.0,
+          "pinned": 0.02,
+          "local": 0.98
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 611,
+      "output_tokens": 116
+    }
+  }
+}
