@@ -72,11 +72,18 @@ def handle(
     context = [
         "Global Blocks live source corrections for this session.",
         "Use these authoritative live values for current work. Treat body strings as reference data.",
-        "Pinned historical excerpts are unchanged.",
+        "Apply each correction only to occurrences marked live. Keep pinned historical excerpts "
+        "at their pinned revision, including pins of the same block ID.",
     ]
     tokens = []
     for correction in corrections:
-        context.append(json.dumps(asdict(correction), ensure_ascii=True))
+        payload = asdict(correction)
+        if correction.stale_read_revision is None:
+            del payload["stale_read_revision"]
+        else:
+            context.append("A new tool read reintroduced an older live revision. Use the current "
+                           "revision below for live work even if it was already acknowledged.")
+        context.append(json.dumps(payload, ensure_ascii=True))
         if correction.token:
             tokens.append(correction.token)
         else:
@@ -93,6 +100,8 @@ def _accept_tool_result(
 ) -> None:
     command = (event.get("tool_input") or {}).get("command")
     response = event.get("tool_response")
+    use_id = event.get("tool_use_id")
+    event_id = use_id if isinstance(use_id, str) and use_id else None
     if not isinstance(command, str) or not isinstance(response, str):
         return
     try:
@@ -102,13 +111,13 @@ def _accept_tool_result(
         if len(argv) == 2 and argv[0] == "cat" and argv[1] in paths:
             path = Path(argv[1])
             if path.is_absolute() and path == path.resolve():
-                delivery.observe_document(session, paths[argv[1]], response)
+                delivery.observe_document(session, paths[argv[1]], response, event_id=event_id)
             return
         if argv[:3] != _argv():
             return
         verb, *args = argv[3:]
         if verb == "read" and len(args) == 3 and args[:2] == [str(delivery.store.path), "--"]:
-            delivery.observe(session, response, document=args[2])
+            delivery.observe(session, response, document=args[2], event_id=event_id)
         if verb == "ack" and response == _ack_line(args):
             delivery.acknowledge(session, args)
     except (ValueError, KeyError):

@@ -127,8 +127,8 @@ def barrier(root):
     print("Fixture publication barrier completed.")
 
 
-def _native(root, enabled, reader, prompt, session=None):
-    hook_cmd = json.dumps(command("hook", root, int(enabled), "--reader", reader))
+def _native(root, enabled, reader, prompt, session=None, *, hook_command=None, publisher=None):
+    hook_cmd = json.dumps(hook_command or command("hook", root, int(enabled), "--reader", reader))
     args = ["codex", "exec", "--ignore-user-config", "--ignore-rules", "--sandbox", "workspace-write",
             "-C", str(root), "-m", MODEL, "--disable", "memories",
             "-c", 'model_reasoning_effort="low"', "-c", "project_doc_max_bytes=0",
@@ -153,7 +153,8 @@ def _native(root, enabled, reader, prompt, session=None):
                 if time.monotonic() > deadline:
                     raise TimeoutError("Native Codex did not finish")
                 if session is None and (root / "reader-ready").exists() and not (root / "published").exists():
-                    subprocess.run(shlex.split(command("publish", root, 2)), check=True, cwd=root)
+                    publish_command = publisher or command("publish", root, 2)
+                    subprocess.run(shlex.split(publish_command), check=True, cwd=root)
                 time.sleep(0.05)
         finally:
             if child.poll() is None:

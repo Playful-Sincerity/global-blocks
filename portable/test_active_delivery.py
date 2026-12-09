@@ -143,6 +143,70 @@ class ActiveDeliveryTest(unittest.TestCase):
                 self.assertIsNone(handle(self.delivery, event, paths=paths))
                 self.assertEqual(self.delivery.pending("reader"), [])
 
+    def test_new_stale_cat_warns_without_regressing_acknowledged_revision(self):
+        self.store.create_document("mixed.md", [Text("Live\n"), Ref(BLOCK),
+                                                  Text("\nHistorical\n"), Ref(BLOCK, 1)])
+        path = self.path.parent / "mixed.md"
+        v1 = self.store.render("mixed.md")
+        path.write_text(v1)
+        base = self.tool_event(v1, command=shlex.join(["cat", str(path)]))
+        paths = {str(path): "mixed.md"}
+        first_event = base | {"tool_use_id": "first"}
+        self.assertIsNone(handle(self.delivery, first_event, paths=paths))
+        publish(self.store, "publisher.md", NEW, "revision-2")
+        first, = self.delivery.pending("reader")
+        self.assertEqual(self.delivery.acknowledge("reader", [first.token]), 1)
+        self.assertIsNone(handle(self.delivery, first_event, paths=paths))
+        self.assertIsNone(handle(self.delivery, base, paths=paths))  # Identity unavailable.
+
+        stale = base | {"tool_use_id": "genuinely-new"}
+        notice = handle(self.delivery, stale, paths=paths)["hookSpecificOutput"]["additionalContext"]
+        self.assertIn("new tool read reintroduced an older live revision", notice)
+        self.assertIn("pins of the same block ID", notice)
+        reminder, = self.delivery.pending("reader")
+        self.assertEqual((reminder.previous_revision, reminder.revision, reminder.stale_read_revision),
+                         (2, 2, 1))
+        self.assertEqual(reminder.body, NEW)
+        self.assertNotEqual(first.token, reminder.token)
+        resumed = ActiveDelivery(Store(self.path))
+        self.assertEqual(handle(resumed, stale, paths=paths)["hookSpecificOutput"]["additionalContext"], notice)
+        self.assertEqual(resumed.acknowledge("reader", [first.token]), 0)
+        self.assertEqual(resumed.acknowledge("reader", [reminder.token]), 1)
+        self.assertIsNone(handle(resumed, stale, paths=paths))
+
+        current = self.store.render("mixed.md")
+        self.assertIn(OLD, current)
+        self.assertIn(NEW, current)
+        self.assertIsNone(handle(resumed, base | {"tool_use_id": "mixed-v2", "tool_response": current},
+                                 paths=paths))
+        self.assertEqual(resumed.pending("reader"), [])
+
+    def test_fresh_stale_read_invalidates_earlier_warning_token(self):
+        self.delivery.observe("reader", self.v1, event_id="original")
+        publish(self.store, "publisher.md", NEW, "rev2")
+        first, = self.delivery.pending("reader")
+        self.delivery.acknowledge("reader", [first.token])
+        self.delivery.observe("reader", self.v1, event_id="fresh")
+        warning, = self.delivery.pending("reader")
+        self.delivery.observe("reader", self.v1, event_id="fresher")
+        self.assertEqual(self.delivery.acknowledge("reader", [warning.token]), 0)
+        replacement, = self.delivery.pending("reader")
+        self.assertNotEqual(warning.token, replacement.token)
+        self.assertEqual(replacement.stale_read_revision, 1)
+        self.delivery.observe("reader", read_frame(self.store, "live.md"), event_id="current")
+        self.assertEqual(self.delivery.pending("reader"), [])
+        self.assertEqual(self.delivery.acknowledge("reader", [replacement.token]), 0)
+
+    def test_compaction_shaped_event_does_not_establish_context_retention(self):
+        self.delivery.observe("reader", self.v1, event_id="before-compaction")
+        publish(self.store, "publisher.md", NEW, "rev2")
+        self.assertIsNone(handle(self.delivery, {"session_id": "reader", "hook_event_name": "PostCompact"}))
+        # The durable subscription uses the session id. This simulated event tells us
+        # nothing about which original messages actually remain in the model's context.
+        wake = handle(self.delivery, {"session_id": "reader", "hook_event_name": "UserPromptSubmit"})
+        self.assertIn(NEW, wake["hookSpecificOutput"]["additionalContext"])
+        self.assertEqual(self.delivery.pending("different-session"), [])
+
     def test_bounded_batch_exposes_remaining_updates_after_ack(self):
         documents = []
         for index in range(BATCH_SIZE + 1):
