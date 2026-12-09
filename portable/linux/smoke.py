@@ -43,6 +43,8 @@ def wait_until_mounted(mountpoint, server):
 def verify_reads(path, directory, store_path):
     expected_old = (PREFIX + OLD + SUFFIX).encode()
     expected_new = (PREFIX + NEW + SUFFIX).encode()
+    assert os.statvfs(path).f_flag & os.ST_RDONLY
+    assert path.stat().st_size == len(expected_old)
     assert run("cat", path, capture_output=True).stdout == expected_old
     assert run("grep", "-F", "initial shared content", path, capture_output=True).stdout
     detached = directory / "detached.txt"
@@ -54,6 +56,7 @@ def verify_reads(path, directory, store_path):
         run(sys.executable, "-c",
             "import sys; from portable.linux.smoke import advance; advance(sys.argv[1])",
             store_path)
+        assert path.stat().st_size == len(expected_new)
         assert run("cat", path, capture_output=True).stdout == expected_new
         assert run("grep", "-F", "updated shared content", path, capture_output=True).stdout
         assert old_reader.read() == expected_old[12:]

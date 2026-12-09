@@ -4,4 +4,6 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY portable/ /app/portable/
+COPY plugins/global-blocks/filesystem/snapshot.py /app/plugins/global-blocks/filesystem/snapshot.py
+COPY plugins/global-blocks/hooks-handlers/portal_syntax.py /app/plugins/global-blocks/hooks-handlers/portal_syntax.py
 CMD ["python3", "-m", "portable.linux.smoke"]
