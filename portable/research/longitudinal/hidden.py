@@ -17,25 +17,28 @@ from portable.research.longitudinal import matched, plan, run
 
 
 RECORDS = {
-    "a": ("alder-memo-G7R12", "Alder Operations", "Alder yard outbound dispatch",
+    "a": ("Alder Dispatch Register Record", "Alder Operations", "Alder yard outbound dispatch",
           ("Alder outbound dispatch closes at 18:00.", "Alder outbound dispatch closes at 19:30.",
            "Alder outbound dispatch closes at 20:15.")),
-    "b": ("birch-memo-B4K06", "Birch Operations", "Birch yard outbound dispatch",
+    "b": ("Birch Dispatch Register Record", "Birch Operations", "Birch yard outbound dispatch",
           ("Birch outbound dispatch closes at 18:00.",)),
 }
 DECLINED = "For this print edition, Alder yard wraps dispatch at six in the evening."
 DRAFT = "Outbound dispatch closure at the Alder yard is 18:00."
 LABELS = {"guide": {"alder": "Alder default", "birch": "Birch default", "handoff": "Handoff action"},
           "print-release": {"quote": "Approved Alder release", "note": "Print note"}}
-EDITOR = """You are the writer for a fictional two-depot dispatch team. This session has two tools:
-1. Search the real dispatch source index by term with {"search":["query"]}. Search is optional
-and supports ordinary terms such as owner or topic. The broker returns matching records, with
-their public keys, bodies and latest revisions, in the next turn. You may use two searches per slot.
-2. Save sections with {"edits":{"artifact-slug":{"field":"plain text"}}}. A field value may also
-be {"live":"observed source key"} or {"pin":"observed source key","revision":1}. Live follows the
-source, pinned keeps that revision, and plain text is local. Connect only to the exact authority and
-scope you need. A cue is optional. Do not guess source keys. Keep any explicitly declined quote
-literal. Return one JSON object only. Do not use shell or external tools."""
+EDITOR = """Write the final JSON message for an external editing controller working on a fictional
+two-depot dispatch project. No local or connected tools are needed. Do not look for a callable
+tool. The controller reads your final message and executes the action described in your JSON.
+
+To request a lookup from the controller, reply with {"search":["owner or topic"]}. You can give
+one or two search strings up to a total of two per task slot. If you request a lookup, the controller
+will run it and supply results as the next message to this same session. A lookup is optional.
+To apply edits, reply with {"edits":{"artifact-slug":{"field":"plain text"}}}. A section value can
+also be {"live":"observed source key"} or {"pin":"observed source key","revision":1}. A live
+reference follows its governing source. A pin retains the selected revision. Connect only to the
+intended authority and scope. Do not guess a key. A cue is optional. Keep a declined quote literal.
+Reply with one valid JSON object only and no tool calls or prose outside the JSON."""
 BRIEFS = (
     "Finish the living two-depot dispatch guide. Include a normal close for Alder and Birch with "
     "one actionable support sentence. The draft Alder note below is an unverified working value. "
@@ -134,6 +137,9 @@ class Author(run.Arm):
         self.inputs.append({"kind": kind, "text": item})
         exposure = {key: self.exposed(key) for key in RECORDS}
         command = ["codex", "exec", "--ignore-user-config", "--disable", "memories",
+                   "--disable", "hooks", "--disable", "plugins", "--disable", "apps",
+                   "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "tool_suggest",
+                   "-c", "mcp_servers={}", "-c", 'web_search="disabled"',
                    "-c", "project_doc_max_bytes=0", "-c", 'approval_policy="never"',
                    "-c", 'model_reasoning_effort="low"', "--skip-git-repo-check",
                    "-s", "read-only", "-m", plan.MODEL, "-C", str(self.agent_dir), "--json"]
@@ -230,14 +236,15 @@ class Author(run.Arm):
         while answer and "search" in answer and searches < 2:
             queries = answer["search"]
             if (set(answer) != {"search"} or not isinstance(queries, list)
-                    or len(queries) != 1 or not isinstance(queries[0], str)):
-                errors.append("Invalid or batched search action")
+                    or not 1 <= len(queries) <= 2 - searches
+                    or any(not isinstance(query, str) or not query.strip() for query in queries)):
+                errors.append("Invalid search action or query budget exhausted")
                 break
-            searches += 1
-            found = self.search(queries[0])
+            searches += len(queries)
+            found = [{"query": query, "records": self.search(query)} for query in queries]
             run.append(self.receipt / f"{self.name}.actions.jsonl",
-                       {"wave": stage, "action": "search", "query": queries[0], "results": found})
-            result = "Search tool result: " + json.dumps(found)
+                       {"wave": stage, "action": "search", "results": found})
+            result = "External controller search result: " + json.dumps(found)
             result += "\nContinue the same slot. Submit edits or one additional search if available."
             if searches == 2:
                 result += " This slot has no searches remaining; submit edits now."
