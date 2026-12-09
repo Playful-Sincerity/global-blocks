@@ -2,6 +2,8 @@
 
 ## 8 December 2026 · Mounted writes, an internet source and authoring agents
 
+[Open the visual record of the hosted and agent trials](evidence/connected-files.html).
+
 A fictional observatory moved its opening from Thursday to Friday. A real HTTPS publisher changed the source. A background resolver fetched the update and an unmodified Linux reader reopened Friday. The Mac mirror also resolved Friday. An already-open reader kept Thursday, as did a separately downloaded file. Disconnecting networking at the container level returned a labeled v1 cache. A downloaded copy edited to Monday retained its text and compared against both Thursday and Friday.
 
 ~~~mermaid
@@ -23,6 +25,8 @@ flowchart LR
 | What can run directly on a Mac? | System Vim replaced the inode of a local working copy. Explicit publish updated a second live document. The native FSKit extension remains a separate deliverable. [Host report](research/platform-validation.md). |
 | Can a model choose different relationships for identical text? | A bounded writing agent used its actual write reminder and three Jev choices. Updating the source changed the live visitor guide. Signed minutes and independent dialogue retained Thursday. [Recorded actions](evidence/decision-actions.json). |
 | Is source matching the same as deciding to share? | In ten synthetic cases the lexical shortlist found three of four valid existing sources. Jev matched all three retrieved positives, an exact baseline matched two. Both got eight of ten final suggestions right. [Per-case results](research/blockify.md). |
+
+**Buried context.** In 12 code-writing trials, Sol recalled the correct value in every case and included the block ID in none. A separate writing trial offered plain text and a live reference as actual authoring options. In a two-by-two comparison of near versus buried placement and retrieved versus placebo reminders, each cell passed 2/2. The dispatcher wrote the chosen parts to real temporary stores. In all eight, a subsequent source update changed the schedule and preserved an independently owned sentence. These prompts explicitly taught the authoring options and described a maintained brief. Roughly 5,800 user-input tokens and two fixtures per condition leave natural reuse rates in a large digital core unresolved. [Code-writing receipts](research/context_receipt.json) · [Authoring receipts](research/context_authoring_receipt.json).
 
 The synthetic source was hosted as an unlisted Gist with the owner's approval. Publication used GitHub's existing credentials. Consumers used anonymous HTTPS. A publisher-independent remote conditional write remains future work. Ordinary readers need no agent plugin.
 
