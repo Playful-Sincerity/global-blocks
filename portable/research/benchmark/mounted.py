@@ -35,7 +35,7 @@ def replace_file(path, data):
     os.replace(temporary, path)
 
 
-def run_size(root, size, rounds):
+def run_size(root, size, rounds, reader):
     plain = root / "ordinary"
     mount = root / "mounted"
     plain.mkdir()
@@ -67,7 +67,8 @@ def run_size(root, size, rounds):
             assert saved.updated_block == (SOURCE, revision)
 
     results = []
-    with mounted(store.path, mount, shutil.which("fusermount")):
+    module = "portable.research.benchmark.reused_reader" if reader == "reused" else "portable.linux.mount"
+    with mounted(store.path, mount, shutil.which("fusermount"), module=module):
         revision = 1
         for reads in [1, 16, size]:
             for pair in range(rounds):
@@ -101,16 +102,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sizes", type=int, nargs="+", default=[32,256,1024])
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--reader", choices=("original", "reused"), default="original")
     args = parser.parse_args()
     if not __debug__ or args.rounds < 1 or any(n <= 16 or n % 8 for n in args.sizes):
         parser.error("Use normal Python, positive rounds, and multiples of eight greater than 16")
     rows = []
     for size in args.sizes:
         with TemporaryDirectory(prefix="gb-mounted-bench-") as directory:
-            rows.extend(run_size(Path(directory),size,args.rounds))
+            rows.extend(run_size(Path(directory),size,args.rounds,args.reader))
     print(json.dumps(dict(system=platform.uname()._replace(node="container")._asdict(),
                           python=platform.python_version(), sqlite=sqlite3.sqlite_version,
-                          rounds=args.rounds, rows=rows), indent=2))
+                          rounds=args.rounds, reader=args.reader, rows=rows), indent=2))
 
 
 if __name__ == "__main__":

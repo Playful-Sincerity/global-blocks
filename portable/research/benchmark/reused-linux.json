@@ -1,0 +1,844 @@
+{
+  "system": {
+    "system": "Linux",
+    "node": "container",
+    "release": "7.0.14-linuxkit",
+    "version": "#1 SMP PREEMPT Sun Sep 20 16:14:09 UTC 2026",
+    "machine": "aarch64",
+    "processor": ""
+  },
+  "python": "3.11.2",
+  "sqlite": "3.40.1",
+  "rounds": 3,
+  "reader": "reused",
+  "rows": [
+    {
+      "arm": "ordinary",
+      "files": 32,
+      "opened": 1,
+      "pair": 0,
+      "revision": 2,
+      "order": 0,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 1189250,
+      "open_read_ns": 17833
+    },
+    {
+      "arm": "blocks",
+      "files": 32,
+      "opened": 1,
+      "pair": 0,
+      "revision": 2,
+      "order": 1,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 3356375,
+      "open_read_ns": 850250
+    },
+    {
+      "arm": "blocks",
+      "files": 32,
+      "opened": 1,
+      "pair": 1,
+      "revision": 3,
+      "order": 0,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 1749292,
+      "open_read_ns": 452750
+    },
+    {
+      "arm": "ordinary",
+      "files": 32,
+      "opened": 1,
+      "pair": 1,
+      "revision": 3,
+      "order": 1,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 816625,
+      "open_read_ns": 13750
+    },
+    {
+      "arm": "ordinary",
+      "files": 32,
+      "opened": 1,
+      "pair": 2,
+      "revision": 4,
+      "order": 0,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 757667,
+      "open_read_ns": 13375
+    },
+    {
+      "arm": "blocks",
+      "files": 32,
+      "opened": 1,
+      "pair": 2,
+      "revision": 4,
+      "order": 1,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 1842250,
+      "open_read_ns": 410792
+    },
+    {
+      "arm": "blocks",
+      "files": 32,
+      "opened": 16,
+      "pair": 0,
+      "revision": 5,
+      "order": 0,
+      "verified": 16,
+      "modes": {
+        "live": 13,
+        "local": 2,
+        "pin": 1
+      },
+      "publish_ns": 1529417,
+      "open_read_ns": 4034250
+    },
+    {
+      "arm": "ordinary",
+      "files": 32,
+      "opened": 16,
+      "pair": 0,
+      "revision": 5,
+      "order": 1,
+      "verified": 16,
+      "modes": {
+        "live": 13,
+        "local": 2,
+        "pin": 1
+      },
+      "publish_ns": 801250,
+      "open_read_ns": 74166
+    },
+    {
+      "arm": "ordinary",
+      "files": 32,
+      "opened": 16,
+      "pair": 1,
+      "revision": 6,
+      "order": 0,
+      "verified": 16,
+      "modes": {
+        "live": 11,
+        "local": 3,
+        "pin": 2
+      },
+      "publish_ns": 727750,
+      "open_read_ns": 74333
+    },
+    {
+      "arm": "blocks",
+      "files": 32,
+      "opened": 16,
+      "pair": 1,
+      "revision": 6,
+      "order": 1,
+      "verified": 16,
+      "modes": {
+        "live": 11,
+        "local": 3,
+        "pin": 2
+      },
+      "publish_ns": 1728167,
+      "open_read_ns": 3688083
+    },
+    {
+      "arm": "blocks",
+      "files": 32,
+      "opened": 16,
+      "pair": 2,
+      "revision": 7,
+      "order": 0,
+      "verified": 16,
+      "modes": {
+        "live": 13,
+        "local": 1,
+        "pin": 2
+      },
+      "publish_ns": 1561667,
+      "open_read_ns": 3449875
+    },
+    {
+      "arm": "ordinary",
+      "files": 32,
+      "opened": 16,
+      "pair": 2,
+      "revision": 7,
+      "order": 1,
+      "verified": 16,
+      "modes": {
+        "live": 13,
+        "local": 1,
+        "pin": 2
+      },
+      "publish_ns": 788917,
+      "open_read_ns": 72250
+    },
+    {
+      "arm": "ordinary",
+      "files": 32,
+      "opened": 32,
+      "pair": 0,
+      "revision": 8,
+      "order": 0,
+      "verified": 32,
+      "modes": {
+        "live": 24,
+        "pin": 4,
+        "local": 4
+      },
+      "publish_ns": 903333,
+      "open_read_ns": 130042
+    },
+    {
+      "arm": "blocks",
+      "files": 32,
+      "opened": 32,
+      "pair": 0,
+      "revision": 8,
+      "order": 1,
+      "verified": 32,
+      "modes": {
+        "live": 24,
+        "pin": 4,
+        "local": 4
+      },
+      "publish_ns": 1891750,
+      "open_read_ns": 7736417
+    },
+    {
+      "arm": "blocks",
+      "files": 32,
+      "opened": 32,
+      "pair": 1,
+      "revision": 9,
+      "order": 0,
+      "verified": 32,
+      "modes": {
+        "live": 24,
+        "pin": 4,
+        "local": 4
+      },
+      "publish_ns": 1653167,
+      "open_read_ns": 6489375
+    },
+    {
+      "arm": "ordinary",
+      "files": 32,
+      "opened": 32,
+      "pair": 1,
+      "revision": 9,
+      "order": 1,
+      "verified": 32,
+      "modes": {
+        "live": 24,
+        "pin": 4,
+        "local": 4
+      },
+      "publish_ns": 850792,
+      "open_read_ns": 129667
+    },
+    {
+      "arm": "ordinary",
+      "files": 32,
+      "opened": 32,
+      "pair": 2,
+      "revision": 10,
+      "order": 0,
+      "verified": 32,
+      "modes": {
+        "live": 24,
+        "pin": 4,
+        "local": 4
+      },
+      "publish_ns": 730792,
+      "open_read_ns": 124625
+    },
+    {
+      "arm": "blocks",
+      "files": 32,
+      "opened": 32,
+      "pair": 2,
+      "revision": 10,
+      "order": 1,
+      "verified": 32,
+      "modes": {
+        "live": 24,
+        "pin": 4,
+        "local": 4
+      },
+      "publish_ns": 3307583,
+      "open_read_ns": 8219584
+    },
+    {
+      "arm": "ordinary",
+      "files": 256,
+      "opened": 1,
+      "pair": 0,
+      "revision": 2,
+      "order": 0,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 6531250,
+      "open_read_ns": 18166
+    },
+    {
+      "arm": "blocks",
+      "files": 256,
+      "opened": 1,
+      "pair": 0,
+      "revision": 2,
+      "order": 1,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 2188208,
+      "open_read_ns": 710417
+    },
+    {
+      "arm": "blocks",
+      "files": 256,
+      "opened": 1,
+      "pair": 1,
+      "revision": 3,
+      "order": 0,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 1707083,
+      "open_read_ns": 419167
+    },
+    {
+      "arm": "ordinary",
+      "files": 256,
+      "opened": 1,
+      "pair": 1,
+      "revision": 3,
+      "order": 1,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 6234042,
+      "open_read_ns": 16708
+    },
+    {
+      "arm": "ordinary",
+      "files": 256,
+      "opened": 1,
+      "pair": 2,
+      "revision": 4,
+      "order": 0,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 6214000,
+      "open_read_ns": 19416
+    },
+    {
+      "arm": "blocks",
+      "files": 256,
+      "opened": 1,
+      "pair": 2,
+      "revision": 4,
+      "order": 1,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 5663000,
+      "open_read_ns": 495750
+    },
+    {
+      "arm": "blocks",
+      "files": 256,
+      "opened": 16,
+      "pair": 0,
+      "revision": 5,
+      "order": 0,
+      "verified": 16,
+      "modes": {
+        "local": 1,
+        "live": 12,
+        "pin": 3
+      },
+      "publish_ns": 2694375,
+      "open_read_ns": 4360833
+    },
+    {
+      "arm": "ordinary",
+      "files": 256,
+      "opened": 16,
+      "pair": 0,
+      "revision": 5,
+      "order": 1,
+      "verified": 16,
+      "modes": {
+        "local": 1,
+        "live": 12,
+        "pin": 3
+      },
+      "publish_ns": 6465584,
+      "open_read_ns": 83000
+    },
+    {
+      "arm": "ordinary",
+      "files": 256,
+      "opened": 16,
+      "pair": 1,
+      "revision": 6,
+      "order": 0,
+      "verified": 16,
+      "modes": {
+        "live": 11,
+        "pin": 2,
+        "local": 3
+      },
+      "publish_ns": 6297417,
+      "open_read_ns": 90583
+    },
+    {
+      "arm": "blocks",
+      "files": 256,
+      "opened": 16,
+      "pair": 1,
+      "revision": 6,
+      "order": 1,
+      "verified": 16,
+      "modes": {
+        "live": 11,
+        "pin": 2,
+        "local": 3
+      },
+      "publish_ns": 9792625,
+      "open_read_ns": 3417500
+    },
+    {
+      "arm": "blocks",
+      "files": 256,
+      "opened": 16,
+      "pair": 2,
+      "revision": 7,
+      "order": 0,
+      "verified": 16,
+      "modes": {
+        "local": 4,
+        "live": 11,
+        "pin": 1
+      },
+      "publish_ns": 1563625,
+      "open_read_ns": 3283125
+    },
+    {
+      "arm": "ordinary",
+      "files": 256,
+      "opened": 16,
+      "pair": 2,
+      "revision": 7,
+      "order": 1,
+      "verified": 16,
+      "modes": {
+        "local": 4,
+        "live": 11,
+        "pin": 1
+      },
+      "publish_ns": 6176625,
+      "open_read_ns": 79792
+    },
+    {
+      "arm": "ordinary",
+      "files": 256,
+      "opened": 256,
+      "pair": 0,
+      "revision": 8,
+      "order": 0,
+      "verified": 256,
+      "modes": {
+        "live": 192,
+        "pin": 32,
+        "local": 32
+      },
+      "publish_ns": 6463709,
+      "open_read_ns": 1090708
+    },
+    {
+      "arm": "blocks",
+      "files": 256,
+      "opened": 256,
+      "pair": 0,
+      "revision": 8,
+      "order": 1,
+      "verified": 256,
+      "modes": {
+        "live": 192,
+        "pin": 32,
+        "local": 32
+      },
+      "publish_ns": 2568334,
+      "open_read_ns": 74435958
+    },
+    {
+      "arm": "blocks",
+      "files": 256,
+      "opened": 256,
+      "pair": 1,
+      "revision": 9,
+      "order": 0,
+      "verified": 256,
+      "modes": {
+        "live": 192,
+        "pin": 32,
+        "local": 32
+      },
+      "publish_ns": 1886208,
+      "open_read_ns": 78298917
+    },
+    {
+      "arm": "ordinary",
+      "files": 256,
+      "opened": 256,
+      "pair": 1,
+      "revision": 9,
+      "order": 1,
+      "verified": 256,
+      "modes": {
+        "live": 192,
+        "pin": 32,
+        "local": 32
+      },
+      "publish_ns": 11062167,
+      "open_read_ns": 2013542
+    },
+    {
+      "arm": "ordinary",
+      "files": 256,
+      "opened": 256,
+      "pair": 2,
+      "revision": 10,
+      "order": 0,
+      "verified": 256,
+      "modes": {
+        "live": 192,
+        "pin": 32,
+        "local": 32
+      },
+      "publish_ns": 7104750,
+      "open_read_ns": 1056625
+    },
+    {
+      "arm": "blocks",
+      "files": 256,
+      "opened": 256,
+      "pair": 2,
+      "revision": 10,
+      "order": 1,
+      "verified": 256,
+      "modes": {
+        "live": 192,
+        "pin": 32,
+        "local": 32
+      },
+      "publish_ns": 2484750,
+      "open_read_ns": 84759125
+    },
+    {
+      "arm": "ordinary",
+      "files": 1024,
+      "opened": 1,
+      "pair": 0,
+      "revision": 2,
+      "order": 0,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 25456167,
+      "open_read_ns": 18750
+    },
+    {
+      "arm": "blocks",
+      "files": 1024,
+      "opened": 1,
+      "pair": 0,
+      "revision": 2,
+      "order": 1,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 5504166,
+      "open_read_ns": 817250
+    },
+    {
+      "arm": "blocks",
+      "files": 1024,
+      "opened": 1,
+      "pair": 1,
+      "revision": 3,
+      "order": 0,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 1904584,
+      "open_read_ns": 285625
+    },
+    {
+      "arm": "ordinary",
+      "files": 1024,
+      "opened": 1,
+      "pair": 1,
+      "revision": 3,
+      "order": 1,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 25485792,
+      "open_read_ns": 17333
+    },
+    {
+      "arm": "ordinary",
+      "files": 1024,
+      "opened": 1,
+      "pair": 2,
+      "revision": 4,
+      "order": 0,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 25301916,
+      "open_read_ns": 17875
+    },
+    {
+      "arm": "blocks",
+      "files": 1024,
+      "opened": 1,
+      "pair": 2,
+      "revision": 4,
+      "order": 1,
+      "verified": 1,
+      "modes": {
+        "live": 1
+      },
+      "publish_ns": 15761333,
+      "open_read_ns": 350542
+    },
+    {
+      "arm": "blocks",
+      "files": 1024,
+      "opened": 16,
+      "pair": 0,
+      "revision": 5,
+      "order": 0,
+      "verified": 16,
+      "modes": {
+        "live": 10,
+        "local": 4,
+        "pin": 2
+      },
+      "publish_ns": 1692833,
+      "open_read_ns": 3797584
+    },
+    {
+      "arm": "ordinary",
+      "files": 1024,
+      "opened": 16,
+      "pair": 0,
+      "revision": 5,
+      "order": 1,
+      "verified": 16,
+      "modes": {
+        "live": 10,
+        "local": 4,
+        "pin": 2
+      },
+      "publish_ns": 24698125,
+      "open_read_ns": 88166
+    },
+    {
+      "arm": "ordinary",
+      "files": 1024,
+      "opened": 16,
+      "pair": 1,
+      "revision": 6,
+      "order": 0,
+      "verified": 16,
+      "modes": {
+        "live": 10,
+        "local": 5,
+        "pin": 1
+      },
+      "publish_ns": 24744000,
+      "open_read_ns": 92709
+    },
+    {
+      "arm": "blocks",
+      "files": 1024,
+      "opened": 16,
+      "pair": 1,
+      "revision": 6,
+      "order": 1,
+      "verified": 16,
+      "modes": {
+        "live": 10,
+        "local": 5,
+        "pin": 1
+      },
+      "publish_ns": 10670583,
+      "open_read_ns": 3477750
+    },
+    {
+      "arm": "blocks",
+      "files": 1024,
+      "opened": 16,
+      "pair": 2,
+      "revision": 7,
+      "order": 0,
+      "verified": 16,
+      "modes": {
+        "live": 12,
+        "local": 2,
+        "pin": 2
+      },
+      "publish_ns": 1706333,
+      "open_read_ns": 3378708
+    },
+    {
+      "arm": "ordinary",
+      "files": 1024,
+      "opened": 16,
+      "pair": 2,
+      "revision": 7,
+      "order": 1,
+      "verified": 16,
+      "modes": {
+        "live": 12,
+        "local": 2,
+        "pin": 2
+      },
+      "publish_ns": 29000000,
+      "open_read_ns": 108916
+    },
+    {
+      "arm": "ordinary",
+      "files": 1024,
+      "opened": 1024,
+      "pair": 0,
+      "revision": 8,
+      "order": 0,
+      "verified": 1024,
+      "modes": {
+        "live": 768,
+        "pin": 128,
+        "local": 128
+      },
+      "publish_ns": 27127708,
+      "open_read_ns": 4125209
+    },
+    {
+      "arm": "blocks",
+      "files": 1024,
+      "opened": 1024,
+      "pair": 0,
+      "revision": 8,
+      "order": 1,
+      "verified": 1024,
+      "modes": {
+        "live": 768,
+        "pin": 128,
+        "local": 128
+      },
+      "publish_ns": 10491125,
+      "open_read_ns": 282736625
+    },
+    {
+      "arm": "blocks",
+      "files": 1024,
+      "opened": 1024,
+      "pair": 1,
+      "revision": 9,
+      "order": 0,
+      "verified": 1024,
+      "modes": {
+        "live": 768,
+        "pin": 128,
+        "local": 128
+      },
+      "publish_ns": 2007042,
+      "open_read_ns": 286639291
+    },
+    {
+      "arm": "ordinary",
+      "files": 1024,
+      "opened": 1024,
+      "pair": 1,
+      "revision": 9,
+      "order": 1,
+      "verified": 1024,
+      "modes": {
+        "live": 768,
+        "pin": 128,
+        "local": 128
+      },
+      "publish_ns": 23516625,
+      "open_read_ns": 3994042
+    },
+    {
+      "arm": "ordinary",
+      "files": 1024,
+      "opened": 1024,
+      "pair": 2,
+      "revision": 10,
+      "order": 0,
+      "verified": 1024,
+      "modes": {
+        "live": 768,
+        "pin": 128,
+        "local": 128
+      },
+      "publish_ns": 26996375,
+      "open_read_ns": 4052542
+    },
+    {
+      "arm": "blocks",
+      "files": 1024,
+      "opened": 1024,
+      "pair": 2,
+      "revision": 10,
+      "order": 1,
+      "verified": 1024,
+      "modes": {
+        "live": 768,
+        "pin": 128,
+        "local": 128
+      },
+      "publish_ns": 11514709,
+      "open_read_ns": 285754458
+    }
+  ]
+}

@@ -43,9 +43,9 @@ def wait_until_mounted(mountpoint, server):
 
 
 @contextmanager
-def mounted(store_path, mountpoint, fusermount, *options):
+def mounted(store_path, mountpoint, fusermount, *options, module="portable.linux.mount"):
     server = subprocess.Popen([
-        sys.executable, "-m", "portable.linux.mount", store_path, mountpoint, *options,
+        sys.executable, "-m", module, store_path, mountpoint, *options,
     ])
     try:
         wait_until_mounted(mountpoint, server)
@@ -124,7 +124,7 @@ def verify_reads(path, connected, directory, store_path):
     print("Verified mounted cat, grep, cp, detached bytes, connected revisions, and a held descriptor.")
 
 
-def main():
+def main(module="portable.linux.mount"):
     if sys.platform != "linux" or not Path("/dev/fuse").is_char_device():
         raise SystemExit("Requires Linux with /dev/fuse exposed to the test process.")
     fusermount = shutil.which("fusermount")
@@ -150,8 +150,8 @@ def main():
         path = mountpoint / PROOF
         assert not path.exists()
 
-        with mounted(store_path, mountpoint, fusermount), mounted(
-            store_path, connectedpoint, fusermount, "--connected"
+        with mounted(store_path, mountpoint, fusermount, module=module), mounted(
+            store_path, connectedpoint, fusermount, "--connected", module=module
         ):
             assert set(os.listdir(mountpoint)) == {
                 PROOF, "editor", "@id-nested%2Fnote.md", "@id-..", "@id-%40id-..",

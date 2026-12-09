@@ -103,7 +103,7 @@ class Documents(Operations):
         return 0
 
 
-def main():
+def main(store_factory=Store):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("store", type=Path, help="existing portable store")
     parser.add_argument("mountpoint", type=Path, help="empty mount directory")
@@ -115,7 +115,7 @@ def main():
         parser.error("the mountpoint must be an empty directory")
 
     FUSE(
-        Documents(Store(args.store), connected=args.connected),
+        Documents(store_factory(args.store), connected=args.connected),
         str(args.mountpoint),
         raw_fi=True,
         foreground=True,

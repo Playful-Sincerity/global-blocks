@@ -1,6 +1,6 @@
 # Acceptance and evidence
 
-Reviewed 8 December 2026 (Pacific time). This is the acceptance ledger for the standalone filesystem project. The prototype is available on an open draft branch and as a local source ZIP for review. The pinned CI receipt covers `166e124`: Ubuntu, macOS and Windows each passed the 30-test portable suite and demo, and the Ubuntu filesystem job passed both real FUSE smoke tests. A separate local run passed the same 30 tests on macOS. The draft, source ZIP and CI runs do not establish product distribution or native desktop installation. [Draft PR #1](https://github.com/Playful-Sincerity/global-blocks/pull/1) · [Actions run 48254676653](https://github.com/Playful-Sincerity/global-blocks/actions/runs/48254676653)
+The review prototype at `95dae7b` passed 36 portable tests and the demo on Ubuntu, macOS and Windows. Its fourth CI job exercised real read-only and writable Linux FUSE mounts, including a replay of five agent-authored files. The earlier 30-test run covered `166e124`. Both are source-prototype receipts. Native desktop installation and product distribution have separate acceptance tests below. [Draft PR #1](https://github.com/Playful-Sincerity/global-blocks/pull/1) · [36-test CI run](https://github.com/Playful-Sincerity/global-blocks/actions/runs/48256652233) · [Historical 30-test run](https://github.com/Playful-Sincerity/global-blocks/actions/runs/48254676653)
 
 ## Files, history and recovery
 
