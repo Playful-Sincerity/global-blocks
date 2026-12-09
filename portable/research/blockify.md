@@ -36,6 +36,16 @@ The useful gain here is finding an equivalent source already in the shortlist. T
 
 ## Reproduce
 
+Preview statements in your own explicitly named Markdown files against the current heads of a local store:
+
+```sh
+python3 -B -m portable.research.blockify_preview path/to/store.sqlite manual.md checklist.md
+```
+
+The JSON reports the filename, line number, exact-text or lexical candidates, block revisions, repetition across distinct input files, and review flags. The preview uses punctuation-ended lines and skips common Markdown markup and existing connected occurrences. A file with invalid UTF-8 or damaged snapshot boundaries appears under `skipped_files`. Repetition uses explicit signals such as schedules, policy language, or recurring periods. The same wording can have different owners, and lexical overlap can include contradictory text. Review the owner, scope, polarity, and intent before linking. Zero lexical coverage calls for broader search. The command uses a read-only SQLite connection and outputs locally to stdout.
+
+Replay the synthetic decision experiment with these commands.
+
 ```sh
 python3 -B portable/research/blockify.py --receipt portable/research/blockify.receipt.json
 python3 -B portable/research/blockify.py | python3 /Users/wisdomhappy/claude-system/scripts/jev.py --request -
