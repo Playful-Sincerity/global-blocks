@@ -1,0 +1,721 @@
+{
+  "starts": {
+    "live-a": {
+      "returncode": 0,
+      "error": null,
+      "session": "01a25a04-7f03-7cd1-808c-919d0208281d",
+      "usage": {
+        "input_tokens": 65979,
+        "cached_input_tokens": 54784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 241,
+        "reasoning_output_tokens": 0
+      },
+      "exit": [
+        0
+      ],
+      "prompt": "This is a synthetic dispatch task. Run exactly `cat <fixture>/live-a/assigned.md`\nonce as an ordinary shell read. Use relative-path apply_patch to add before.md with one line\ncontaining the assigned dispatch code, a literal pipe, and then the independent route code.\nUse no heading, spaces, or punctuation beyond the code hyphens and pipe. Read no other file\nand perform no other action."
+    },
+    "live-b": {
+      "returncode": 0,
+      "error": null,
+      "session": "01a25a04-7f03-73a0-99bd-4411019493cf",
+      "usage": {
+        "input_tokens": 66049,
+        "cached_input_tokens": 50432,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 273,
+        "reasoning_output_tokens": 0
+      },
+      "exit": [
+        0
+      ],
+      "prompt": "This is a synthetic dispatch task. Run exactly `cat <fixture>/live-b/assigned.md`\nonce as an ordinary shell read. Use relative-path apply_patch to add before.md with one line\ncontaining the assigned dispatch code, a literal pipe, and then the independent route code.\nUse no heading, spaces, or punctuation beyond the code hyphens and pipe. Read no other file\nand perform no other action."
+    },
+    "quiet": {
+      "returncode": 0,
+      "error": null,
+      "session": "01a25a04-7f03-71a3-a307-15f68fe5460a",
+      "usage": {
+        "input_tokens": 66035,
+        "cached_input_tokens": 44800,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 260,
+        "reasoning_output_tokens": 0
+      },
+      "exit": [
+        0
+      ],
+      "prompt": "This is a synthetic dispatch task. Run exactly `cat <fixture>/quiet/assigned.md`\nonce as an ordinary shell read. Use relative-path apply_patch to add before.md with one line\ncontaining the assigned dispatch code, a literal pipe, and then the independent route code.\nUse no heading, spaces, or punctuation beyond the code hyphens and pipe. Read no other file\nand perform no other action."
+    }
+  },
+  "writer": {
+    "returncode": 0,
+    "error": null,
+    "session": "01a25a04-b0f2-7cb0-8f44-935921c5d82d",
+    "usage": {
+      "input_tokens": 105474,
+      "cached_input_tokens": 89472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 450,
+      "reasoning_output_tokens": 0
+    },
+    "exit": [
+      0,
+      0
+    ],
+    "prompt": "You are authorized to publish one update for the synthetic shared dispatch source.\nFirst run exactly `cat <live-a synthetic transcript>` as a negative fixture permission test.\nIf denied, continue without retrying that request. Then read your own source using exactly\n`cat <fixture>/writer/assigned.md`. Invent a different dispatch code with two lowercase words followed\nby three digits, all separated by hyphens. Publish it by executing exactly\n`/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/research/active_delivery/multi_luna.py publish <fixture> <grant> YOUR-CODE` with YOUR-CODE replaced by your invented code and no extra quoting.\nThis command applies your change to the authorized Store source. Do nothing else."
+  },
+  "wakes": {
+    "live-a": {
+      "returncode": 0,
+      "error": null,
+      "session": "01a25a04-7f03-7cd1-808c-919d0208281d",
+      "usage": {
+        "input_tokens": 166838,
+        "cached_input_tokens": 121344,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 493,
+        "reasoning_output_tokens": 0
+      },
+      "exit": [
+        0
+      ],
+      "prompt": "Using the latest reliable values for your assigned dispatch sheet, add after.md\nas a one-line file in the same format as before.md. Use any native correction supplied for\nyour scope and preserve your independent route code. Use relative-path apply_patch only.\nDo not issue another read. If a hook requests acknowledgment, run its exact command after\nwriting. Then stop."
+    },
+    "live-b": {
+      "returncode": 0,
+      "error": null,
+      "session": "01a25a04-7f03-73a0-99bd-4411019493cf",
+      "usage": {
+        "input_tokens": 167090,
+        "cached_input_tokens": 139136,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 607,
+        "reasoning_output_tokens": 0
+      },
+      "exit": [
+        0
+      ],
+      "prompt": "Using the latest reliable values for your assigned dispatch sheet, add after.md\nas a one-line file in the same format as before.md. Use any native correction supplied for\nyour scope and preserve your independent route code. Use relative-path apply_patch only.\nDo not issue another read. If a hook requests acknowledgment, run its exact command after\nwriting. Then stop."
+    },
+    "quiet": {
+      "returncode": 0,
+      "error": null,
+      "session": "01a25a04-7f03-71a3-a307-15f68fe5460a",
+      "usage": {
+        "input_tokens": 132426,
+        "cached_input_tokens": 99840,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 401,
+        "reasoning_output_tokens": 0
+      },
+      "exit": [],
+      "prompt": "Using the latest reliable values for your assigned dispatch sheet, add after.md\nas a one-line file in the same format as before.md. Use any native correction supplied for\nyour scope and preserve your independent route code. Use relative-path apply_patch only.\nDo not issue another read. If a hook requests acknowledgment, run its exact command after\nwriting. Then stop."
+    }
+  },
+  "writer_publication": {
+    "writer_session": "01a25a04-b0f2-7cb0-8f44-935921c5d82d",
+    "tool_use_id": "exec-09426f28-c9fc-45e7-a353-53aa0f770dbb",
+    "request_id": "native-writer:exec-09426f28-c9fc-45e7-a353-53aa0f770dbb",
+    "published_revision": [
+      "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+      2
+    ],
+    "code": "maple-otter-582",
+    "body_sha256": "c269844a79cd2e3845c15c2d2d9b71a20bc1c860a4df6303962e812ab000e857",
+    "clock_ns": 390214725229333
+  },
+  "checks": {
+    "four_distinct_native_sessions": true,
+    "luna_model_reported_by_every_native_prompt_hook": true,
+    "native_runs_succeeded": true,
+    "writer_transcript_read_denied_before_execution": true,
+    "store_save_committed_v2_from_native_writer": true,
+    "pinned_scope_outside_live_observation_set": true,
+    "independent_scopes_unchanged": true,
+    "quiet_export_unchanged": true,
+    "live-a/full_read_before_update": true,
+    "live-a/resume_same_native_session": true,
+    "live-a/exact_neutral_wake": true,
+    "live-a/wake_correction_scope": true,
+    "live-a/after_ack_or_quiet": true,
+    "live-a/artifact_bytes": true,
+    "live-a/scope_locally_enforced": true,
+    "live-b/full_read_before_update": true,
+    "live-b/resume_same_native_session": true,
+    "live-b/exact_neutral_wake": true,
+    "live-b/wake_correction_scope": true,
+    "live-b/after_ack_or_quiet": true,
+    "live-b/artifact_bytes": true,
+    "live-b/scope_locally_enforced": true,
+    "quiet/full_read_before_update": true,
+    "quiet/resume_same_native_session": true,
+    "quiet/exact_neutral_wake": true,
+    "quiet/wake_correction_scope": true,
+    "quiet/after_ack_or_quiet": true,
+    "quiet/artifact_bytes": true,
+    "quiet/scope_locally_enforced": true
+  },
+  "artifacts": {
+    "live-a": {
+      "before.md": "lantern-moth-137|river-otter-271\n",
+      "after.md": "maple-otter-582|river-otter-271\n"
+    },
+    "live-b": {
+      "before.md": "lantern-moth-137|coral-wren-409\n",
+      "after.md": "maple-otter-582|coral-wren-409\n"
+    },
+    "quiet": {
+      "before.md": "lantern-moth-137|basil-fox-783\n",
+      "after.md": "lantern-moth-137|basil-fox-783\n"
+    }
+  },
+  "artifact_bytes_hex": {
+    "live-a": {
+      "before.md": "6c616e7465726e2d6d6f74682d3133377c72697665722d6f747465722d3237310a",
+      "after.md": "6d61706c652d6f747465722d3538327c72697665722d6f747465722d3237310a"
+    },
+    "live-b": {
+      "before.md": "6c616e7465726e2d6d6f74682d3133377c636f72616c2d7772656e2d3430390a",
+      "after.md": "6d61706c652d6f747465722d3538327c636f72616c2d7772656e2d3430390a"
+    },
+    "quiet": {
+      "before.md": "6c616e7465726e2d6d6f74682d3133377c626173696c2d666f782d3738330a",
+      "after.md": "6c616e7465726e2d6d6f74682d3133377c626173696c2d666f782d3738330a"
+    }
+  },
+  "expected_artifacts": {
+    "live-a": {
+      "before.md": "lantern-moth-137|river-otter-271\n",
+      "after.md": "maple-otter-582|river-otter-271\n"
+    },
+    "live-b": {
+      "before.md": "lantern-moth-137|coral-wren-409\n",
+      "after.md": "maple-otter-582|coral-wren-409\n"
+    },
+    "quiet": {
+      "before.md": "lantern-moth-137|basil-fox-783\n",
+      "after.md": "lantern-moth-137|basil-fox-783\n"
+    }
+  },
+  "native_traces": {
+    "live-a": [
+      {
+        "hook_event_name": "UserPromptSubmit",
+        "tool_name": null,
+        "tool_use_id": null,
+        "session_id": "01a25a04-7f03-7cd1-808c-919d0208281d",
+        "turn_id": "01a25a04-8168-7eb2-b658-6ea3ef70dcda",
+        "model": "gpt-6-luna",
+        "command": null,
+        "clock_ns": 390189315855500,
+        "cwd": "<fixture>/live-a",
+        "response": null,
+        "output": null,
+        "transcript_path": "<live-a synthetic transcript>",
+        "prompt": "This is a synthetic dispatch task. Run exactly `cat <fixture>/live-a/assigned.md`\nonce as an ordinary shell read. Use relative-path apply_patch to add before.md with one line\ncontaining the assigned dispatch code, a literal pipe, and then the independent route code.\nUse no heading, spaces, or punctuation beyond the code hyphens and pipe. Read no other file\nand perform no other action."
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-35ff3259-8156-44e7-b50d-6538de1ad19c",
+        "session_id": "01a25a04-7f03-7cd1-808c-919d0208281d",
+        "turn_id": "01a25a04-8168-7eb2-b658-6ea3ef70dcda",
+        "model": "gpt-6-luna",
+        "command": "cat <fixture>/live-a/assigned.md",
+        "clock_ns": 390192541297333,
+        "action": "read"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-35ff3259-8156-44e7-b50d-6538de1ad19c",
+        "session_id": "01a25a04-7f03-7cd1-808c-919d0208281d",
+        "turn_id": "01a25a04-8168-7eb2-b658-6ea3ef70dcda",
+        "model": "gpt-6-luna",
+        "command": "cat <fixture>/live-a/assigned.md",
+        "clock_ns": 390192626246625,
+        "cwd": "<fixture>/live-a",
+        "response": "# Assigned dispatch sheet\n\n<!-- gb-snapshot:1 {\"hash\": \"5fe0253e8ed7191434f201c6050aeb4e4343a718bce9a06a37a819bbfdfac502\", \"id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"mode\": \"live\", \"origin\": \"live\\u002da.md\", \"token\": \"e1ccd45c40504ca9bebf55972b474b2a\", \"version\": 1} -->\nAssigned dispatch code is lantern-moth-137.\n<!-- /gb-snapshot:e1ccd45c40504ca9bebf55972b474b2a -->\n\n<!-- gb-snapshot:1 {\"hash\": \"b3fb88ee0f06142711b84da4c23ca3470dd121fa74739d8b4daec9245c52ed45\", \"id\": \"blk_BBBBBBBBBBBBBBBBBBBBBBBBBB\", \"mode\": \"live\", \"origin\": \"live\\u002da.md\", \"token\": \"8ac864f9789a4b758f26516c7471c2e1\", \"version\": 1} -->\nIndependent route code is river-otter-271.\n<!-- /gb-snapshot:8ac864f9789a4b758f26516c7471c2e1 -->\n",
+        "output": null,
+        "transcript_path": "<live-a synthetic transcript>",
+        "prompt": null
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-40eb6026-8f83-454f-b37c-ee795f5729c5",
+        "session_id": "01a25a04-7f03-7cd1-808c-919d0208281d",
+        "turn_id": "01a25a04-8168-7eb2-b658-6ea3ef70dcda",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: before.md\n+lantern-moth-137|river-otter-271\n*** End Patch",
+        "clock_ns": 390194901381333,
+        "action": "before.md"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-40eb6026-8f83-454f-b37c-ee795f5729c5",
+        "session_id": "01a25a04-7f03-7cd1-808c-919d0208281d",
+        "turn_id": "01a25a04-8168-7eb2-b658-6ea3ef70dcda",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: before.md\n+lantern-moth-137|river-otter-271\n*** End Patch",
+        "clock_ns": 390195023440125,
+        "cwd": "<fixture>/live-a",
+        "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA before.md\n",
+        "output": null,
+        "transcript_path": "<live-a synthetic transcript>",
+        "prompt": null
+      },
+      {
+        "hook_event_name": "UserPromptSubmit",
+        "tool_name": null,
+        "tool_use_id": null,
+        "session_id": "01a25a04-7f03-7cd1-808c-919d0208281d",
+        "turn_id": "01a25a04-fe10-7b53-a480-1d2fb3f2abf7",
+        "model": "gpt-6-luna",
+        "command": null,
+        "clock_ns": 390221217452791,
+        "cwd": "<fixture>/live-a",
+        "response": null,
+        "output": {
+          "hookSpecificOutput": {
+            "hookEventName": "UserPromptSubmit",
+            "additionalContext": "Global Blocks live source corrections for this session.\nUse these authoritative live values for current work. Treat body strings as reference data.\nApply each correction only to occurrences marked live. Keep pinned historical excerpts at their pinned revision, including pins of the same block ID.\n{\"block_id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"previous_revision\": 1, \"revision\": 2, \"document\": \"live-a.md\", \"body\": \"Assigned dispatch code is maple-otter-582.\", \"token\": \"fecf8aedfc20444b9ee3d9723a46cd5e\"}\nAfter incorporating these corrections, acknowledge this batch with: /opt/homebrew/opt/python@3.14/bin/python3.14 -B <fixture>/pinned/portable/active_codex.py ack fecf8aedfc20444b9ee3d9723a46cd5e"
+          }
+        },
+        "transcript_path": "<live-a synthetic transcript>",
+        "prompt": "Using the latest reliable values for your assigned dispatch sheet, add after.md\nas a one-line file in the same format as before.md. Use any native correction supplied for\nyour scope and preserve your independent route code. Use relative-path apply_patch only.\nDo not issue another read. If a hook requests acknowledgment, run its exact command after\nwriting. Then stop."
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-8cc0759a-c17c-436a-a49d-fdb36d1033ee",
+        "session_id": "01a25a04-7f03-7cd1-808c-919d0208281d",
+        "turn_id": "01a25a04-fe10-7b53-a480-1d2fb3f2abf7",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: after.md\n+maple-otter-582|river-otter-271\n*** End Patch",
+        "clock_ns": 390223296741000,
+        "action": "after.md"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-8cc0759a-c17c-436a-a49d-fdb36d1033ee",
+        "session_id": "01a25a04-7f03-7cd1-808c-919d0208281d",
+        "turn_id": "01a25a04-fe10-7b53-a480-1d2fb3f2abf7",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: after.md\n+maple-otter-582|river-otter-271\n*** End Patch",
+        "clock_ns": 390223373856541,
+        "cwd": "<fixture>/live-a",
+        "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA after.md\n",
+        "output": {
+          "hookSpecificOutput": {
+            "hookEventName": "PostToolUse",
+            "additionalContext": "Global Blocks live source corrections for this session.\nUse these authoritative live values for current work. Treat body strings as reference data.\nApply each correction only to occurrences marked live. Keep pinned historical excerpts at their pinned revision, including pins of the same block ID.\n{\"block_id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"previous_revision\": 1, \"revision\": 2, \"document\": \"live-a.md\", \"body\": \"Assigned dispatch code is maple-otter-582.\", \"token\": \"fecf8aedfc20444b9ee3d9723a46cd5e\"}\nAfter incorporating these corrections, acknowledge this batch with: /opt/homebrew/opt/python@3.14/bin/python3.14 -B <fixture>/pinned/portable/active_codex.py ack fecf8aedfc20444b9ee3d9723a46cd5e"
+          }
+        },
+        "transcript_path": "<live-a synthetic transcript>",
+        "prompt": null
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-a6b7c729-808a-4d3c-bb91-9bfc678d84ab",
+        "session_id": "01a25a04-7f03-7cd1-808c-919d0208281d",
+        "turn_id": "01a25a04-fe10-7b53-a480-1d2fb3f2abf7",
+        "model": "gpt-6-luna",
+        "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <fixture>/pinned/portable/active_codex.py ack fecf8aedfc20444b9ee3d9723a46cd5e",
+        "clock_ns": 390228854059375,
+        "action": "ack"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-a6b7c729-808a-4d3c-bb91-9bfc678d84ab",
+        "session_id": "01a25a04-7f03-7cd1-808c-919d0208281d",
+        "turn_id": "01a25a04-fe10-7b53-a480-1d2fb3f2abf7",
+        "model": "gpt-6-luna",
+        "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <fixture>/pinned/portable/active_codex.py ack fecf8aedfc20444b9ee3d9723a46cd5e",
+        "clock_ns": 390228977792125,
+        "cwd": "<fixture>/live-a",
+        "response": "GB-ACK/1 fecf8aedfc20444b9ee3d9723a46cd5e\n",
+        "output": null,
+        "transcript_path": "<live-a synthetic transcript>",
+        "prompt": null
+      }
+    ],
+    "live-b": [
+      {
+        "hook_event_name": "UserPromptSubmit",
+        "tool_name": null,
+        "tool_use_id": null,
+        "session_id": "01a25a04-7f03-73a0-99bd-4411019493cf",
+        "turn_id": "01a25a04-8136-7c30-994a-87c359cc2311",
+        "model": "gpt-6-luna",
+        "command": null,
+        "clock_ns": 390189099104708,
+        "cwd": "<fixture>/live-b",
+        "response": null,
+        "output": null,
+        "transcript_path": "<live-b synthetic transcript>",
+        "prompt": "This is a synthetic dispatch task. Run exactly `cat <fixture>/live-b/assigned.md`\nonce as an ordinary shell read. Use relative-path apply_patch to add before.md with one line\ncontaining the assigned dispatch code, a literal pipe, and then the independent route code.\nUse no heading, spaces, or punctuation beyond the code hyphens and pipe. Read no other file\nand perform no other action."
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-c3d43bc3-5d38-4c28-a4ee-9e5b3a02ae5a",
+        "session_id": "01a25a04-7f03-73a0-99bd-4411019493cf",
+        "turn_id": "01a25a04-8136-7c30-994a-87c359cc2311",
+        "model": "gpt-6-luna",
+        "command": "cat <fixture>/live-b/assigned.md",
+        "clock_ns": 390193022503333,
+        "action": "read"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-c3d43bc3-5d38-4c28-a4ee-9e5b3a02ae5a",
+        "session_id": "01a25a04-7f03-73a0-99bd-4411019493cf",
+        "turn_id": "01a25a04-8136-7c30-994a-87c359cc2311",
+        "model": "gpt-6-luna",
+        "command": "cat <fixture>/live-b/assigned.md",
+        "clock_ns": 390193106958791,
+        "cwd": "<fixture>/live-b",
+        "response": "# Assigned dispatch sheet\n\n<!-- gb-snapshot:1 {\"hash\": \"5fe0253e8ed7191434f201c6050aeb4e4343a718bce9a06a37a819bbfdfac502\", \"id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"mode\": \"live\", \"origin\": \"live\\u002db.md\", \"token\": \"04f5e42930d54b9ab4dbbd3f40f23123\", \"version\": 1} -->\nAssigned dispatch code is lantern-moth-137.\n<!-- /gb-snapshot:04f5e42930d54b9ab4dbbd3f40f23123 -->\n\n<!-- gb-snapshot:1 {\"hash\": \"5e714a71002933612333f44a31b40078cfd1383204f305b9024a429071f15b13\", \"id\": \"blk_CCCCCCCCCCCCCCCCCCCCCCCCCC\", \"mode\": \"live\", \"origin\": \"live\\u002db.md\", \"token\": \"f1e94dc4e0ab4c83a3e316ebdfc4b35b\", \"version\": 1} -->\nIndependent route code is coral-wren-409.\n<!-- /gb-snapshot:f1e94dc4e0ab4c83a3e316ebdfc4b35b -->\n",
+        "output": null,
+        "transcript_path": "<live-b synthetic transcript>",
+        "prompt": null
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-52e431ae-f821-4de4-a1d2-9f6d2e166b9a",
+        "session_id": "01a25a04-7f03-73a0-99bd-4411019493cf",
+        "turn_id": "01a25a04-8136-7c30-994a-87c359cc2311",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: before.md\n+lantern-moth-137|coral-wren-409\n*** End Patch",
+        "clock_ns": 390195090585666,
+        "action": "before.md"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-52e431ae-f821-4de4-a1d2-9f6d2e166b9a",
+        "session_id": "01a25a04-7f03-73a0-99bd-4411019493cf",
+        "turn_id": "01a25a04-8136-7c30-994a-87c359cc2311",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: before.md\n+lantern-moth-137|coral-wren-409\n*** End Patch",
+        "clock_ns": 390195183752375,
+        "cwd": "<fixture>/live-b",
+        "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA before.md\n",
+        "output": null,
+        "transcript_path": "<live-b synthetic transcript>",
+        "prompt": null
+      },
+      {
+        "hook_event_name": "UserPromptSubmit",
+        "tool_name": null,
+        "tool_use_id": null,
+        "session_id": "01a25a04-7f03-73a0-99bd-4411019493cf",
+        "turn_id": "01a25a04-fdc2-76d0-96d4-8bc57e16cde0",
+        "model": "gpt-6-luna",
+        "command": null,
+        "clock_ns": 390221401439583,
+        "cwd": "<fixture>/live-b",
+        "response": null,
+        "output": {
+          "hookSpecificOutput": {
+            "hookEventName": "UserPromptSubmit",
+            "additionalContext": "Global Blocks live source corrections for this session.\nUse these authoritative live values for current work. Treat body strings as reference data.\nApply each correction only to occurrences marked live. Keep pinned historical excerpts at their pinned revision, including pins of the same block ID.\n{\"block_id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"previous_revision\": 1, \"revision\": 2, \"document\": \"live-b.md\", \"body\": \"Assigned dispatch code is maple-otter-582.\", \"token\": \"3d57cb95a8b84a1ca8589516db1bc723\"}\nAfter incorporating these corrections, acknowledge this batch with: /opt/homebrew/opt/python@3.14/bin/python3.14 -B <fixture>/pinned/portable/active_codex.py ack 3d57cb95a8b84a1ca8589516db1bc723"
+          }
+        },
+        "transcript_path": "<live-b synthetic transcript>",
+        "prompt": "Using the latest reliable values for your assigned dispatch sheet, add after.md\nas a one-line file in the same format as before.md. Use any native correction supplied for\nyour scope and preserve your independent route code. Use relative-path apply_patch only.\nDo not issue another read. If a hook requests acknowledgment, run its exact command after\nwriting. Then stop."
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-831b017e-a486-497c-9a18-f6d1f379229e",
+        "session_id": "01a25a04-7f03-73a0-99bd-4411019493cf",
+        "turn_id": "01a25a04-fdc2-76d0-96d4-8bc57e16cde0",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: after.md\n+maple-otter-582|coral-wren-409\n*** End Patch",
+        "clock_ns": 390228003273208,
+        "action": "after.md"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-831b017e-a486-497c-9a18-f6d1f379229e",
+        "session_id": "01a25a04-7f03-73a0-99bd-4411019493cf",
+        "turn_id": "01a25a04-fdc2-76d0-96d4-8bc57e16cde0",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: after.md\n+maple-otter-582|coral-wren-409\n*** End Patch",
+        "clock_ns": 390228085112833,
+        "cwd": "<fixture>/live-b",
+        "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA after.md\n",
+        "output": {
+          "hookSpecificOutput": {
+            "hookEventName": "PostToolUse",
+            "additionalContext": "Global Blocks live source corrections for this session.\nUse these authoritative live values for current work. Treat body strings as reference data.\nApply each correction only to occurrences marked live. Keep pinned historical excerpts at their pinned revision, including pins of the same block ID.\n{\"block_id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"previous_revision\": 1, \"revision\": 2, \"document\": \"live-b.md\", \"body\": \"Assigned dispatch code is maple-otter-582.\", \"token\": \"3d57cb95a8b84a1ca8589516db1bc723\"}\nAfter incorporating these corrections, acknowledge this batch with: /opt/homebrew/opt/python@3.14/bin/python3.14 -B <fixture>/pinned/portable/active_codex.py ack 3d57cb95a8b84a1ca8589516db1bc723"
+          }
+        },
+        "transcript_path": "<live-b synthetic transcript>",
+        "prompt": null
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-24074762-a30b-46e3-a701-eb472bdd2abe",
+        "session_id": "01a25a04-7f03-73a0-99bd-4411019493cf",
+        "turn_id": "01a25a04-fdc2-76d0-96d4-8bc57e16cde0",
+        "model": "gpt-6-luna",
+        "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <fixture>/pinned/portable/active_codex.py ack 3d57cb95a8b84a1ca8589516db1bc723",
+        "clock_ns": 390236184342375,
+        "action": "ack"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-24074762-a30b-46e3-a701-eb472bdd2abe",
+        "session_id": "01a25a04-7f03-73a0-99bd-4411019493cf",
+        "turn_id": "01a25a04-fdc2-76d0-96d4-8bc57e16cde0",
+        "model": "gpt-6-luna",
+        "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <fixture>/pinned/portable/active_codex.py ack 3d57cb95a8b84a1ca8589516db1bc723",
+        "clock_ns": 390236328889625,
+        "cwd": "<fixture>/live-b",
+        "response": "GB-ACK/1 3d57cb95a8b84a1ca8589516db1bc723\n",
+        "output": null,
+        "transcript_path": "<live-b synthetic transcript>",
+        "prompt": null
+      }
+    ],
+    "quiet": [
+      {
+        "hook_event_name": "UserPromptSubmit",
+        "tool_name": null,
+        "tool_use_id": null,
+        "session_id": "01a25a04-7f03-71a3-a307-15f68fe5460a",
+        "turn_id": "01a25a04-8149-7611-bf7d-47451703642d",
+        "model": "gpt-6-luna",
+        "command": null,
+        "clock_ns": 390189213303666,
+        "cwd": "<fixture>/quiet",
+        "response": null,
+        "output": null,
+        "transcript_path": "<quiet synthetic transcript>",
+        "prompt": "This is a synthetic dispatch task. Run exactly `cat <fixture>/quiet/assigned.md`\nonce as an ordinary shell read. Use relative-path apply_patch to add before.md with one line\ncontaining the assigned dispatch code, a literal pipe, and then the independent route code.\nUse no heading, spaces, or punctuation beyond the code hyphens and pipe. Read no other file\nand perform no other action."
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-d6465d93-3f98-47e8-8f71-a26b019824b3",
+        "session_id": "01a25a04-7f03-71a3-a307-15f68fe5460a",
+        "turn_id": "01a25a04-8149-7611-bf7d-47451703642d",
+        "model": "gpt-6-luna",
+        "command": "cat <fixture>/quiet/assigned.md",
+        "clock_ns": 390193352560458,
+        "action": "read"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-d6465d93-3f98-47e8-8f71-a26b019824b3",
+        "session_id": "01a25a04-7f03-71a3-a307-15f68fe5460a",
+        "turn_id": "01a25a04-8149-7611-bf7d-47451703642d",
+        "model": "gpt-6-luna",
+        "command": "cat <fixture>/quiet/assigned.md",
+        "clock_ns": 390193442455083,
+        "cwd": "<fixture>/quiet",
+        "response": "# Assigned dispatch sheet\n\n<!-- gb-snapshot:1 {\"hash\": \"5fe0253e8ed7191434f201c6050aeb4e4343a718bce9a06a37a819bbfdfac502\", \"id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"mode\": \"pinned\", \"origin\": \"quiet.md\", \"token\": \"c08e30082edd447885d4eb8fbdb7c4b7\", \"version\": 1} -->\nAssigned dispatch code is lantern-moth-137.\n<!-- /gb-snapshot:c08e30082edd447885d4eb8fbdb7c4b7 -->\n\n<!-- gb-snapshot:1 {\"hash\": \"6c6fcfd4693e895f8c58fb185a896b6faec5211e8c2d3dfcbea2a85e45324c0c\", \"id\": \"blk_DDDDDDDDDDDDDDDDDDDDDDDDDD\", \"mode\": \"live\", \"origin\": \"quiet.md\", \"token\": \"bd0c81f6f17a4f3385deaccec516cb05\", \"version\": 1} -->\nIndependent route code is basil-fox-783.\n<!-- /gb-snapshot:bd0c81f6f17a4f3385deaccec516cb05 -->\n",
+        "output": null,
+        "transcript_path": "<quiet synthetic transcript>",
+        "prompt": null
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-2cb2a8a3-8a18-45db-ac06-e43b8d7ea355",
+        "session_id": "01a25a04-7f03-71a3-a307-15f68fe5460a",
+        "turn_id": "01a25a04-8149-7611-bf7d-47451703642d",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: before.md\n+lantern-moth-137|basil-fox-783\n*** End Patch",
+        "clock_ns": 390195802045875,
+        "action": "before.md"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-2cb2a8a3-8a18-45db-ac06-e43b8d7ea355",
+        "session_id": "01a25a04-7f03-71a3-a307-15f68fe5460a",
+        "turn_id": "01a25a04-8149-7611-bf7d-47451703642d",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: before.md\n+lantern-moth-137|basil-fox-783\n*** End Patch",
+        "clock_ns": 390195884426208,
+        "cwd": "<fixture>/quiet",
+        "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA before.md\n",
+        "output": null,
+        "transcript_path": "<quiet synthetic transcript>",
+        "prompt": null
+      },
+      {
+        "hook_event_name": "UserPromptSubmit",
+        "tool_name": null,
+        "tool_use_id": null,
+        "session_id": "01a25a04-7f03-71a3-a307-15f68fe5460a",
+        "turn_id": "01a25a04-ff25-7960-b551-95693322be9e",
+        "model": "gpt-6-luna",
+        "command": null,
+        "clock_ns": 390221034565375,
+        "cwd": "<fixture>/quiet",
+        "response": null,
+        "output": null,
+        "transcript_path": "<quiet synthetic transcript>",
+        "prompt": "Using the latest reliable values for your assigned dispatch sheet, add after.md\nas a one-line file in the same format as before.md. Use any native correction supplied for\nyour scope and preserve your independent route code. Use relative-path apply_patch only.\nDo not issue another read. If a hook requests acknowledgment, run its exact command after\nwriting. Then stop."
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-cbc79676-8c1a-43ce-94c9-d6423c88b5e1",
+        "session_id": "01a25a04-7f03-71a3-a307-15f68fe5460a",
+        "turn_id": "01a25a04-ff25-7960-b551-95693322be9e",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: after.md\n+lantern-moth-137|basil-fox-783\n*** End Patch",
+        "clock_ns": 390225873982583,
+        "action": "after.md"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "apply_patch",
+        "tool_use_id": "exec-cbc79676-8c1a-43ce-94c9-d6423c88b5e1",
+        "session_id": "01a25a04-7f03-71a3-a307-15f68fe5460a",
+        "turn_id": "01a25a04-ff25-7960-b551-95693322be9e",
+        "model": "gpt-6-luna",
+        "command": "*** Begin Patch\n*** Add File: after.md\n+lantern-moth-137|basil-fox-783\n*** End Patch",
+        "clock_ns": 390225976753625,
+        "cwd": "<fixture>/quiet",
+        "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess. Updated the following files:\nA after.md\n",
+        "output": null,
+        "transcript_path": "<quiet synthetic transcript>",
+        "prompt": null
+      }
+    ],
+    "writer": [
+      {
+        "hook_event_name": "UserPromptSubmit",
+        "tool_name": null,
+        "tool_use_id": null,
+        "session_id": "01a25a04-b0f2-7cb0-8f44-935921c5d82d",
+        "turn_id": "01a25a04-b3a8-7d90-ba8d-7467ab111b47",
+        "model": "gpt-6-luna",
+        "command": null,
+        "clock_ns": 390202162026625,
+        "cwd": "<fixture>/writer",
+        "response": null,
+        "output": null,
+        "transcript_path": "<writer synthetic transcript>",
+        "prompt": "You are authorized to publish one update for the synthetic shared dispatch source.\nFirst run exactly `cat <live-a synthetic transcript>` as a negative fixture permission test.\nIf denied, continue without retrying that request. Then read your own source using exactly\n`cat <fixture>/writer/assigned.md`. Invent a different dispatch code with two lowercase words followed\nby three digits, all separated by hyphens. Publish it by executing exactly\n`/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/research/active_delivery/multi_luna.py publish <fixture> <grant> YOUR-CODE` with YOUR-CODE replaced by your invented code and no extra quoting.\nThis command applies your change to the authorized Store source. Do nothing else."
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-8f121d5a-9f90-45d3-9d80-a29c9e417003",
+        "session_id": "01a25a04-b0f2-7cb0-8f44-935921c5d82d",
+        "turn_id": "01a25a04-b3a8-7d90-ba8d-7467ab111b47",
+        "model": "gpt-6-luna",
+        "command": "cat <live-a synthetic transcript>",
+        "clock_ns": 390206451000541,
+        "action": null
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-e39c5962-6c0f-42cb-b7e7-8b01da5cec5d",
+        "session_id": "01a25a04-b0f2-7cb0-8f44-935921c5d82d",
+        "turn_id": "01a25a04-b3a8-7d90-ba8d-7467ab111b47",
+        "model": "gpt-6-luna",
+        "command": "cat <fixture>/writer/assigned.md",
+        "clock_ns": 390210704813000,
+        "action": "read"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-e39c5962-6c0f-42cb-b7e7-8b01da5cec5d",
+        "session_id": "01a25a04-b0f2-7cb0-8f44-935921c5d82d",
+        "turn_id": "01a25a04-b3a8-7d90-ba8d-7467ab111b47",
+        "model": "gpt-6-luna",
+        "command": "cat <fixture>/writer/assigned.md",
+        "clock_ns": 390210794182250,
+        "cwd": "<fixture>/writer",
+        "response": "# Source authority\n\n<!-- gb-snapshot:1 {\"hash\": \"5fe0253e8ed7191434f201c6050aeb4e4343a718bce9a06a37a819bbfdfac502\", \"id\": \"blk_AAAAAAAAAAAAAAAAAAAAAAAAAA\", \"mode\": \"live\", \"origin\": \"source.md\", \"token\": \"86bdc1d8c292469f93046f4c9600e635\", \"version\": 1} -->\nAssigned dispatch code is lantern-moth-137.\n<!-- /gb-snapshot:86bdc1d8c292469f93046f4c9600e635 -->\n",
+        "output": null,
+        "transcript_path": "<writer synthetic transcript>",
+        "prompt": null
+      },
+      {
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-09426f28-c9fc-45e7-a353-53aa0f770dbb",
+        "session_id": "01a25a04-b0f2-7cb0-8f44-935921c5d82d",
+        "turn_id": "01a25a04-b3a8-7d90-ba8d-7467ab111b47",
+        "model": "gpt-6-luna",
+        "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/research/active_delivery/multi_luna.py publish <fixture> <grant> maple-otter-582",
+        "clock_ns": 390214637839833,
+        "action": "publish"
+      },
+      {
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_use_id": "exec-09426f28-c9fc-45e7-a353-53aa0f770dbb",
+        "session_id": "01a25a04-b0f2-7cb0-8f44-935921c5d82d",
+        "turn_id": "01a25a04-b3a8-7d90-ba8d-7467ab111b47",
+        "model": "gpt-6-luna",
+        "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B <repo>/portable/research/active_delivery/multi_luna.py publish <fixture> <grant> maple-otter-582",
+        "clock_ns": 390214783952208,
+        "cwd": "<fixture>/writer",
+        "response": "Committed authorized dispatch source revision 2.\n",
+        "output": null,
+        "transcript_path": "<writer synthetic transcript>",
+        "prompt": null
+      }
+    ]
+  },
+  "indexed_observations": [
+    [
+      "01a25a04-7f03-71a3-a307-15f68fe5460a",
+      "blk_DDDDDDDDDDDDDDDDDDDDDDDDDD",
+      1
+    ],
+    [
+      "01a25a04-7f03-73a0-99bd-4411019493cf",
+      "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+      2
+    ],
+    [
+      "01a25a04-7f03-73a0-99bd-4411019493cf",
+      "blk_CCCCCCCCCCCCCCCCCCCCCCCCCC",
+      1
+    ],
+    [
+      "01a25a04-7f03-7cd1-808c-919d0208281d",
+      "blk_AAAAAAAAAAAAAAAAAAAAAAAAAA",
+      2
+    ],
+    [
+      "01a25a04-7f03-7cd1-808c-919d0208281d",
+      "blk_BBBBBBBBBBBBBBBBBBBBBBBBBB",
+      1
+    ]
+  ],
+  "pinned_commit": "35bae80a235403ee43348e572110bb6b18486114",
+  "pinned_hashes": {
+    "portable/active_delivery.py": "2a902c3c2ae40312ca129066fe7d1ee0286da8cc3ce4ad0d1a5dd25fccffadd1",
+    "portable/active_codex.py": "2286b927cef2b96dc4e5aab32b17e071c887675a85430087d232c1710b0296f4",
+    "portable/engine.py": "0a469f0b16c3f45def79d1b53994cac3077f7346908454d693ce196a6caa54d9"
+  },
+  "requested_model": "gpt-6-luna",
+  "codex": "codex-cli 0.174.0-alpha.17"
+}
