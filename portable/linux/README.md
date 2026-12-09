@@ -1,6 +1,6 @@
 # Global Blocks on Linux
 
-This experimental, read-only FUSE mount presents each document as a UTF-8 text file. Each open resolves the current revision and holds those bytes until close. The mount has no write path. Use the portable engine to commit edits. A file copied from the mount is ordinary detached text.
+This experimental, read-only FUSE mount presents each document as a UTF-8 text file. Each open resolves the current revision and holds those bytes until close. Use the portable engine to commit edits. By default a file copied from the mount is ordinary detached text. Mount with `--connected` to expose portable snapshot envelopes carrying block identity, origin, revision, and content digest. A connected copy keeps the captured metadata and readable block content when taken offline.
 
 Run from the repository root on Linux with Python 3.11+, libfuse 2, the `fusermount` helper, and fusepy. Debian Bookworm packages these as `fuse` and `python3-fusepy`.
 
@@ -8,7 +8,7 @@ Run from the repository root on Linux with Python 3.11+, libfuse 2, the `fusermo
 python3 -m portable.linux.smoke
 ```
 
-The check uses a disposable store. It mounts an empty directory, uses `cat`, `grep`, and `cp` on the mount, then commits an update from another process while a file descriptor stays open. It checks that a new open reads the new bytes, while the held descriptor and the detached copy keep the earlier bytes. The smoke check fails when a mount cannot be established.
+The check uses a disposable store and mounts both projections. It runs `cat`, `grep`, and `cp` on the mounted files, then commits an update from another process while a file descriptor stays open. A new open sees the new bytes, and the held descriptor and detached copy keep the earlier bytes. Connected copies taken before and after the update carry their respective revisions. The check fails when either mount cannot be established.
 
 To run inside a Linux Docker environment that exposes FUSE, build from the repository root.
 
@@ -23,6 +23,7 @@ To mount an existing store in the foreground, use an empty directory and run the
 
 ```sh
 python3 -m portable.linux.mount /path/to/store.sqlite3 /path/to/empty-dir
+python3 -m portable.linux.mount --connected /path/to/store.sqlite3 /path/to/other-empty-dir
 ```
 
-Filenames use percent-encoded document IDs with a `.txt` suffix. IDs that would exceed Linux's component limit use a hash. The adapter uses direct I/O for independent snapshots and verifies regular synchronous reads and positional reads. Memory-mapped and asynchronous I/O behavior is outside this proof.
+Both projections are flat folders. An ordinary document ID such as `notes.md` keeps its filename. IDs containing a slash, backslash, or nonprintable characters, and IDs reserved by the mount (`.`, `..`, or a leading `@`) use a percent-encoded name prefixed with `@id-`. Names that exceed 255 UTF-8 bytes use `@sha256-` followed by a digest of the ID. The adapter uses direct I/O for independent snapshots and exercises regular synchronous reads and positional reads. Memory-mapped and asynchronous I/O behavior is outside this proof.
