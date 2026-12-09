@@ -14,8 +14,7 @@ also serve human documents, policies, project briefs and other shared text.
 
 **Try the standalone filesystem prototype.** One edit updates two live documents, a
 pinned document keeps its original text, and an offline conflict retains both changes.
-The local engine and demo run with Python's standard library. A separate Linux FUSE
-adapter demonstrates ordinary read-only file access. [Quickstart](portable/README.md)
+The local engine and demo run with Python's standard library. Linux FUSE adapters demonstrate ordinary reads and conditional editor saves. An HTTPS mirror updates local files from a hosted source. [Quickstart](portable/README.md)
 · [Updated specification](portable/SPEC.md) · [Engineering log](portable/BUILD-LOG.md)
 
 ## The intended experience
@@ -42,8 +41,8 @@ Here, **canonical means a designated source**, not a guarantee that its content 
 | --- | --- |
 | [Claude Code plugin](plugins/global-blocks/SKILL.md) | Local blocks, versions, integrity checks, read-time expansion and correction notices through harness hooks. |
 | [Filesystem experiment](plugins/global-blocks/filesystem/README.md) | Lossless readable snapshots, save planning, and a single-block conditional commit adapter; 24 tests plus 4 separate adversarial checks passed on 20 October. |
-| [Standalone filesystem](portable/README.md) | Local transactional engine, working-copy publishing, offline archive and read-only Linux FUSE mount. |
-| Internet protocol | Exploratory. No remote resolver, authenticated update service or interoperability demonstration yet. |
+| [Standalone filesystem](portable/README.md) | Local transactional engine, working-copy publishing, offline archive and Linux read and edit mounts. |
+| Internet protocol | A read-side HTTPS Gist trial verifies local refresh, disconnected reads and offline copies. Provider-neutral remote writes remain open. |
 
 The plugin is the earlier implementation. Its display expansion and contraction are
 **not** the new lossless save path: display can be truncated, and contracting a displayed

@@ -1,5 +1,38 @@
 # Global Blocks engineering log
 
+## 8 December 2026 · Mounted writes, an internet source and authoring agents
+
+A fictional observatory moved its opening from Thursday to Friday. A real HTTPS publisher changed the source. A background resolver fetched the update and an unmodified Linux reader reopened Friday. The Mac mirror also resolved Friday. An already-open reader kept Thursday, as did a separately downloaded file. Disconnecting networking at the container level returned a labeled v1 cache. A downloaded copy edited to Monday retained its text and compared against both Thursday and Friday.
+
+~~~mermaid
+flowchart LR
+    V1["HTTPS v1 · Thursday"] --> D["Downloaded Markdown · Thursday"]
+    V1 --> C["Disconnected reader · last known Thursday"]
+    V1 --> V2["HTTPS v2 · Friday"]
+    V2 --> W["Background resolver"]
+    W --> M["Mounted file on reopen · Friday"]
+    D --> E["Local edit · Monday"]
+    E --> R["Review Thursday / Friday / Monday"]
+    V2 --> R
+~~~
+
+| Question | Observed result |
+| --- | --- |
+| Can an ordinary editor publish directly through the mount? | GNU ed updated an existing file in place. GNU sed replaced a file via rename. Both advanced the same shared block. An exact retry did not advance it twice. |
+| What if a save arrives with the wrong base? | A stale rename and a direct write without a base returned errors. Exact submitted bytes survived cleanup in the private recovery directory. |
+| What can run directly on a Mac? | System Vim replaced the inode of a local working copy. Explicit publish updated a second live document. The native FSKit extension remains a separate deliverable. [Host report](research/platform-validation.md). |
+| Can a model choose different relationships for identical text? | A bounded writing agent used its actual write reminder and three Jev choices. Updating the source changed the live visitor guide. Signed minutes and independent dialogue retained Thursday. [Recorded actions](evidence/decision-actions.json). |
+| Is source matching the same as deciding to share? | In ten synthetic cases the lexical shortlist found three of four valid existing sources. Jev matched all three retrieved positives, an exact baseline matched two. Both got eight of ten final suggestions right. [Per-case results](research/blockify.md). |
+
+The synthetic source was hosted as an unlisted Gist with the owner's approval. Publication used GitHub's existing credentials. Consumers used anonymous HTTPS. A publisher-independent remote conditional write remains future work. Ordinary readers need no agent plugin.
+
+### Product decisions to review next
+
+1. Choose the default export representation. Plain copies are easy to read everywhere. Connected copies carry enough information for later review. Try both with people sharing a real project brief.
+2. Decide where pending proposals belong and how people discover them after an editor reports a save error. The prototype retains bytes in an owner-only folder.
+3. Decide how much authority to delegate to Blockify. Start with suggestions on ambiguous ownership, an explicit creation action and a preview of every occurrence that would follow the source.
+4. Decide which native installer comes first. The portable core and the writable Linux mount have separate acceptance tests. A macOS FSKit or Windows WinFsp release still needs installation, normal editor saves, recovery and uninstall on that host.
+
 ## 8 December 2026 · First standalone filesystem slice
 
 **Question.** Can a shared passage remain canonical while ordinary programs see a normal file and disconnected edits stay recoverable?

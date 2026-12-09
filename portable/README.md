@@ -63,4 +63,17 @@ python3 -m unittest portable.test_engine portable.test_archive portable.test_cop
 python3 -m portable.measure
 ```
 
-The mount is read-only. The working-copy CLI exercises writes through a trusted local checkout. Writable native mounts, remote publishing and automatic conflict merging are future milestones.
+The standard projections are read-only. An opt-in Linux editing mount supports in-place writes and closed temporary-file replacement. The working-copy CLI is also available on hosts without a mount. See the [Linux editing instructions](linux/README.md) and [agent workflow](AGENT-WORKFLOW.md).
+
+## Hosted changes and downloaded copies
+
+Use a Gist following the synthetic format in [the hosted resolver](hosted.py). An explicit refresh verifies the remote revision and updates a local mirror. The watch command refreshes periodically. A normal filesystem read never initiates a network request.
+
+```sh
+python -m portable.hosted pull GIST_ID mirror.sqlite
+python -m portable.hosted watch GIST_ID mirror.sqlite --interval 60
+python -m portable.hosted download GIST_ID mirror.sqlite --output downloaded.md
+python -m portable.hosted inspect-download GIST_ID mirror.sqlite --input downloaded.md
+```
+
+Run the watcher in a separate terminal. Inspecting a downloaded file compares its bytes with the trusted base and the most recently accepted remote head. It leaves the submitted file intact. When disconnected, pull reports the last cached revision and exits with status 2. A first-ever offline visit needs a previously downloaded copy.
