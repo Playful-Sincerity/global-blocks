@@ -1,6 +1,6 @@
 FROM debian:bookworm-slim
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ed fuse python3-fusepy \
+    && apt-get install -y --no-install-recommends ca-certificates ed fuse python3-fusepy \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY portable/ /app/portable/
