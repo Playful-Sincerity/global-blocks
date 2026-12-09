@@ -2,7 +2,7 @@
 
 When a passage expresses a fact that may change, ask who owns the answer and which documents should change together. Search for an existing source before creating one. Similar wording can refer to a different person, date, project or obligation. A historical statement can reference an exact revision. Independent prose can stay local.
 
-**During writing.** Look up candidates when composing a reusable fact. A writing client can run `python -m portable.agent_hook STORE` on a Write or Edit PostToolUse event. It takes a JSON event on stdin and emits optional additional context. Run the module with the source root on the Python path and supply an absolute local database path. The reminder reads the local database without changing any document. This opt-in prototype matches exact known bodies and a small set of change-related words. In particular, a paraphrase can evade it.
+**Before writing.** The opt-in hook reviews proposed Markdown from a Write or Edit event. It searches local source heads for up to eight distinct prose lines, skipping fenced examples and existing connected occurrences. It shows up to four candidates per line with ID, revision, readable excerpt and available owner/scope evidence. It recognizes exact text, a small set of equivalent expressions and lexical overlap. A search miss leaves the author free to keep local prose or separately propose a new source.
 
 **After writing.** Scan documents, retrieve plausible source passages and judge whether ownership, meaning, polarity and update intent agree. Offer reuse, pin, create or keep local. Preview each affected occurrence before applying conversions. Record the source, base revision and author of an approved change. An agent that has already consumed the old text needs its own active-context correction.
 
@@ -15,7 +15,23 @@ python -m portable.agent_hook --settings example/blocks.sqlite > gb-session-sett
 claude --settings gb-session-settings.json
 ```
 
-The generated command includes the local interpreter, checkout and store paths. Keep it local. The tests invoke that command from an unrelated directory with a real Write event. The model trials use their own controlled inputs. Personal harness settings are untouched by the generator.
+Supply an optional JSON catalog with `--catalog scopes.json` when generating settings. Its `blocks` object maps IDs to owner and scope, and its `documents` object maps absolute document paths to owner and scope. These are matching hints. The generated command embeds local checkout, interpreter and store paths. The optional `--post` flag generates the older post-write reminder.
+
+For a session-bearing proposal, review pauses the first write. Repeat the same proposal to keep it local. To attach a reviewed revision, place the marker and exact source body on the same line, with the body starting immediately after the closing comment. Choose one mode:
+
+```markdown
+<!-- gb-use live blk_AAAAAAAAAAAAAAAAAAAAAAAAAA v1 -->The Lantern launch deadline is Thursday at 16:00 UTC.
+```
+
+Replace `live` with `pin` for a historical occurrence. A managed save verifies the ID, revision and full body in its transaction, and rejects a stale live selection. A write to an ordinary unmanaged path leaves readable Markdown there. The writable mount currently edits registered documents and requires their editing-base header. Sessionless callers get an advisory. Lookup failures leave ordinary writes available.
+
+**What ran.** The generated Claude-style command was exercised with Write and Edit event payloads. Live Claude testing stopped at expired authentication. Two real Codex sessions exercised a fixture adapter that translates single-file `apply_patch` operations into these events. The agent chose three local passages in its first session and produced valid live and pinned attachments in a focused retry. Replay the recorded bytes without a model call:
+
+```sh
+python -m portable.research.prewrite_trial --replay portable/research
+```
+
+The Linux writable-mount smoke test also saves those bytes using ordinary file operations and checks fresh reads after the source advances. The trials cover a bounded fixture. General Codex patch translation, native Claude dispatch and author adoption on unprompted tasks remain to be tested.
 
 ## Repeat the bounded writing-agent trial
 
@@ -26,7 +42,7 @@ python -m portable.agent_trial --result portable/evidence/decision-response.json
 
 The first command runs the hook as a subprocess and builds a synthetic model request. The second applies the recorded live model decisions to a new temporary store and verifies actual document contents after the source changes. The visitor guide, signed minutes and independently owned dialogue contain identical initial text. This trial tests behavior when the right source is already offered. The buried-context and retrospective candidate experiments under `portable/research/` address whether the source is found and used under harder conditions.
 
-The earlier Claude plugin also has a pre-write gate aimed at evidence-heavy project memory. Its records report little uptake from its former post-write advisory. This new reminder is opt-in and has no authority to rewrite a file by itself. Installing it in an active harness and measuring natural conversion over time is a separate rollout.
+The earlier Claude plugin also has a pre-write gate aimed at evidence-heavy project memory. Its records report little uptake from its former post-write advisory. The standalone hook leaves the author in control of each attachment. Natural adoption on an existing project remains an open measurement.
 
 ## Preview existing documents
 

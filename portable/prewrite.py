@@ -72,10 +72,10 @@ def prewrite(database, event, *, catalog=None):
         lines.append("Only the first eight distinct proposed passages were searched.")
     if count:
         lines.append("Compare authority, scope, polarity and intended use. A candidate is not a decision. "
-                     "For an approved source use a standalone line starting with "
-                     "<!-- gb-use live BLOCK_ID vREV --> immediately followed by the exact canonical body, "
+                     "For an approved source start a line with "
+                     "<!-- gb-use live BLOCK_ID vREV --> with the first character of the exact body on that SAME line directly after -->, "
                      "or <!-- gb-use pin BLOCK_ID vREV --> followed by that exact body to freeze its revision. "
-                     "Replace the placeholders. Keep the full readable body; use lookup for excerpts longer than 600 characters.")
+                     "Replace the placeholders. Keep the full readable body. For long excerpts obtain the full revision from the store.")
     lines.append("To keep local prose, repeat this exact write. Creating a new block is a separate explicit decision.")
     reason = "\n".join(lines)
     session = event.get("session_id")

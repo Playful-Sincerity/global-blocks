@@ -1,5 +1,9 @@
 # Global Blocks engineering log
 
+## 8 December 2026 · Looking up a source before an agent writes
+
+Five Markdown files began with a simple question: which of these facts should change when the Lantern team moves its deadline? A real agent kept the venue’s identical sentence, the negated sentence and an unrelated note local. The hook found the source of a paraphrased brief. The first attempt exposed an ambiguous marker instruction and an archive edit that missed the existing text. With the exact edit target and marker layout, a second session wrote the live brief and pinned archive. We clarified the hook wording. Replaying their saved bytes on a Linux mount and advancing Thursday to Friday changed only the live brief. The native agent ran on ordinary temporary files; the mount replay ran offline. [Native trial](research/prewrite_trial.py) · [Before and after](research/prewrite_managed_receipt.json) · [Remaining acceptance tests](ACCEPTANCE.md)
+
 ## 8 December 2026 · Mounted writes, an internet source and authoring agents
 
 [Open the visual record of the hosted and agent trials](evidence/connected-files.html).

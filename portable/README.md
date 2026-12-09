@@ -2,6 +2,8 @@
 
 A date appears in the meeting notes, the project brief and the approved minutes. Change it once. The notes and brief pick up Friday. The signed-off minutes still say Thursday. Bring back an offline copy that says Monday and inspect all three versions.
 
+Review the verified features, platform coverage and next acceptance tests in the [acceptance ledger](ACCEPTANCE.md).
+
 ## Run the example
 
 From the repository root or the extracted source ZIP, with Python 3.10 or newer:

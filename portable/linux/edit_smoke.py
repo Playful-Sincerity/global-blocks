@@ -1,5 +1,6 @@
 """Exercise unmodified ed and sed, stale offline saves and retained recovery bytes."""
 import errno
+import json
 import os
 from contextlib import closing
 from pathlib import Path
@@ -9,13 +10,43 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from portable.engine import Ref, Store, Text
+from portable.engine import Ref, Store, Text, snapshot
+from portable.research.prewrite_trial import CANONICAL, FILES, FOLLOWUP_ARCHIVE, SOURCE_ID
 from portable.linux.smoke import wait_until_mounted
+
+
+def replay_agent_writes(mount):
+    receipts = Path(__file__).resolve().parents[1] / "research"
+    def read(name):
+        return json.loads((receipts / name).read_text(encoding="utf-8"))
+    first = read("prewrite_receipt.json")["final_files"]
+    second = read("prewrite_followup_receipt.json")["final_files"]
+    expected = read("prewrite_managed_receipt.json")
+    for name in FILES:
+        path = mount / name
+        base, _, _ = path.read_bytes().partition(b"\n")
+        agent_bytes = (second[name] or first[name]).encode()
+        path.write_bytes(base + b"\n" + agent_bytes)
+        text = path.read_bytes().split(b"\n", 1)[1].decode()
+        refs = [{k: item.metadata[k] for k in ("id", "mode", "version")}
+                for item in snapshot.decode(text)]
+        assert refs == expected["references_at_revision_1"][name], name
+        assert snapshot.plain_export(text) == expected["before"][name], name
+    source = mount / "agent-source.md"
+    source.write_bytes(source.read_bytes().replace(b"Thursday at 16:00", b"Friday at 18:00"))
+    for name in FILES:
+        text = (mount / name).read_bytes().split(b"\n", 1)[1].decode()
+        assert snapshot.plain_export(text) == expected["after"][name], name
+    print("PASS mounted replay of five real agent writes. Only the live brief followed v2.")
 
 
 def check(directory):
     store = Store(directory / "store.sqlite")
-    block = "blk_" + "A" * 26
+    block = "blk_" + "B" * 26
+    store.create_block(SOURCE_ID, CANONICAL)
+    store.create_document("agent-source.md", [Ref(SOURCE_ID)])
+    for name in FILES:
+        store.create_document(name, [Text(FOLLOWUP_ARCHIVE)] if name == "archive.md" else [])
     store.create_block(block, "Launch Thursday.")
     for name, reference in (("notes.md", Ref(block)), ("brief.md", Ref(block)),
                             ("approved.md", Ref(block, 1))):
@@ -86,6 +117,7 @@ def check(directory):
         assert store.read_block(block)[0] == 3
         assert store.preview_edit("notes.md").revision == 2
         print("PASS identical retry returned success and changed the document layout only once.")
+        replay_agent_writes(mount)
     finally:
         if mount.is_mount():
             subprocess.run(["fusermount", "-u", mount], check=True, timeout=10)
