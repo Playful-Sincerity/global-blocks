@@ -17,6 +17,8 @@ import argparse
 from contextlib import closing
 import json
 import os
+import re
+import subprocess
 from pathlib import Path
 import sqlite3
 from tempfile import NamedTemporaryFile, TemporaryDirectory
@@ -44,6 +46,19 @@ def _freeze(source: Path, frozen: Path) -> None:
     frozen.chmod(0o600)
 
 
+def _private_archive(path: Path) -> None:
+    if os.name != "nt":
+        return  # NamedTemporaryFile created the archive with mode 0600.
+    # Protect the empty file before writing any content; hard links keep its DACL.
+    output = subprocess.check_output(["whoami", "/user", "/fo", "csv", "/nh"])
+    match = re.search(rb"\bS-1-[0-9-]+", output)
+    if match is None:
+        raise OSError("Cannot determine current Windows user SID")
+    sid = match[0].decode("ascii")
+    subprocess.run(["icacls", str(path), "/inheritance:r", "/grant:r", f"*{sid}:(F)"],
+                   check=True, stdout=subprocess.DEVNULL)
+
+
 def create_backup(source: str | Path, destination: str | Path) -> None:
     """Publish a new private ZIP. An existing destination raises FileExistsError."""
     source, destination = Path(source), Path(destination)
@@ -63,6 +78,7 @@ def create_backup(source: str | Path, destination: str | Path) -> None:
         with NamedTemporaryFile(dir=destination.parent, prefix=".gb-private-backup-", delete=False) as temp:
             draft = Path(temp.name)
         try:
+            _private_archive(draft)
             with ZipFile(draft, "w", ZIP_DEFLATED) as bundle:
                 bundle.writestr("manifest.json", json.dumps(manifest, indent=2).encode("utf-8"))
                 bundle.write(frozen, DATABASE_MEMBER)
@@ -84,7 +100,7 @@ def main() -> None:
     args = parser.parse_args()
     try:
         create_backup(args.store, args.destination)
-    except (OSError, sqlite3.Error, ValueError) as exc:
+    except (OSError, sqlite3.Error, ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"{parser.prog}: {exc}\n")
 
 

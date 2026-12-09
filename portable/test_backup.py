@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import sqlite3
 import stat
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -59,7 +60,17 @@ class BackupTests(unittest.TestCase):
         with patch.object(Store, "render", concurrent_source_change):
             create_backup(self.store.path, self.zip_path)
         self.assertEqual(self.store.read_block(BLOCK), (3, AFTER_BACKUP))
-        self.assertEqual(stat.S_IMODE(self.zip_path.stat().st_mode), 0o600)
+        if os.name == "nt":
+            # Query Windows ACLs directly. st_mode carries no DACL information.
+            check = ("$a=Get-Acl -LiteralPath $env:GB_TEST_ARCHIVE; "
+                     "$u=[System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value; "
+                     "$r=@($a.GetAccessRules($true,$true,[System.Security.Principal.SecurityIdentifier])); "
+                     "if (!$a.AreAccessRulesProtected -or $r.Count -ne 1 -or "
+                     "$r[0].IdentityReference.Value -ne $u -or $r[0].AccessControlType -ne 'Allow') {exit 1}")
+            subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", check],
+                           env={**os.environ, "GB_TEST_ARCHIVE": str(self.zip_path)}, check=True)
+        else:
+            self.assertEqual(stat.S_IMODE(self.zip_path.stat().st_mode), 0o600)
 
         shutil.rmtree(self.source)
         recovered_root = self.root / "recovered"
