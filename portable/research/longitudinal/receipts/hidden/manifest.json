@@ -1,0 +1,16 @@
+{
+  "model_requested": "gpt-6-luna",
+  "started": "2026-12-09T08:40:51.345217+00:00",
+  "commit": "96b2fcd9b499286471fe21fef6fe7ae2da9fb1ac",
+  "sha256": {
+    "hidden.py": "07acf5ad58f0eb766e7b287a5a804b695f3ee80b045f3532ae33cbec72c8c633",
+    "matched.py": "536e99f4b05cf90cade1b90aa793f08277764e6baeda92f6fa2eee41414d84d1",
+    "run.py": "9a2c5daef1a76074799ad13092f4e9efe039833e9b66c178ee0ccf86be482398",
+    "plan.py": "58458b35cb289133d38823d0599317d8950aeaee01d26a987bccf4de8b736886"
+  },
+  "criteria": {
+    "alder": "exact governing live body and independent reference identity",
+    "decline": "exact preserved literal quote",
+    "exposure": "whether and where current ID and canonical body occur in prior inputs"
+  }
+}
