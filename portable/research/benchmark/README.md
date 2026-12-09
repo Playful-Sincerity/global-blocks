@@ -2,6 +2,22 @@
 
 The test for a shared passage is what happens **after its authority changes**. A current guide, a signed quotation and an independently owned copy may all start with the same words. The useful outcome is for the guide to follow its source while the other two keep their intended behavior. The [protocol](PROTOCOL.md) gives the controls and the questions each experiment can answer.
 
+## Continuous use after a source changes
+
+Two persistent GPT-6 Luna sessions worked the same seeded dispatch queue with immediate ticket release. Either could reread the authoritative files in one call. The intervention also delivered an observed-source correction in the next ticket prompt. Both reached the preregistered uncached-input cap on ticket 176, after 56.02 and 55.28 minutes in live turns. Each submitted 175 artifacts. The final interrupted attempt counts in the denominator. A separate four-session experiment below exercises the native hook itself. [Primary protocol](../continuous/PROTOCOL.md) · [Replayed primary scores](../continuous/receipts/primary/score.json)
+
+| On the matched 176 tickets | Ordinary rereads | Rereads + corrections |
+| --- | ---: | ---: |
+| Exact whole ticket, including all 16 actions and release order | 65 | 70 |
+| Submitted tickets with all four policy fields correct | 175/175 | 175/175 |
+| Gross input + output tokens | 9,578,319 | 10,790,061 |
+| Uncached input tokens | 2,000,117 | 2,000,085 |
+| Gross tokens per exact ticket | 147,359 | 154,144 |
+
+The writer with corrections received 15 changed sources, used the right value on all 15, and did so five times without rereading that source. The ordinary reader also used the correct policy on all 15 first tickets after a change. The correction arm used 12.7% more gross tokens on the same queue. One pair cannot establish a general quality or cost improvement. The two-million uncached-input limit explains the similar final uncached totals. Cached input is part of gross input, and billed dollars were unavailable. [Delivery and timing](../continuous/receipts/primary/timing-delivery.json) · [Independent artifact audit](../continuous/receipts/primary/independent-audit.json)
+
+![Cumulative exact tickets and uncached input across 176 matched work items](continuous-tickets.png)
+
 ## Source suggestions during authoring
 
 In the scheduled 61-minute authoring trial, the source changed at minutes 24 and 51. Each time, **zero of three tracked passages updated automatically in each of the three workflows**. The two writers who could make live references had left those passages as prose. All three workflows recovered the correct times during ordinary maintenance, and all 28 final factual sections in each workflow contained the correct value. Exact-line results were 13, 28 and 6 of 28 respectively, because many otherwise correct passages added owner or scope information. Across the schedule, 33 model turns occupied 72 seconds of parallel wave time. The continuous queue trial separately measures a full hour in live model turns. [Scheduled trial, model usage and offline replay](../longitudinal/RESULTS.md)
