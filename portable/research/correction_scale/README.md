@@ -113,3 +113,4 @@ At each scale, the probe calls `pending()` for every session after each scenario
 - `receipts/api-raw.jsonl.gz` contains every per-session API observation, test witnesses, source hash and query plans.
 - `receipts/api-summary.json` contains the per-session API distributions and delivery accounting.
 - `receipts/stress-raw.jsonl.gz` and `receipts/stress-summary.json` contain the concentrated-session and publisher-contention results. The `stress-exploratory-*` files preserve the original capped run.
+- [Read-only precheck experiment](read-gate.md) covers matched contention, one large session, cold processes and deterministic interleavings. Its raw receipts use the `gate-*` prefix.
